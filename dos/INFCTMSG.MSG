@@ -1,0 +1,2951 @@
+
+LEVEL3 {Cybertank}
+
+The Registered version of requires an activation code.
+Call Infinetwork at (301)498-6352 for your code today!
+
+ACTVCODE {} S 8 Game activation code
+
+   Credits consumed per minute while in the game.
+
+GAMECCR {Credit consumption rate 60} N 0 32767
+
+ Filling this option in with a key name will have the
+ effect that only people holding that key will be allowed
+ to play.
+
+ To allow anyone to play, leave this blank.
+
+PLAYKEY {NORMAL} S 15 Key required to play
+
+
+LEVEL4 {Cybertank}
+
+   If you would like to advertise this game
+   to your users when they logon, then set this
+   variable to YES
+
+ADVERTIZ {Periodically advertise at logon? YES} B
+
+   If you want the game advertisement to appear
+   EACH time anyone logs on then set this to 1.
+
+   Otherwise you can set this to display the
+   advertisement every X logons.
+
+ADVERFRQ {Frequency to advertise at logon? 1} (ADVERTIZ=YES) N 1 32767
+
+   Announce top 5 players to all at logon.
+
+EGOTRIP {Display top 5 players to all at logon? YES} B
+
+The continental map is a nXn square board where n is the
+number of provinces per side.
+
+  10 for 100 provinces.     40 for 1600 provinces.
+  20 for 400 provinces.     50 for 2500 provinces.
+  30 for 900 provinces.
+
+We don't recommend map sizes greater than 30. Large maps
+like that tend to reduce the interaction between players,
+making it too easy for everyone to become a superpower.
+
+NOTE: If you change this parameter be sure to rerun the
+Map Generation utility (INFCTMPE) to create a new map.
+
+WORLDSZ {Size of map (run INFCTMPE utility if you change this) 20} N 2 50
+
+
+INITCASH {Starting cash for new players 2000000} L 0 100000000
+
+   This is the maximum amount you can request from the
+   Global Bank at one time (BANK BORROW <amount>).
+   Players can continue to borrow until they reach the
+   total maximum they can borrow (the next CNF option).
+
+BANKMAXB {Maximum amount you can borrow at one time 250000} L 0 100000000
+
+   This is the total amount a user can EVER borrow
+   from the bank. Even if they pay off any previous
+   debt, they can never borrow more than this amount.
+
+BANKTOTB {Maximum amount you can borrow ever 7500000} L 0 100000000
+
+   This is the interest rate the Global Bank charges
+   on any unpaid debt. It is calculated nightly and the
+   finance charges are applied directly to the unpaid
+   balance.
+
+BANKIRAT {Interest rate percent 3} N 0 100
+
+   When a player's debt reaches or exceeds this amount
+   he is considered to be "defaulted" on his loan.
+   That player will not be able to buy or sell until
+   he makes payments that reduce his debt below this
+   amount.
+
+   Note: even though the player is in arrears, interest
+   is still accruing on the unpaid balance.
+
+BANKARRS {Debt amount that puts player in default 7500000} L 0 100000000
+
+   Number of Armored Fighting Vehicles (AFV) a person
+   can have in his fleet.
+
+MAXAFVS {Maximum number of AFVs a person can have 10} N 0 10
+
+   This will be the number of high score players to list
+
+NUMTOP {Number of top players 10} N 0 32767
+
+   To become a superpower a player must have an empire
+   population greater than or equal to this number.
+
+SUPERNUM {Population required to be a Superpower 10000000} L 0 100000000
+
+   To prevent abuse from people trying to transfer cash from
+   bogus accounts, have a minimum balance, allows only LIVE
+   users to GIVE, and require both users are on at the SAME
+   time for it to work.
+
+GIVMBAL {Minimum balance required for GIVE command ....... 250000} L 0 10000000
+
+   How many robots from the evil mechanoid empire roam the planet.
+
+NUMCGO {Number of Mechanoids 15} N 0 26
+
+   This is the range in zones the Mechanoids will scan for prey.
+
+HUNTRANG {Mechanoid hunting range in zones 30} N 0 32767
+
+   The Mechanoids are merciless and show no favor to your users.
+   Use this parameter to stop them from picking on the "green" players.
+
+MINKILLS {Minimum kills required before hunted 5} N 0 500
+
+   Set this to YES to allow the mechanoids to hunt in packs.
+
+HUNTPACK {Allow mechanoids to hunt in packs? NO} B
+
+   If a mechanoid happens by a user engaged with another mech
+   set this to yes to allow mech to offer assistance.
+
+GANGUP {Allow mechanoids to gang up on users? NO} B
+
+
+MAXFACRY {Maximum number of factories per province 3} N 0 450
+
+
+CASH4FAC {Cost to build a factory 200000} L 0 100000000
+
+
+CASH4CAP {Cost to build a Capital 1000000} L 0 100000000
+
+
+SHIDAM {Amount of damage a shield will absorb 1} N 0 32767
+
+
+SCRDAM {Amount of damage a screen will absorb 2} N 0 32767
+
+   % chance the AMS (Anti-missile system) will destroy
+   an incoming missile.
+
+SHOOTDWN {Percentage for AMS to destroy incoming missile 75} N 0 100
+
+   This number is the amount (in mega-units) of minerals
+   a player must invest to build each nuke.
+
+MIN4NUKE {Minerals required to build 1 nuke 10} N 1 32767
+
+   Because a lot of characters are sent when displaying
+   a terrain map in color it may overfill your buffer
+   if you do not have the message buffers very large.
+   This may result in only a partial map displayed.
+   Set this to NO if you have that problem or increase
+   your BBS buffer size.
+
+USECOLOR {Use ANSI color in maps? YES} B
+
+   If you would like a "safe haven" or sanctuary that users
+   start out in, set this to YES. No one will be able to
+   attack or be attacked while in this province.
+
+   If you have a neutral zone. New AFV's will enter the
+   game in that province, otherwise they will start in
+   a random province.
+
+HAVENZ {Have a neutral zone? YES} B
+
+   This is the row indicator to place the neutral zone
+
+NZROW {Neutral zone. Province row 0} (HAVENZ=YES) N 0 9999
+
+   This is the column indicator to place the neutral zone
+
+NZCOL {Neutral zone. Province column 0} (HAVENZ=YES) N 0 9999
+
+   Weekly state of the nations report.
+
+   Each night this file is produced to report on
+   the status of the provinces after nightly cleanup.
+   It will indicate provinces with have rebelled,
+   starved, etc. It will also list those players whose
+   status has moved them into the Superpower range.
+   Users can view this file from the game main menu.
+
+WARRPT {INFCTNAT.TXT} S 20 State of the nation report filename.
+
+   We've found that you generate the most interest with
+   BBS games by running "tournaments". At the end of each
+   Tourney, we suggest you append the winner in this list,
+   immortalizing them in a sense.
+
+WINRPT {INFCTHRO.TXT} S 20 Hall of Heros filename.
+
+   Here's the name of the file that is displayed on the
+   user's screen when they choose "View player's Manaul"
+   from the Cybertank main menu.
+
+DOCRPT {INFCTUSR.TXT} S 20 Cybertank Player's Manual
+
+
+LEVEL6 {Cybertank}
+
+   These logon messages will appear randomly when any user
+   first logs in.
+
+LOGON1 {[0m
+         [1;33m∏
+        [0;33mﬂ€€€>ÕÕÕÕÕÏ        [37mDesign your Cybertank.
+      [1;30m‡[0;33m‹‹‹‹‹‹‹‹‹‹‹_                [37mBuild your empire.
+     [33m‹ﬂﬂ . . . . ﬂﬂ‹                     [37mConquer the planet!
+      [33m\ [1;30mo o o o o [0;33m/¸
+
+  [1;36mCybertank -  Continental Conquest in the 21st century.
+
+} T Logon advertisement #1
+
+
+LOGON2 {[0m
+           [1;36m∏
+          [0;33mﬂ€€€>ÕÕÕÕÕÏ       [37mDesign your Cybertank.
+  [33m÷[36moooo[33m“““‹‹‹‹‹‹‹‹‹‹‹∑              [37mBuild your empire.
+  [33m€€ﬂﬂﬂ . . . . ﬂﬂ€[1;30m                  [0mConquer the planet!
+   [33m\[1;30mo o[0;33m/ \ [1;30mo o o o o [0;33m/
+
+  [1;36mCybertank -  Continental Conquest in the 21st century.
+
+} T Logon advertisement #2
+
+
+LOGONTP1 {[0m
+      [33m…ÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕª
+ÕÕÕÕÕÕπ [1;32mCyberTank Top 5 Players [0;33mÃÕÕÕÕÕÕÕ
+      »ÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕº
+} T Logon message top player header
+
+
+LOGONTP2 {[0;1m       %s
+} T Logon message top players
+
+
+LOGONTP3 {[0m[33mÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕÕ
+} T Logon message top player footer
+
+
+MENUHEAD {[0m[2J
+[33m÷ƒƒ∑ “  “ “ƒ∑  “ƒƒ∑ “ƒƒ∑ ÷ƒ“ƒ∑ ÷ƒƒ∑ ÷ƒ∑ “ “ ÷ƒ
+[37m∫    ”ƒƒ∂ «ƒ–∑ «ƒ   «ƒ“Ω   ∫   «ƒƒ∂ ∫ ∫ ∫ «ƒ–∑
+[1m”ƒƒΩ ”ƒƒΩ –ƒƒΩ –ƒƒΩ – –ƒ   –   –  – – ”ƒΩ –  –
+    [0;32mGlobal Domination in the 21st century
+        Copyright 1992, InfiNetwork
+} T Entry from Main Menu
+
+
+LONGMENU {[0m
+
+   [1m1[35m) Take Command
+   [37m2[35m) Introduction
+   [37m3[35m) Build Your CyberTank
+   [37m4[35m) State of the Nation
+   [37m5[35m) Top Players and Superpowers
+   [37m6[35m) View Player's Manual
+   [37m7[35m) Hall of Heros
+
+Enter your selection, [37mX [35mto EXIT, [33m? [35mfor Menu: } T Main Menu long
+
+
+SHRTMENU {[0m
+[1;35mSelect [37m1[35m-[37m7[35m, [37mX [35mto EXIT, or [33m? [35mfor Menu: } T Main Menu short
+
+
+INTRO {[0;1;36m
+                 Global Domination in the 21st century
+
+The first completely automated Cybertank rolled off the assembly line
+in 2107.  Equipped with the latest in pyschotronic circuitry, Exterminator
+quickly proved its worth being able to target, hunt, and destroy its
+target with little human guidance.  After this, development was rapid.
+3 years later came the first self-aware battletank.  And by the time
+of the creation of the HAL 2000 synthoid brain, human strategic
+thinking was no longer required.  Nor was it desired.
+
+Welcome to the battlefield of the future.  Upon this battleground
+stand the mechanoids, robots without pain, without fear, without pity.
+Self-aware automatons, first created to protect and serve, whose intellect
+untempered by wisdom has given them one purpose - to destroy its creator.
+
+But it is also a world of hope.  Awaiting you is a vast continental landscape,
+where terrain provides strategic passage for the wise, and surreptitious
+ambush for the crafty.  A place where a wise ruler can build a great nation,
+even to become a superpower.  Perhaps this ruler is you...
+
+[1;35m} T Introduction to game
+
+
+PICKHEAD {[0;1;35m
+Your forces await you.
+
+[1;33m AFV   NAME                             PROV  TYPE
+[36m ---   ----                             ----  ----
+} T Pick AFV list header
+
+
+PICKLIST {[0;1;35m %2d    %-30s  %2d-%2d  %s
+} T Pick AFV list detail
+
+
+PICKFOOT {[0;1;32m
+Choose your unit to command:[35m } T Pick AFV list footer
+
+
+PICKWRNG {[0;1;35m
+Choose one of the numbers listed under AFV.
+} T Pick AFV list invalid
+
+
+TOPHEAD {[0m[2J                            [1mTOP PLAYERS
+
+[36mPlayer              Kills         Score   Nation/Alliance Name
+[0m------              -----         -----   --------------------
+} T Top player header
+
+
+TOP1 {[0;1;33m%-18s [32m%6d    [34m%10.10s   [35m%s
+} T Top player
+
+
+TOP2 {[0;1m%-18s [36m%6d    [31m%10.10s   [35m%s  [33m(SuperPower)
+} T Top player superpower
+
+
+ENTRGAME {[2J} T Playing Game confirmation
+
+
+ENTRGAM2 {[0;1;31mYour [37mAFV [31mis displayed in the terrain MAP with the letter [5;37m%c[0;1;31m.
+[33m%s awaits your command...
+} T Playing Game confirmation 2
+
+
+VELOMAX {
+[0;1;33mMaximum velocity for this vehicle is %d zones.[35m
+} T Velocity maximum
+
+
+VELOSET {[0;1;32mVelocity set to %d.[35m
+} T Velocity set
+
+
+HEADSET {[0;1;37mNow heading %s[35m
+} T Heading set
+
+
+NOTTHERE {[0;1;34mCan't move into %s
+[35m} T Can't move to that terrain
+
+
+MAPERROR {[0;1;34m
+Province not found.  Inform the Sysop that the map size is incorrect.
+[35m} T Province not found error
+
+
+ENTPROV {[0;1;37mEntering Province %d - %d
+[35m} T Province entry
+
+
+ENTPROVO {[0;1;32m
+%s has entered this province![35m
+} T Province entry other
+
+
+BANKRNG {[0;1;36mWeapon bank number must be between 1 and %d[35m
+} T FIRE invalid bank number
+
+
+BANKEMTY {[0;1;31mWeapon bank is empty![35m
+} T FIRE weapon bank is empty
+
+
+BANKRELO {[0;1;33mWe are still reloading, commander.[35m
+} T FIRE reloading weapon
+
+
+BANKRECH {[0;1;33mWe are still recharging that bank.[35m
+} T FIRE recharging weapon
+
+
+WPNREADY {[1;32m***
+%s in Bank %d is ready![35m
+} T reloading weapon msg 1
+
+
+MISFIRE {
+[0;1;31mWeapon misfire![35m
+} T FIRE Misfire
+
+
+NOAMMO {
+[1;5;37mOUT OF AMMO[0;1;35m!!!
+} T FIRE Out of ammo
+
+
+NOMORLIF {
+[0;1;33mThis energy weapon has reached its expected lifetime,
+The energy coils need to be replaced in a factory.
+[35m} T FIRE End of weapon lifetime
+
+
+NOTARGET {[0;1;31m
+You have not selected target for the targeting control computer.[35m
+} T FIRE No target set
+
+
+NOTARG2 {[0;1;31m
+Homing/Missile weapons need to be targeted to an AFV or Zone.[35m
+} T FIRE No AFV target set
+
+
+FIRED1 {
+[0;1;37m%s fired at %d degrees[35m
+} T FIRE weapon fired in direction
+
+
+LAUNCH1 {
+[1;32m%s Launch![35m
+} T FIRE Missle launched
+
+
+LAUNCH2 {[0;1;33m***
+%s launch by %s detected
+[35m} T FIRE Missle launch detected
+
+
+LAUNCH3 {
+[0;1m*** [5;31mALERT [0;1m***
+[1;36m%s launch by %s detected!!!
+[35m} T FIRE Nuclear Missle launch detected - notify to all
+
+
+MAPHEAD {[0m[2J       [1mProvince %d - %d
+} T MAP header
+
+
+BOXTOP {[1;35m⁄ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒø
+} T MAP/SRS/LRS box top
+
+
+BOXBOT {[1;35m¿ƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒƒŸ
+} T MAP/SRS/LRS box bottom
+
+
+NAMED1 {
+[0;1;37mLet all know and fear [33m%s[37m!
+[35m} T NAME AFV confirmation
+
+
+NAMED2 {
+[0;1;37mBy your command, this land shall be known to all as [33m%s[37!
+[35m} T NAME PROVINCE confirmation
+
+
+NAMED3 {
+[0;1;37mGreat is your nation, and great are its people.
+It shall be known throughout the land as [33m%s[37m!
+[35m} T NAME NATION confirmation
+
+
+REPORT {[0;1;36m
+State of the Nation report for [33m%s
+
+[35mScore......: [37m%s
+[35mTreasury...: [37m%s
+[35mBattles Won: [37m%d
+[35mStatus.....: [37m%s
+[35m} T REPORT - Report nation status
+
+
+BANKACCT {[0;1;35m
+Current Debt....: [37m$%s
+[35mInterest Rate...:  [37m%d%%
+[35mTotal Borrowed..: [37m$%s
+[35mDefault Limit...: [37m$%s
+[35m} T BANK - Account
+
+
+BANKMXB {[0m
+[1;33mThe maximum amount you can borrow at one time is $%s.
+[35m} T BANK - amount greater than can borrow at once
+
+
+BANKTTB {[0m
+[1;31mSorry, you've exceeded the amount you can borrow from the [35mGlobal Bank!
+} T BANK - amount greater than can borrow at ever
+
+
+BANKBRWD {[0m
+[1;36mThank you for choosing the Global Bank for your monetary needs.
+[32mYour current debt with us is $%s.
+[35m} T BANK - borrowed confirmation
+
+
+BANKPAID {
+[1;37m$%s [36mprocessed and received by the Global Bank.
+Thank you for you timely payment on your debt!
+Your current debt with us is now [37m$%s[36m.
+[35m} T BANK - repayment confirmation
+
+
+BANKNOTE {[0;1;31mYou don't have that much cash on hand to pay us!
+[35m} T BANK - repayment rebuff
+
+
+BANKUOWE {[0m
+[1;31mSorry, but you are in default of your loan to the Global Bank.
+You won't be able to buy or sell until you have reduced your debt
+below $%s.  Please pay promptly.  We know where you live.
+[35m} T BANK - in arrears rebuff
+
+
+SELFUST {***
+[0;1;31mSELF DESTRUCTION sequence initiated!
+[35m} T SELF destruction start
+
+
+SELFOST {[0;1;31m***
+WARNING, SELF DESTRUCTION sequence has been detected in this area!
+[35m} T SELF destruction start, warn others in area
+
+
+SELFTICK {[0;1;31m***
+WARNING!  SELF DESTRUCTION in %d.
+[35m} T SELF destruction tick tock
+
+
+SELFNOW {[0;1;31m***
+[5mDANGER!!  [0;1;37mSELF DESTRUCTION IMMINENT!
+[35m} T SELF destruction now
+
+
+SELFSTOP {[0;1;34m***
+Self destruction sequence aborted.
+[35m} T SELF destruction stopped
+
+
+SCANECMU {[0;1;32mWe are unable to properly scan while our ECM is on...[35m
+} T SCAN Can't scan if your ECM is on
+
+
+SCANECMO {
+[0;1;36m%s is employing ECM to disrupt our scan![35m
+} T SCAN Can't scan if other guy's ECM is on
+
+
+SCAN {
+[0;1;34m---------------------------------------
+[1;36m%-30s
+[34mCommanded by [32m%s [34mwith [31m%d [34mkills!
+
+  [35mType: [33m%-19s [35m Bearing: [37m%d
+  [35mSize: [33m%-19s [35mVelocity: [37m%d
+  [35mArmr: [33m%-19s [35m Heading: [37m%s
+  [35mChas: [33m%-19s    [35mRange: [37m%d
+[35mDamage: [37m%d%%
+[1;34m---------------------------------------
+[35m} T SCAN results
+
+
+SCANNED {[0;1;33m***
+We are being scanned by %s
+[35m} T SCAN being scanned
+
+
+LRSHEAD {
+[0;1;36mLong Range Scan[35m
+} T LRS header
+
+
+SRSHEAD {
+[0;1;33mScanning range %d[35m
+} T SRS header
+
+
+LRSLINE {
+[0;1;32mBearing: %2s   Distance: %d[35m
+} T LRS line item
+
+
+SIGHT {[0;1;32m
+ [35mBearing: [37m%d
+[35mVelocity: [37m%d
+ [35mHeading: [37m%s
+[35m} T SIGHT results
+
+
+HELM {[0;1;32m
+ [35mHeading: [37m%s %s
+[35mVelocity: [37m%d %s
+[35mProvince: [37m%2d,%2d
+    [35mZone: [37m%2d,%2d
+   [35mCover: [37m%s (%d%%)
+[35m} T SENSE results
+
+
+SEND {[0;1;35m***
+Message from %s: [37m%s[35m
+} T SEND - Message send
+
+
+SENT {***
+[0;1;32mMessage sent[35m
+} T SEND - Message sent
+
+
+SENDX {[0;1;35m***
+Message from %s ([33mEncrypted[35m): [37m%s[35m
+} T SEND - Message send (encrypted)
+
+
+SENTX {
+[0;1;33mEncrypted message sent[35m
+} T SEND - Message sent (encrypted)
+
+
+ENCRCUR {
+[0;1;32mEncryption key is currently set to %d[35m
+} T ENCRYPT - Encryption current
+
+
+ENCRNEW {
+[0;1;35mEncryption key set to %d
+} T ENCRYPT - Encryption new
+
+
+SILENT {
+[0;1;34mRadio silence activated.[35m
+} T SILENCE - Radio silence on
+
+
+DISPAFV {
+[0;1;36m%-30s
+[37mRegistered to %s with %d kills
+
+    [35mType: [33m%s
+    [35mSize: [33m%s
+   [35mArmor: [33m%s
+ [35mChassis: [33m%s
+[35mComputer: [33m%s
+[35m} T DISPLAY AFV
+
+
+DISPWPNH {[0;1;35m
+Weapon Systems
+} T DISPLAY weapon
+
+
+DISPWPN {[0;1;35m Bank [33m%2d: %s[35m
+} T DISPLAY weapon
+
+
+DISPDEFH {[0;1;35m
+Defense Systems
+} T DISPLAY defense system header
+
+
+DISPDEF {[0m  [1m%4s [33m: %s[35m
+} T DISPLAY defense system
+
+
+SYSNOTIN {
+[0;1;37mYou do not have that system installed on this unit![35m
+} T weapon/defense system not installed
+
+
+SYSDAMGD {[0;1;36mSystem is currently undergoing repairs![35m
+} T weapon/defense system destroyed
+
+
+SYSDESTD {[0;1;31mThis system has been destroyed![35m
+} T weapon/defense system destroyed
+
+
+SYSON {[0;1;36mActivating %s[35m
+} T Weapon/defense system on verification
+
+
+SYSOFF {[0;1;34m%s deactivated.[35m
+} T Weapon/defense system off verification
+
+
+SYSCHARG {[0;1;33mWe are still recharging that system, commander![35m
+} T system being recharged
+
+
+CHASDAMG {
+[0;1;34m%s damaged, we cannot move until repaired![35m
+} T chassis damaged
+
+
+FIREDAMG {
+[0;1;33m%s damaged!
+[35m} T fire control damaged
+
+
+ECMON {[0;1;36m***
+ECM disturbance in this area!
+[35m} T ECM on verification, others
+
+
+ECMOFF {[0;1;36m***
+ECM jamming in this area have ceased.
+[35m} T ECM off verification, others
+
+
+HOLOGONE {[0;1;36m***
+Our Holographic image has been disrupted!
+[35m} T Hologram disrupted
+
+
+HOLOSPNT {[0;1;36m***
+The Holographic Projector is out of energy.  Recharging...
+[35m} T Hologram projector out of power, needs recharging.
+
+
+HOLORDY {[0;1;36m***
+Holographic Projector fully charged and ready!
+[35m} T Hologram projector recharged.
+
+
+TARGIDIR {[0;1;33mEnter a direction between +/- 180 degrees[35m
+} T TARGET given invalid direction
+
+
+TARGSETD {
+[0;1;32mWeapons directed to %d degrees[35m
+} T TARGET direction set
+
+
+TRGINVZN {
+[0;1;36mTo target a Provincial Zone, your coordinates
+must be in the following ranges:
+
+   [32mProvince Row: [33m0 to %d
+[32mProvince Column: [33m0 to %d
+       [36mZone Row: [31m0 to %d
+    [36mZone Column: [31m0 to %d
+[35m} T TARGET given invalid zone
+
+
+TARGSETA {
+[0;1;32mWeapons now locked on %s[35m
+} T TARGET AFV set
+
+
+NOTHERE {[0;1;33mUnit is nowhere to be found, commander.[35m
+} T TARGET User AFV not found
+
+
+TARGECMU {
+[0;1;33mWe are unable to lock weapons while our ECM is on![35m
+} T TARGET Can't target if ECM is on
+
+
+TARGECMO {
+[0;1;31m%s is employing ECM to disrupt our scan![35m
+} T TARGET Can't target if other guy's ECM is on
+
+
+TARGEOSR {
+[0;1;34mTarget is out of range of computer targeting system..[35m
+} T TARGET out of fire control scan range
+
+
+TARGFAIL {
+[0;1;33mFailed to lock on to target.[35m
+} T TARGET lock on failed (firecontrol accuracy)
+
+
+TARGEOWR {
+[0;1;33mTarget is out of weapon range.[35m
+} T TARGET out of weapon range
+
+
+TARGNOTU {
+[0;1;34mUnit refuses to target weapons at itself.[35m
+} T TARGET out of weapon range
+
+
+HARMLOST {
+[0;1;31mMissile unable to lock on to any ECM source!
+It flies aimlessly into the dirt..[35m
+} T HARM missile unable to lock on
+
+
+FCR1A {[0;1;32m
+Current Target: %-4s  [36mCover: %s[33m
+Acquisition Enhancement: %d%%
+[35m} T Fire control report - target AFV
+
+
+FCR1B {[0;1;35mCurrent Target: %-s
+
+} T Fire control report - target Direction
+
+
+FCR1C {[0;1;35mCurrent Target: Province Zone: %s
+
+} T Fire control report - target Zone
+
+
+FCR2A {[0;37m Bank %2d: %-20s [1;33mDAMAGED[35m
+} T Fire control report
+
+
+FCR2B {[0;37m Bank %2d: %-20s [1;37mLOADING[35m (%d)
+} T Fire control report
+
+
+FCR2C {[0;37m Bank %2d: %-20s [1;32mREADY[35m (%d)
+} T Fire control report
+
+
+FCR2D {[0;37m Bank %2d: [31;5m*DESTROYED*[0;1;35m
+} T Fire control report
+
+
+DCRHEAD {[0;1;35mDamage Control Report} T Damage Control report - header
+
+
+DCRHULL {
+[0;1;32mHull Integrity: [37m%d%%[35m
+} T Damage Control report
+
+
+DCRHEAD1 {[0m
+[1;34mWeapon Systems[35m
+} T Damage Control report
+
+
+DCRHEAD2 {[0m
+[1;33mDefense Systems[35m
+} T Damage Control report
+
+    This message used for damage to firecontrol and chassis
+    -------------------------------------------------------
+
+DCROK {[0;1;37m%-s: [32mOK[35m
+} T Damage Control report - generic OK
+
+
+DCRNOTOK {[0;1;31m%-s : [5;33mDAMAGED[0;1;35m (%10s)  ERT: %d
+} T Damage Control report - generic damaged
+
+   These messages used for damage to weapon and defense systems
+    -------------------------------------------------------
+
+DCRDMGD {[0;1;31m %15.15s : [5;33mDAMAGED[0;1;35m (%10s)  ERT: %d
+} T Damage Control report
+
+
+DCRACTV {[0;1;32m %15.15s : [36mACTIVE[35m %s
+} T Damage Control report
+
+
+DCRREADY {[0;1;37m %15.15s : [32mREADY[35m %s
+} T Damage Control report
+
+
+DCRDES {[0;1;33m %15.15s : [31;5m*DESTROYED*[0;1;35m
+} T Damage Control report
+
+
+DCRCHG {[0;1;37m %15.15s : [34mCHARGING[35m
+} T Damage Control report
+
+
+DCRDONE {[0;1;37mDAMAGE CONTROL REPORT:[35m Repairs completed on %s
+} T Damage Control report repairs completed
+
+
+DCRMINOR {[0;1;37mDAMAGE CONTROL REPORT:[35m Minor internal damage sustained
+} T Damage Control report Minor damaged
+
+
+DCRDAMG {[0;1;37mDAMAGE CONTROL REPORT:[35m %s system damage reported!
+} T Damage Control report System damaged
+
+
+DCRDEST {[0;1;37mDAMAGE CONTROL REPORT:[35m %s system destroyed!
+} T Damage Control report System destroyed
+
+
+ADDNOPE {
+[0;1;35mYou need to be in a factory on a province you own
+before you can [36mADD[35m/[36mDROP[35m/[36mLOAD [35msystems to your unit.
+See also the [33mREPAIR [35mcommand.
+} T ADD/DROP/LOAD not allowed now rebuff
+
+
+DROPPED {
+[0;1;35mWeapon in bank %d removed.
+} T DROP verification
+
+
+NOTDROP {
+[0;1;31mThere is no weapon installed in bank %d to drop![35m
+} T DROP rebuff
+
+
+REPNOPE {
+[0;1;36mIt would probably be a good idea to stop your vehicle
+before you enter your factory for repairs.[35m
+} T REPAIR not allowed now rebuff
+
+  Can't jump into a factory during battle.
+
+REPNONO {
+[0;1;32mYou cannot hide.  You must face the battle.[35m
+} T REPAIR not allowed now rebuff
+
+
+REPBEGN {
+[0;1;37mWelcome commander.  Initiating repairs.[35m
+} T REPAIRs begin verification
+
+
+REPLOADE {
+[0;1;32m%s energy coils replaced and is fully functional.[35m
+} T REPAIRs Energy weapon restored
+
+
+REPLOADA {
+[0;1;32m%s ammo load finished.[35m
+} T REPAIRS Ammo loaded verification
+
+
+LOADNOTN {
+[0;1;33mThis weapon bank is not nuclear ready.[35m
+} T LOAD not a nuke rebuff
+
+
+LOADNONK {
+[0;1;36mWe do not have any nuclear stockpile.[35m
+} T LOAD no nukes in this province
+
+
+LOADLOSS {
+[0;1;31mAlas Commander, we are no longer a superpower.[35m
+} T LOAD no nukes when not a superpower
+
+
+LOADNUKE {
+[0;1;37mNuclear Warhead armed and ready, Commander![35m
+} T LOAD nukes loaded
+
+
+ICR1 {[0;1;31mIncoming Ordinance!
+[35m} T ICR Situational awareness report - header
+
+
+ICR2 {[0;1;37m %s at %d zones.  [34mETA: %d[35m
+} T ICR Situational awareness report - detail
+
+
+ICR3 {[0;1;32m none[35m
+} T ICR Situational awareness report - footer
+
+
+SHISOME {[0;1;32mShields have absorbed some of the damage.[35m
+} T Shields
+
+
+SHIALL {[0;1;33mShields are absorbing [36mALL DAMAGE[35m.
+} T Shields
+
+
+SCRSOME {[0;1;32mScreens have absorbed some of the damage.
+} T Screens
+
+
+SCRALL {[0;1;33mScreens are absorbing [36mALL DAMAGE[35m.
+} T Screens
+
+
+HESIMUN {[0;1;31m%s is ineffective against %s's armor[35m
+} T He's immune
+
+
+YOURIMUN {[0;1;33m***
+%s's %s fire is ineffective against our armor![35m
+} T Your immune
+
+
+TOOMUCH {[0;1;34mToo much ordinance around target.  Target lost![35m
+} T homing missile lost
+
+
+TOOMUC2 {[0;1;33mToo many guided missiles under lock.  Missile lost![35m
+} T guided missile lost
+
+
+NOBAL4Z {[0;1;32mYou are currently targeting a provincial zone.
+You must use missile type weapons.[35m
+} T Can't fire ballistic weapons into a zone
+
+
+HITHIM {[0;1;37m***
+Direct hit on %s for %d points of damage![35m
+} T you hit him
+
+
+HITYOU {[0;1;31m***
+%s has hit us with %s fire![35m
+} T you've been hit
+
+
+WHODUNIT {[0;1m
+[37m***
+[37m*** [34m%s %s %s!
+[37m***
+[35m} T who destroyed who
+
+
+WHODIED {[0;1;36m***
+%s has been DESTROYED!!!
+[35m} T who was destroyed
+
+
+SALVAGE {[0;1;32m
+%s adds %s points to our score.
+We've collected %s in cash worth of salvage.
+[35m} T Salvage
+
+
+WASHIT {[0;1;35m
+} T someone was hit
+
+
+MISSDHIM {[0;1;35mMissed.
+} T you missed him
+
+
+MISSDYOU {[0;1;31m***
+%s misses with %s fire[35m
+} T you've been missed
+
+
+MISLCLSR {[0;1;36m***
+Incoming %s now at %d zones!
+[35m} T Missile getting closer to you
+
+
+MISLCLS {[0;1;36m***
+INCOMING %s APPROACHING THIS AREA!!!
+[35m} T Missile getting closer to area
+
+
+MISLIMP1 {[0;1;37m***
+%s impact on %s.
+[35m} T Missile impact verification
+
+
+MISLIMP2 {[0;1;37m***
+%s blast caused %d points of damage to %s
+[35m} T Missile impact verification damage
+
+
+MISLIMP3 {[0;1;31m***
+%s impact from %s caused %d points of damage!
+[35m} T Missile impact direct damage received
+
+
+MISLIMP4 {[0;1;31m***
+We've taken [33m%d [31mpoints collateral damage
+from a %s explosion!
+[35m} T Missile impact collateral damage received
+
+
+NUKEIMP {[0m
+[1;5;33m*** ALERT!
+[0;1;31mNuclear strike detected in province %d-%d!!
+
+} T Nuclear Missile impact on map
+
+
+AMSHITIT {[0;1;31m***
+Incoming %s destroyed by our AMS[35m
+} T AMS success
+
+
+AMSGOTIT {[0;1;31m***
+Our %s was shot down by enemy AMS fire[35m
+} T AMS success, other guy
+
+
+AMSEMPTY {[0;1;33m***
+Anti-missile system ammo bins exhausted.  System shut down.
+[35m} T AMS ammon bins exhausted
+
+
+AMSCRITL {[0;1;33m***
+The Anti-missile system is becoming critically overheated!
+[35m} T AMS overheating
+
+
+AMSOVHET {[0;1;33m***
+Anti-missile system overheated!  System shut down.
+[35m} T AMS overheated
+
+
+AMS2HOT {[0;1;31m***
+The Anti-missile system is too hot to activate at this time![35m
+} T AMS too hot
+
+
+GIVENOTU {[0;1;32m
+But you already have the money, my Liege![35m
+} T GIVE - not to self
+
+
+GIVENONL {[0;1;33m
+Commander %s is not available to receive our gift.[35m
+} T GIVE - other player not playing
+
+
+GIVENTF {[0;1;34m
+Commander %s cannot be found right now, my Liege.[35m
+} T GIVE - other player not online
+
+
+AMBIGUS {[0;1;32m
+Commander, we are not exactly sure who you mean.
+Could you be a bit more specific?
+} T GIVE - other player name not specific
+
+
+GIVEMINB {[0m
+[1;37mOh benevolent one, your kindness knows no bounds, but we
+must have a minimum balance of [33m$%s [37min our account
+before we can transfer cash to another.[35m
+} T GIVE - Minimum balance required
+
+
+GIVENEN {[0m
+[1;33mYour generosity would overwhelm a Darfarian Peace-Merchant!
+But we just don't have that much cash to give![35m
+} T GIVE - Not enough money
+
+
+GAVE1 {[0;1;33m
+My Liege!
+By your command, we have transferred %s in Cash to %s.[35m
+} T GIVE - verify
+
+
+GAVE2 {[0;1;32m
+My Liege!
+We have just received %s in Cash from Commander %s![35m
+} T GIVE - tell recipient
+
+
+ATKNOTU {[0;1;31mWe refuse to target our own troops, Commander Benedict Arnold.[35m
+} T Attack - not own troops
+
+
+ATKNTHER {[0;1;35mWe must be in a zone with a Capital or Factory to do that.
+} T Attack - not on a factory/capital
+
+
+ATKNTNOW {[0;1;35mCannot fire while we are retreating!
+} T Attack - can't fire if not on a factory/capital
+
+
+ATKTRG1 {[0;1;36m
+Weapons targeted on enemy forces.[35m
+} T Attack - target set on enemy troops
+
+
+ATKTRG2 {[0;1;33m
+Weapons targeted on enemy resources.[35m
+} T Attack - target set on enemy resources
+
+  Attack verification when defending troops are using
+  the "fortified" defense.
+
+ATKFRT1 {[0;1;32m
+No defensive forces appears to stand in our way![35m
+} T Attack - commence battle
+
+
+ATKFRT2 {[0m
+[1;35mOnly a small, foolish band of troops stand arrayed against us!
+} T Attack - commence battle
+
+
+ATKFRT3 {[0m
+[1;35mOnly a small, foolish band of troops stand arrayed against us!
+} T Attack - commence battle
+
+
+ATKFRT4 {[0;1;31m
+Enemy troops commence firing from their fortified positions![35m
+} T Attack - commence battle
+
+
+ATKFRT5 {[0;1;33m
+A large force of defensive troops stand fortified against us![35m
+} T Attack - commence battle
+
+
+ATKFRT6 {[0m
+[1;35mA [36mheavy force of entrenched troops [35mcommence firing upon us!
+} T Attack - commence battle
+
+
+ATKFRT7 {[0m
+[1;35mA [31mVAST ARRAY of almost impregnable forces [35mstand against us!
+} T Attack - commence battle
+
+
+ATKFRT8 {[0m
+[1;35mAn almost [5;37mUNIMAGINABLE [0;1;37mnumber of forces [35mstand fortified against us!
+} T Attack - commence battle
+
+  Attack verification when defending troops are using
+  the "open field" defense.
+
+ATKFLD1 {[0;1;32m
+No defensive forces appear to stand in our way![35m
+} T Attack - commence battle
+
+
+ATKFLD2 {[0m
+[1;35mA small, foolish band of troops charge across the open towards us!
+} T Attack - commence battle
+
+
+ATKFLD3 {[0m
+[1;35mA small, foolish band of troops charge across the open towards us!
+} T Attack - commence battle
+
+
+ATKFLD4 {[0;1;36m
+Enemy troops pour forth across the open fields towards us![35m
+} T Attack - commence battle
+
+
+ATKFLD5 {[0;1;33m
+A large force of defensive troops swarm around us![35m
+} T Attack - commence battle
+
+
+ATKFLD6 {[0m
+[1;35mA [36mheavy force of defensive troops [35mboil across the fields toward us!
+} T Attack - commence battle
+
+
+ATKFLD7 {[0m
+[1;35mA [34mVAST ARRAY of defensive troops [35mpour forth and close around us!
+} T Attack - commence battle
+
+
+ATKFLD8 {[0m
+[1;35mAn [5;37mUNIMAGINABLE [0;1;37massault force of troops [35mpour forth and surround us!
+} T Attack - commence battle
+
+  When ground troops using attack formation NORMAL
+
+ATKDMG1 {[0;1;35m***
+We've taken [33m%d points [35min hull damage from ground forces!
+} T Attack - damage from troops
+
+  When ground troops using attack formation STRATEGIC
+
+ATKDMG2 {[0;1;35m***
+We've taken [33m%d points [35min system damage from ground forces!
+} T Attack - damage from troops
+
+
+ATKKILLD {[0m
+[1;33m%s [35mtroops destroyed!
+} T Attack - troops killed
+
+
+ATKRMIS {[0;1;35m
+Missed.
+} T Attack - no resources destroyed
+
+
+ATKRKIL1 {[0;1;35m
+%s destroyed!
+} T Attack - resources destroyed
+
+
+ATKRKIL2 {[0;1;36m
+All %s in this province.. DESTROYED!![35m
+} T Attack - all resources destroyed
+
+
+ATKWON1 {[0;1;35m
+[37mVICTORY IS OURS!!
+The factory here has been reduced to rubble and ash.
+[35m} T Attack - defeated factory - winner
+
+
+ATKLOST1 {[0m
+[1;31m***********************************
+* My Liege, I regret to inform you,
+* though our men fought valiantly
+* they were unable to protect our
+* factory in province [33m%d[31m-[33m%d[31m.
+***********************************
+[35m} T Attack - defeated factory - loser
+
+
+ATKWON2 {[0;1;37m
+VICTORY IS OURS!!
+The people of this land have been liberated!
+[35m} T Attack - defeated capital
+
+
+ATKLOST2 {[0m
+[1;31m******************************************
+* My Liege, I deeply regret to inform you,
+* that our land, [33m%s[31m,
+* in province [37m%d[31m-[37m%d [31mhas fallen into enemy hands.
+******************************************
+[35m} T Attack - defeated factory - loser
+
+
+ATKHELP {[0m
+[1;31m***************************************
+* Distress call from province [37m%2d[31m-[37m%2d[31m!  *
+* We are under attack!                *
+***************************************
+[35m} T Attack - call for help
+
+
+SURVEY1 {[0m[2J
+[1;33mProvince [37m%d-%d[35m, [32m%s[35m, under rule of [37m%s
+
+[35mPopulation... [36m%-9s  [35mTroops..... [36m%-9s  [35m([36m%s [35mmax)
+Growth Rate.. [36m%3d%%       [35mLevy Rate.. [36m%3d%%
+[35mTax Rate..... [36m%3d%%
+[35mProjected Cash Revenue: [36m%-9s      [35mNuclear Stockpile:  [31m%-3d
+                                       [35mNuclear Production: [31m%d%%
+[33mProvincial Defense Orders
+[32m-------------------------
+[35mImperial Guard:  [36m%3d%% [35m(%9s men)  Attack Formation: [36m%s
+[35mProvincial Army: [36m%3d%% [35m(%9s men)  Attack Mode:      [36m%s
+
+[33mPopulace               Industry        Resources
+[32m---------------------  --------------  -----------------------------
+[35mLoyalty..... [36m%-8s  [35mFarming... [36m%2d%%  [35mGrain..... [36m%-8s [35m([37m%d mu[35m)
+Education... [36m%-8s  [35mRefining.. [36m%2d%%  [35mOil....... [36m%-8s [35m([37m%d mu[35m)
+Aggression.. [36m%-8s  [35mMining.... [36m%2d%%  [35mMinerals.. [36m%-8s [35m([37m%d mu[35m)
+
+[35m} T SURVEY command results - owner
+
+
+SURVEY2 {[0m[2J
+[1;33mProvince [37m%d-%d[35m, [32m%s[35m, under rule of [37m%s
+[35mPopulation: [36m%s
+[35mTroop concentration: [36m%s
+
+[33mPopulace                Industry              Resources
+[32m---------------------  ------------------  -------------------
+[35mLoyalty..... [36m%-8s  [35mFarming.. [36m%-8s  [35mGrain..... [36m%-8s
+[35mEducation... [36m%-8s  [35mRefining. [36m%-8s  [35mOil....... [36m%-8s
+[35mAggression.. [36m%-8s  [35mMining... [36m%-8s  [35mMinerals.. [36m%-8s
+
+[35m} T SURVEY command results - non-owner
+
+
+BUILDCAP {
+[0;1;37mCapital established for the cost of %s.
+Long live the king![35m
+} T BUILD - Capital built
+
+
+BUILDFAC {
+[0;1;33mFactory established for the cost of %s.[35m
+} T BUILD - Factory built
+
+
+BUILDMAX {
+[0;1;31mThe resources in this area can only support
+a maximum of %d factories.[35m
+} T BUILD - Factory maximum reached
+
+
+BUILNOTU {
+[0;1;33mYou don't own this province!  [36mYou must [37mBUILD [36ma Capital,
+or conquer another existing Capital to assume ownership.
+[35m} T BUILD - Can't build here
+
+
+BUILALR1 {
+[0;1;35mYou have already built something in this zone.
+} T BUILD - Built something already
+
+
+BUILALR2 {
+[0;1;35mYou already HAVE a Capital in this province!
+} T BUILD - Built capital already
+
+
+BLDNOTEN {
+[0;1;35mYou need %s in cash to build this here.
+} T BUILD - Not enough cash to build factory/capital.
+
+
+BLDNOTNZ {
+[0;1;35mThis is a neutral zone.  You cannot build in this province.
+You must venture forth into unknown lands to build your empire!
+} T BUILD - Cannot build in neutral zone
+
+
+DISMCAP {
+[0;1;36mCAPITAL [35mremoved!
+} T DISMANTLE - Capital dismantled
+
+
+DISMFAC {
+[0;1;36mFACTORY [35mremoved!
+} T DISMANTLE - Factory dismantled
+
+
+DISMNOT {
+[0;1;35mThere isn't a [36mFACTORY [35mor [36mCAPITAL [35mlocated here.
+} T DISMANTLE - Factory dismantled
+
+
+INVPCT1 {
+[1;36mThe total percentage of all labor allocated to your industries
+(Farming, Refining, and Mining) cannot be greater than 100.
+
+Please choose another percentage or lower the labor allocations
+in your other industries.[35m
+} T Invalid percentage when setting industry labor.
+
+
+SETDONE {
+[0;1;33mProvince parameters set.
+[35m} T Province parameter update verification
+
+
+PVLHEAD {
+[0;1;32m Provinces under control of %s.
+
+[1;34m Location   Population   Troops       Name
+[1;37m --------   ----------   ----------   -----------------------------
+} T Province list header
+
+
+PVLDTL {[0;1;36m  %2d-%2d     [33m%-10s   %-10s   [32m%-18s
+                                       [31mNuclear Stockpile: %d
+} T Province list detail
+
+
+PVLNONE {[0;1;34m
+       < There are no provinces currently under our rule >
+[35m} T Province list detail
+
+
+PVLFOOT {[0;1;31m
+Total Population: [32m%s[31m    Total Armed Forces: [32m%s[35m
+} T Province list footer
+
+
+STKORCUS {[0m[2J
+[1;5;36mWelcome shopper!  [0;1;33mCYBERDINE, Inc. [35mis the largest wholesale outfitter on
+the planet.  We've a wide range of stock AFV models on display, as well
+as our own specification and design plants for those who wish to build
+their own unit from the ground up.
+
+    [37m1[35m) Stock Showroom
+    [37m2[35m) Custom Built
+} T Store stock or custom
+
+
+CUSTPMT {
+[0;1;35mYou have [36m%s[35m left to spend.
+Please enter your selection: } T Store prompt
+
+
+INVNUM {[0;1;35m
+Please enter a number from 1 to %d.
+
+} T Store Invalid numeric entered
+
+
+NOTENUF {[0;1;31m
+You don't have enough cash to buy that.
+Perhaps you should consider stopping by the Global Bank.[35m
+
+} T Store Not enough cash for purchase
+
+
+BANKSFUL {[0;1;36m
+There are no more available weapons banks.[35m
+
+} T Store banks full
+
+
+BANKINST {[0;1;32m
+%s installed in bank #%d.[35m
+
+} T Store bank installed
+
+
+BANKSARE {[0;1;33m
+Your Weapons banks are:[35m
+
+} T Store banks are
+
+
+DEFNONE {[0;1;34m
+No systems installed[35m
+
+} T Store no defense systems
+
+
+DEFALRDY {[0;1;31m
+You've already installed that system.[35m
+
+} T Store no defense systems
+
+
+CUSTBLD {[1;36m
+To get details on the advantages of each weapon system, defense module,
+armor type, targeting computer, etc., you will need to reference the
+Players Manual in the Forums.
+[35m} T Store custom built selected
+
+
+HULL {[0;1;33m
+                                Weapon   Weight   Cargo
+Hull size                       Banks    limit    Capacity   Price[36m
+---------                       -----    ------   --------   -----
+ [37m1)[35m Light                         2         4          0    10,000
+ [37m2)[35m Light medium (stealth)        2         5          0    15,000
+ [37m3)[35m Heavy medium                  3        10          0    25,000
+ [37m4)[35m Heavy                         4        10          0    50,000
+ [37m5)[35m Very heavy                    5        10          0   100,000
+ [37m6)[35m Super heavy                   5        10          0   150,000
+
+} T Store hull size
+
+
+HULL2 {
+[1;35mType "[33m?[35m" for detailed information on hulls.
+} T Store hull size footer
+
+
+ARMOR {[0m
+[1;34mARMOR
+-----                          [31mPrice
+ [37m1) [35mstandard                       0
+ [37m2) [35mbiphase carbide           10,000
+ [37m3) [35madvanced armor sloping    15,000
+ [37m4) [35mreactive                  55,000
+ [37m5) [35mreflec                    75,000
+ [37m6) [35mferro-fibrous             55,000
+ [37m7) [35mendo-steel                95,000
+
+} T Store armor
+
+
+ARMOR2 {
+[0;1;35mType "[33m?[35m" for detailed armor descriptions.
+} T Store armor footer
+
+
+CHASSIS {[0m
+[1;33mCHASSIS
+-------                        [31mPrice
+ [37m1) [35mWheels                     5,000
+ [37m2) [35mTracks                    10,000
+ [37m3) [35mLegs                      25,000
+ [37m4) [35mAir Cushion               75,000
+ [37m5) [35mAnti-Gravity           1,000,000
+
+} T Store chassis
+
+
+CHASSIS2 {
+[0;1;35mType "[33m?[35m" for detailed chassis descriptions.
+} T Store chassis footer
+
+
+CHASREQ {[0;1;35m
+A minimum suspension system of %s is required for a hull size of %s.
+} T Store minimum chassis required
+
+
+WPNLIST {[0m
+[1;31mWEAPON SYSTEMS
+--------------           [33mPrice                                  Price
+ [37m1) [35mLB Autocannon        5,000    [37m11) [35mStreak LRM        (x200) 10,000
+ [37m2) [35mLB-X Autocannon     15,000    [37m12) [35mFASCAM LRM        (x100) 15,000
+ [37m3) [35mGauss Rifle         25,000    [37m13) [35mInferno LRM       (x200) 95,000
+ [37m4) [35mLaser               10,000    [37m14) [35mLRM        (HARM) (x300) 10,000
+ [37m5) [35mGatling Laser       25,000    [37m15) [35mStreak LRM (HARM) (x200) 20,000
+ [37m6) [35mPulse Laser         55,000    [37m16) [35mNuclear Warhead Silo  1,000,000
+ [37m7) [35mFusion Gun          75,000
+ [37m8) [35mMauler              95,000      [36mNote: [0;36mNuclear weapons cannot be
+ [1;37m9) [35mLRM        (x300)    5,000            [0;36mbought, you must BUILD them.
+[1;37m10) [35mSwarm LRM  (x500)   10,000
+
+} T Store weapon system
+
+
+WPNLIST2 {
+[1;35mSelect your weapon system(s). "[33m?[35m" for details, "[33mD[35m" when you are done.
+} T Store weapon system footer
+
+
+DEFSYS {[0m
+[1;36mDEFENSE SYSTEMS
+---------------                           [33mPrice
+ [37m1) [35mSHI:  Shield                         10,000
+ [37m2) [35mSCR:  Defense Screen                 50,000
+ [37m3) [35mAMS:  Anti-missile system            75,000
+ [37m4) [35mECM:  Electronic Counter Measures    45,000
+ [37m5) [35mHOLO: Hologram Generator             95,000
+
+} T Store defense system
+
+
+DEFSYS2 {
+[1;35mSelect your defense system(s). "[33mV[35m" to view current, "[33mD[35m" when done.
+} T Store defense system footer
+
+
+FIRECNTL {[0m
+[1;33mFIRE CONTROL COMPUTER
+---------------------           [31mPrice
+ [37m1) [35mMark I                          0
+ [37m2) [35mMark II                    15,000
+ [37m3) [35mMark III                   30,000
+ [37m4) [35mArtemis V                 100,000
+ [37m5) [35mHAL 2000                1,000,000
+
+} T Store fire control
+
+
+FIRECNT2 {
+[0;1;35mType "[33m?[35m" for detailed computer descriptions.
+} T Store fire control footer
+
+
+AFVNAME {[0m
+[1;37mYou smile proudly as your unit rolls off the assembly line,
+and christen it...[35m } T Store name for AFV
+
+
+AFVSTOCK {[0m[2J
+[1;35mOur stock models offer a wide variety to the discerning shopper.
+
+[32mFLOOR MODELS
+------------                     [31mPrice
+ [37m1) [36mExplorer                         [35m0
+ [37m2) [36mStealth Cruiser            [35m150,000
+ [37m3) [36mTransport                  [35m185,000
+ [37m4) [36mHeavy Transport            [35m350,000
+ [37m5) [36mDueler                     [35m310,000 [0;5;36m(Sale!)[0;1m
+ [37m6) [36mOmni-Mech                  [35m455,000
+ [37m7) [36mCybertank                  [35m790,000
+ [37m8) [36mOgre                     [35m1,850,000
+
+For specifics on any of our models simply type [33mHELP <model number>[35m.
+} T Store AFV stock list
+
+
+AFVSTK01 {[0m[2J
+[1mEXPLORER
+--------
+   [35mHull: [33mLight medium         [35mDefenses: [33mShield
+[35mChassis: [33mLegs                           Electronic Counter Measures
+  [35mArmor: [33mBiphase carbide
+[35mControl: [33mMark I
+
+[35mWeapon Systems:
+         [33mLaser
+
+[35m} T Store description for AFV stock model 1
+
+
+AFVSTK02 {[0m[2J
+[1mSTEALTH CRUISER
+------- -------
+   [35mHull: [33mLight                [35mDefenses: [33mShield
+[35mChassis: [33mAir-cushion                    Electronic Counter Measures
+  [35mArmor: [33mStandard
+[35mControl: [33mMark I
+
+[35mWeapon Systems:
+         [33mLB-Autocannon
+
+[35m} T Store description for AFV stock model 2
+
+
+AFVSTK03 {[0m[2J
+[1mTRANSPORT
+---------
+   [35mHull: [33mVery heavy          [35mDefenses: [33mShield
+[35mChassis: [33mWheels                        Electronic Counter Measures
+  [35mArmor: [33mAA sloping
+[35mControl: [33mMark I
+
+[35mWeapon Systems:
+         [33mAutocannon
+
+[35m} T Store description for AFV stock model 3
+
+
+AFVSTK04 {[0m[2J
+[1mHEAVY TRANSPORT
+----- ---------
+   [35mHull: [33mSuper heavy         [35mDefenses: [33mShield
+[35mChassis: [33mTracks                        Electronic Counter Measures
+  [35mArmor: [33mAA sloping                    Anti-Missile system
+[35mControl: [33mMark II
+
+[35mWeapon Systems:
+         [33mAutocannon       Gatling laser
+
+[35m} T Store description for AFV stock model 4
+
+
+AFVSTK05 {[0m[2J
+[1mDUELER
+------
+   [35mHull: [33mLight medium        [35mDefenses: [33mScreens
+[35mChassis: [33mAir cushion                   Electronic Counter Measures
+  [35mArmor: [33mAA sloping                    Anti-Missile system
+[35mControl: [33mMark III
+
+[35mWeapon Systems:
+         [33mGauss rifle      Gatling laser    Streak LRM
+
+[35m} T Store description for AFV stock model 5
+
+
+AFVSTK06 {[0m[2J
+[1mOMNI-MECH
+---------
+[36mThe largest walking unit, the Omni-Mech looms over the battle field
+like an iron titan.
+
+   [35mHull: [33mHeavy               [35mDefenses:  [33mScreens
+[35mChassis: [33mLegs                           Electronic Counter Measures
+  [35mArmor: [33mReactive                       Anti-Missile system
+[35mControl: [33mMark III
+
+[35mWeapon Systems:
+         [33mGauss rifle      LB-X Autocannon   Swarm LRM
+         Laser            LRM               Streak LRM (HARM)
+
+[35m} T Store description for AFV stock model 6
+
+
+AFVSTK07 {[0m[2J
+[1mCYBERTANK
+---------
+   [35mHull: [33mVery heavy          [35mDefenses:  [33mScreens
+[35mChassis: [33mTracks                         Electronic Counter Measures
+  [35mArmor: [33mFerro-fibrous                  Anti-Missile system
+[35mControl: [33mArtemis V
+
+[35mWeapon Systems:
+         [33mGauss rifle      Pulse laser     Swarm LRM
+         Fusion gun       Gatling laser   Inferno LRM
+
+[35m} T Store description for AFV stock model 7
+
+
+AFVSTK08 {[0m[2J
+[1;36mThe [32mULTIMATE DEVELOPMENT [36mis the [5;37mOGRE[0;1;36m.  50 meters wide with
+Endo-Steel plating 3 meters thick makes them nearly unstoppable.
+Only one name seems appropriate for such a beast, a name drawn
+from the primordial depth of dark myth... [37mOGRE!
+
+   [35mHull: [33mSuperHeavy       [35mDefenses:  [33mScreens
+[35mChassis: [33mTracks                      Electronic Counter Measures
+  [35mArmor: [33mEndo-Steel                  Anti-Missile system
+[35mControl: [33mHAL 2000
+
+[35mWeapon Systems:
+         [33mGauss rifle      Fusion gun      Swarm LRM      LRM (HARM)
+         Pulse laser      Mauler          Streak LRM     Inferno LRM
+
+[35m} T Store description for AFV stock model 8
+
+
+AFVSTK09 {[0;1;35m
+desc for stock item #9
+} T Store description for AFV stock model 9
+
+
+AFVSTK10 {[0;1;35m
+desc for stock item #10
+} T Store description for AFV stock model 10
+
+
+AFVSTK11 {[0;1;35m
+desc for stock item #11
+} T Store description for AFV stock model 11
+
+
+THANKYOU {[0m
+[1;36mThank you for shopping [5;33mCYBERDINE[0;1;36m!
+[35m} T Store thank you
+
+
+GETALIFE {[0m
+[1;36mSorry, only "[37mLive[36m" users can step into the battlefield of the future.
+See the Information Center to see how you can become a live user!
+[35m} T Misc - Non-live rebuff
+
+NOTREG {[0m
+[36mWe hope you have enjoyed the demo version of Cybertank.
+If you think this module would make an excellent addition to your BBS
+please contact us at:
+
+Infinetwork
+P.O. Box 1241           (301) 498-6352 voice
+Laurel, MD. 20725       (301) 498-6183 BBS
+
+NOTE: The Cybertank player game data has been reset.
+[1;35m} T Misc - Non-registered rebuff
+
+
+GETASHIP {[1;36m
+You haven't created an Armored Fighting vehicle yet.
+Choose option 3.
+[35m
+} T Misc - Must create an AFV first
+
+
+NEEDCRED {
+[0;1;35mYou must have credits to do that!
+} T Misc - Requires credits rebuff
+
+
+SYSONLY {
+[0;1;35mAh-ah, sysop only!
+} T Misc - Requires sysop flag rebuff
+
+
+GAMEEXIT {[0;1;37m
+Exiting CyberTank...
+} T Misc - Returning to main menu
+
+
+CANTX {[0;1;35m
+You must finish this battle to the end...
+} T Misc - Can't exit game now rebuff
+
+
+INFCTHUP {[0;1;35m***
+%s just vanished!!
+} T Misc - Lost carrier
+
+
+UMAXAFV {
+[0;1;35mSorry, you have reached the maximum of %d AFV's
+} T Misc - maximum AFVs allowed rebuff
+
+
+YOUINNZ {
+[0;1;35mYou are in Sanctuary, the only safe haven from the mechanoid terror.
+Our Code of Honor forbids violence here.
+} T Misc - No combat while in the Neutral zone
+
+
+HESINNZ {
+[0;1;35mThat one has reached Sanctuary.
+Our Code of Honor forbids violence to people there.
+} T Misc - No combat to someone in the Neutral zone
+
+
+NOTINFAC {
+[0;1;35mWhoa!  Commander, we'd be blown to bits if we did that in here.
+Wait until we're out of the factory first.
+} T Misc - Command not allowed in a factory rebuff
+
+
+WHO1 {[0;1;35m %s of %s
+} T Misc - Who is actively playing game.
+
+
+FORHELP {[0;1;32mType ? for HELP
+} T For help
+
+
+HELPCMDS {[0m[2J                        [1;33mCYBERTANK COMMANDS
+
+[32mNavigation    Communication  Informational
+[35m1) [37mN,S,E,W... [35m4) [37mSEND        [35m7) [37mSCAN     [35m10) [37mMAP   [35m13) [37mICR
+[35m2) [37mVELOCITY   [35m5) [37mENCRYPT     [35m8) [37mSIGHT    [35m11) [37mSRS   [35m14) [37mDCR
+[35m3) [37mHELM       [35m6) [37mSILENCE     [35m9) [37mDISPLAY  [35m12) [37mLRS
+
+[36mOffensive                    Defensive
+[35m16) [37mTARGET    [35m18) [37mLOAD       [35m20) [37mSHIELD  [35m23) [37mAMS   [35m26) [37mHOLO
+[35m17) [37mFIRE      [35m19) [37mFCR        [35m21) [37mSCREEN  [35m24) [37mECM
+
+[34mMiscellaneous                Province Administration
+[35m27) [37mHELP      [35m31) [37mRPT        [35m35) [37mSURVEY    [35m39) [37mREPAIR
+[35m28) [37mNAME      [35m32) [37mTOP        [35m36) [37mSET       [35m40) [37mLIST
+[35m29) [37mGIVE      [35m33) [37mWHO        [35m37) [37mBUILD     [35m41) [37mADD
+[35m30) [37mSELF      [35m34) [37mBANK       [35m38) [37mREMOVE    [35m42) [37mDROP
+
+[36mFurther information is available under the TOPICS menu.  Type [33mHELP TOPICS
+[32mFor help on a specific command, type [37m? <name or number>
+
+[35m} T Help Commands
+
+
+HELPTOPS {[0m[2J                       [1;32mTOPICS
+
+[36mGeneral Topics
+[35m50) [33mGENERAL     [35m53) [33mSTRATEGY     [35m56) [33mNUCLEAR
+[35m51) [33mMOVEMENT    [35m54) [33mSCORE        [35m57) [33mQUICKSTART
+[35m52) [33mTERRAIN     [35m55) [33mSUPERPOWERS  [35m58) [33mWhat's NEW
+
+[31mProvinces
+[35m59) [33mPROVINCES   [35m61) [33mINDUSTRY   [35m63) [33mTROOPS
+[35m60) [33mRESOURCE    [35m62) [33mPOPULATION
+
+[34mAFV Systems
+[35m64) [33mARMOR       [35m66) [33mDEFENSES   [35m68) [33mFIRECONTROLS
+[35m65) [33mCHASSIS     [35m67) [33mWEAPONS
+
+[32mFor help on a specific topic, type [37mHELP <topic or number>
+
+[35m} T Help Topics
+
+
+HELPGEN {[0m[2J           [1;33m∏
+          [0;33mﬂ€€€>ÕÕÕÕÕÏ       [1;37mDesign your cybertank.
+  [0;33m÷[1;36moooo[0;33m“““‹‹‹‹‹‹‹‹‹‹‹∑              [1;37mBuild your empire.
+  [0;33m€€ﬂﬂﬂ . . . . ﬂﬂ€                  [1;37mConquer the planet.
+   [0;33m\[37mo o[33m/ \ [37mo o o o o [33m/
+[1;32mTactical combat in the 21st century. The tank-type vehicle considered obsolete
+by the end of the 20th century, rules the battlefields of the 21st.
+
+ * A wide selection of Weapons and defense systems lets you
+   create your own one-of-a-kind Armored Fighting Vehicle.
+
+ * Here terrain plays an important factor as to what areas you
+   can move through as well as the cover it offers from enemy fire.
+
+ * In the hands of superpowers, Strategic Nuclear weapons permanently alter
+   the landscape - reducing hundreds of miles of mountain, water, and forest
+   to ashen radioactive desert.
+
+ * Not just a combat game. Rising to the ranks of Superpower is largely
+   based on your ability as a Ruler. Controlling provinces, building
+   Capitals and factories, allocating labor and resources -
+   virtually all the tools of statecraft are at your disposal.
+
+[1;37mAll commands can be abbreviated to their first 3 letters.
+
+[35m} T Help General
+
+
+HELPSTRA {[0m
+[1;36mSOME TIPS[35m:
+
+* The concept of terrain and movement costs plays an important factor
+  where you place your Capital. A wise ruler would build in an area
+  that would make it more difficult to reach you.  Such as a mountain
+  surrounded by water.
+
+* Terrain also establishes strategic passes and routes.
+  If there's only 1 passage through a group of mountains, might
+  be wise to lay a few mines there. Or you could block it entirely
+  by placing your Capital right smack in the middle.
+
+} T Help for strategy
+
+
+HELPMOVE {[0m
+     [1;33mN          [35mYou move your unit with the standard [32mN[35m,[32mS[35m,[32mE[35m,[32mW [35mdirection
+ [36mNW  [32m|  [36mNE      [35msystem.  Keep in mind that terrain plays a key role in
+   [32m\ | /        [35mthis game.  What terrains you can move through depend
+[33mW [32m--   -- [33mE     [35mon the chassis type of your vehicle. For example,
+   [32m/ | \        [35ma tracked vehicle cannot move through water, but one
+ [36mSW  [32m|  [36mSE      [35mwith an air cushion suspension can (a hovercraft).
+     [33mS
+
+[35mSet your cybertank's speed with the [32mVELOCITY [35mcommand ([32mVEL [35mfor short).
+To stop, simply set your velocity to 0.  Moving into a terrain
+you cannot travel through will stop you as well.
+
+[35m} T Help for topic Movement
+
+
+HELPTERR {[0m
+[1;35mTerrain plays a key role in this game.       [36mTYPE  [33mTERRAIN     [32mCOVER
+[35mThe terrain you can move through will         [32m*    [35mforest      -10%%
+depend on the chassis of your vehicle.             grasslands
+For example, a tracked vehicle cannot         [33m.    [35mdesert      +10%%
+move through water, but one with an           [36m"    [35mswamps
+air cushion suspension can.                   [33m-    [35mbrokenlands
+                                              ^    mountains   -05%%
+                                              [34m~~~~   [35mwater       -20%%
+
+Terrain also provides cover from enemy fire, giving you a lesser
+(or greater if you happen to be completely out in the open)
+chance of being hit.  You can see what cover bonus you may have
+with the [37mHELM [35mcommand.  You can see the cover bonus your target
+may have with the [37mFCR [35mcommand.  Certain vehicles which skim above
+the ground (hovercraft, et al.) are not affected by terrain and
+consequently receive no bonus or penalty for it.
+
+Terrain establishes strategic passes and routes.
+If there's only 1 passage through a group of mountains, you know
+which way a majority of players are going to go.  Plan accordingly.
+
+} T Help for topic Terrain
+
+
+HELPSCOR {[0;1;35m
+Your score is based on your ability as a Ruler and skill as a General.
+That is, it's a combination on how well you manage your provinces and
+how well you do in combat.
+
+When you defeat another player or mechanoid in battle, you receive
+score points commensurate with your opponent's skill level and type
+of AFV he was using.
+
+When the system goes down each night your rulership score is recomputed
+based on the population in provinces under your control - providing they
+don't revolt against you. This is adjusted against the contentment of
+the masses (the "happiness" factor). Being a tyrannical ruler over a
+vast empire where loyalty is low won't improve your score much.
+
+Players become Superpowers when they have exceeded a certain size of
+population or provinces under their control.
+
+} T Help for topic Score
+
+
+HELPSUPR {[0;1;35m
+It is control of the Provinces that is key to winning this game.
+They provide you resources to build weapons and factories, people
+to generate revenue from taxes, and troops to defend against enemy
+attack. To reach the status of a superpower, you'll need to know
+how to effectively manage provinces.
+
+Players become Superpowers when they develop an empire population
+greater than %s.  Once a superpower, you'll be displayed
+as such in the Top Players roster.  As a superpower
+you'll be to able to harness the power of nuclear weapons.
+
+} T Help for topic Superpowers
+
+
+HELPNUKE {[0;1;35m
+Strategic Nuclear weapons are by far the most powerful weapon in the
+AFV arsenal.  Not only will they deliver tremendous damage when used
+against an opposing AFV, they will permanently alter the landscape -
+reducing hundreds of miles of mountain, water, and forest to desert.
+
+You must first purchase the Nuclear Silo for your AFV. This will be
+an empty housing unit that you will later populate with the LOAD
+command.  Then you must build your actual nuclear warhead from the
+minerals in the provinces you control. The amount of resources you
+dedicate to MINING control this production rate.
+
+Strikes against terrain (TARGET ZONE) forever alter that landscape.
+With enough of them you could reduce a healthy province to ashen
+radioactive desert.  Even limited use is risky, each nuclear strike
+has a %% chance of permanently reducing the amount of naturally
+occurring resources.
+
+Only superpowers can harness the power of nuclear arms. If superpower
+status is lost, so is this ability (until it is regained).
+
+} T Help for topic Nuclear
+
+
+HELPQUIK {[0;1;32mType "[37mMAP[32m" to see your surroundings. The symbols you see represent
+various terrain types.  Letters (A-Z,a-z) represent the position
+of yourself as well as the other players in the game.
+
+You move your AFV using standard (North,South,East,West) commands
+(you can shorten these to just N, S, E, W, NE, NW, SE, and SW),
+but you'll first need to give it some gas with the "VEL" command.
+Try these other commands:
+ [33mDISPLAY       [32m- Displays the current configuration of your AFV.
+ [33mSCAN [32m<letter> - Displays detailed information of another AFV.
+                 The <letter> is the same as appears in the MAP.
+ [33mSURVEY        [32m- Displays information of the "province" you're in.
+ [33mHELM          [32m- Navigation information.
+ [33mSRS           [32m- Short range scan.
+To attack another AFV you simply TARGET them and FIRE. For example,
+if the MAP displayed another person as the letter "B" you can aim
+your weapons on him by typing "TARGET B".  Each weapon on your AFV
+is identified by number, so to fire weapon 7 you would type "FIRE 7".
+
+Also ask the other players currently in the game questions by using
+the radio on your AFV - the SEND command. To send a message out for
+all players to hear, type:  [33mSEND Hello out there!                 [32m.
+
+[35m} T Help for topic Quickstart
+
+
+HELPNEW {[0m
+[1;35m* [36mNUKES  [35m..You can use them to change the face of the map forever.
+
+* [36mBANK   [35m..Now you can borrow from the Global Bank.  But watch out
+         ..if you go into arrears with this crew!
+
+} T Help for topic What's new
+
+
+HELPPROV {[0m[2J[1;36mA PROVINCE is made up of people, industries and resources.
+
+[33mPEOPLE.. [35mThe more under your control, the more money you can make
+   through taxes. Take care, though; the greedy ruler sows seeds
+   of rebellion with a great tax burden.
+
+[33mRESOURCES..  [35mEach province has its own unique set of natural resources.
+
+   [32mGRAIN    [0;35m- used to feed your people and troops
+   [1;31mOIL      [0;35m- used to maintain your troops
+   [1;34mMINERALS [0;35m- used to develop nuclear technology [37m(making The Bomb)
+
+   [1;35mThe abundance of each resource is different for each province.
+
+[33mINDUSTRIES.. [35mEach province has 3 industries to exploit its resources.
+
+   [32mFARMING  [0;35m- creates grain
+   [1;31mREFINING [0;35m- creates oil
+   [1;34mMINING   [0;35m- creates minerals
+
+[1;37mFor more help see: [35mHELP INDUSTRY [37mor [35mHELP RESOURCES
+
+} T Help for topic Provinces
+
+
+HELPINDU {[0m[2J[1;35mEach province has 3 industries and you control the %% of your people
+assigned to work in each industry.  Each industry will convert a
+certain naturally occurring resource found in your province to a usable
+commodity.  The amount produced (in MUs) is determined by the labor
+devoted to it and the amount that naturally occurs in the area.
+It would take a tremendous amount of labor to produce much minerals in
+an area where its resource was just ADEQUATE.  But finding a SUPERIOR
+resource of minerals is a treasure indeed to a nuclear hungry superpower.
+The industries are:
+
+[32mFARMING [35m- produces [32mGRAIN[35m.  1 MU (mega-unit) of grain is consumed by
+every 1 million inhabitants of the province. If there is not enough food,
+people starve, lowering loyalty and increasing the chance for rebellion.
+
+[31mREFINING [35m- produces [31mOIL[35m.  Used throughout the province for basic industry,
+and troop maintenance. Every 1 million in troops consume 1 mu of Oil.
+
+[34mMINING [35m- produces [34mMINERALS[35m.  Minerals are solely used to build Nuclear
+weapons. If you have a weapons factory established, then each night all
+the minerals you have produced that day are spent on development.
+
+} T Help for topic Industries
+
+
+HELPRESO {[0m
+[1;35mEach province has its own unique set of naturally occurring resources.
+
+   [32mGRAIN    [35m- used to feed your people and troops.
+   [31mOIL      [35m- used to maintain your troops.
+   [34mMINERALS [35m- used to develop high-tech weapons (nukes).
+
+The abundance of each type is indicated in the SURVEY command.
+
+To produce useful commodities out of resources you must allocate labor
+to the industry specific to that resource. For example, to produce
+food from [32mGRAIN[35m, you must assign labor to the [32mFARMING [35mindustry.
+The %% you assign each industry determines how many units will be
+produced each night.  Resources which are scarce in a province will
+require a greater %% of labor to produce the same amount.
+
+} T Help for topic Resources
+
+
+HELPPEOP {[0;1;35m
+The ebb and flow of the masses is also accounted for.
+
+Loyalty to the throne affects industry production, troop effectiveness,
+and the chance for open rebellion.  Taxes always affect loyalty,
+the lower the better.  A tax-happy rich monarch ruler may find
+find his entire province has rebelled against him.
+
+Aggression indicates the general nature of the people.  A highly
+aggressive and loyal force is a powerful defensive army.  However,
+should loyalty drop on an aggressive bunch, be prepared for the
+consequences.  The more troops you have the more aggressive your
+people become.  They also become more aggressive when grain is low.
+
+Education allows you to produce at lower cost.
+
+} T Help for topic People
+
+
+HELPTROP {[0;1;35mTroops, consisting of heavy infantry armed with the latest combat
+weaponry, defend your province, Capital, and factories from attack.
+Should troops lose a battle defending a factory, the factory is
+destroyed. Should they lose an attack upon your Capital, the entire
+province (and all its holdings) become the property of the attacker.
+The battle will not be troops versus troops, but an attacking player's
+SINGLE AFV against the host of defending provincial troops.
+It's an even match.  Use the [32mSET [35mcommand to control how your troops
+should respond to attacks by an AFV.
+
+[36mFORMATION[35m:  "Fortified" formation allows you to take advantage of
+hardened bunkers. You will do more damage, but lose mobility (attacks).
+"Open Field" battle provides mobility (more attacks) but less damage.
+
+[36mATTACK MODE[35m: "Normal" attacks simply pound the AFV with devastating
+fire power. "Strategic" mode concentrates firepower on sensitive areas
+on the AFV. Much less damage but 3 times chance for internal damage.
+
+[36mGUARD[35m: You assign a %% of your troops as "Imperial Guard" the rest
+become Provincial army. The Provincial army are the only ones which
+defend your factories. The Imperial Guard remains in reserve and only
+responds (along with the provincial army) to attacks on your Capital.
+
+} T Help for topic Troops
+
+
+HELPSET {[0m[2J[1;35mUse the [33mSET [35mcommand to allocate labor to Industries, control population,
+dictate tax and troop levies, and issue provincial defense orders.
+
+Labor Allocation Commands.  Assign production to each industry.
+  [33mSET [32mFARM [35m<%%>  - assigns this percentage of population to farming.
+  [33mSET [31mREF  [35m<%%>  - assigns this percentage of population to refining.
+  [33mSET [34mMINE [35m<%%>  - assigns this percentage of population to mining.
+
+Province Operation Commands.  Sets the province parameters.
+  [33mSET [36mPOP <%%>   [35m- sets population growth to this percentage.
+  [33mSET [36mTAX <%%>   [35m- sets tax rate.
+  [33mSET [36mLEVY <%%>  [35m- sets troop conscription rate (%% of people drafted).
+  [33mSET [36mTROOPMAX <amount>  [35m- ceiling on amt of troops in this province.
+                         [0m(NOTE: You won't produce troops while this is 0)
+
+[1;35mProvince Defense Commands.  [0;35m(See also [36mHELP TROOPS[35m)
+  [1;33mSET [37mFORMATION <type> [35m- 1=FORTIFIED, 2=OPEN FIELD.
+  [33mSET [37mATTACK <type>    [35m- 1=NORMAL, 2=STRATEGIC.
+  [33mSET [37mGUARD <%%>       [35m- Assign percentage of total troops to Imperial Guard
+                         the remaining troops are put in provincial armies.
+
+See also [33mRESOURCE[35m, [33mINDUSTRY [35mand [33mTROOPS[35m.
+
+} T Help for SET command
+
+
+HELPSEND {[0;1;35m
+The format for the [37mSEND[35m command is :
+
+     [37mSEND[35m <message>       to send a broadcast message
+     [37mSEND X[35m <message>     to send an encrypted message
+
+For help on message encryption type HELP ENCRYPT
+
+} T Help for SEND command
+
+
+HELPENCR {[0;1;35m
+The format for the [37mENCRYPT[35m command is :
+
+     [37mENCRYPT[35m <key>
+
+Where <key> is between 0 and 36500.
+This will encode messages you SEND
+
+For help on sending messages type HELP SEND
+
+} T Help for ENCRYPT command
+
+
+HELPSILE {[0m
+[1;35mThe format for the Radio [37mSILENCE [35mcommand is :
+
+     [37mSILENCE
+
+[35mYou will no longer receive any broadcast messages.
+You will, however; still be able to receive encrypted messages sent
+on your encryption key.
+
+} T Help for SILENCE command
+
+
+HELPGIVE {[0m
+[1;35mThe format of the [37mGIVE [35mcommand is
+
+    [37mGIVE <amount> <User-ID>
+
+[35mGive allows you to transfer MW cash to another player.
+Quite useful to pay for confidential information, funds between
+allies, wagers, ransoms, bounties, and even highway robbery.
+The other player must currently be on-line and playing
+to receive your Gift.
+
+} T Help for GIVE command
+
+
+HELPBANK {[0m
+[1;35mThe format of the [37mBANK [35mcommand is:
+
+    [37mBANK ACCOUNT            [35m- Your current debt and interest rate
+    [37mBANK BORROW <amount>    [35m- To borrow money from the Global Bank
+    [37mBANK REPAY  <amount>    [35m- To pay off your debt
+
+If you run low on cash you can always borrow from the Global Bank.
+Their interest rate can be high. You can see the current rate with
+the [37mBANK ACCOUNT [35mcommand. It is calculated nightly and the finance
+charges are applied directly to the unpaid balance.
+
+If your debt gets high enough, you will be considered to be "defaulted"
+on your loan.  You will not be able to buy or sell until you make
+payments that reduce his debt below the default limit.
+       [0;35mNOTE: Even though you are in arrears, interest is still accruing
+             on your unpaid balance!  Just like the Real World.
+
+[1mThe [33mGLOBAL BANK [35mcan be quite ruthless in its efforts to extort.. umm..
+"collect" on your loans.
+
+} T Help for BANK command
+
+
+HELPVELO {[0m
+[1;35mThe format for the [37mVELOCITY [35mcommand is :
+
+     [37mVELOCITY <speed>
+
+[35mWhere [37m<speed> [35mis between 0 and the maximum velocity your vehicle travels.
+
+} T Help for VELOCITY command
+
+
+HELPJUMP {[0m
+[1;35mThe format for the [37mJUMP [35mcommand is :
+
+     [37mJUMP <row> <column>
+
+     [35mSYSOP only command!
+
+} T Help for SYSOP JUMP command
+
+
+JUMPED {[0;1;35mJumped!
+} T SYSOP JUMP command
+
+
+HELPTARG {[0m[2J[1;35mThe format for the [37mTARGET [35mcommand is:
+
+     [37mTARGET [33m<AFV letter>   [35mto target weapons at a particular person
+                           [0;35m(this is case sensitive, so "[1;33ma[0;35m" [37mis NOT [35m"[1;33mA[0;35m")
+     [1;37mTARGET [33m<direction>    [35mto target weapons in a particular direction
+     [37mTARGET [33mTROOPS         [35mto attack a factory or Capital.
+     [37mTARGET [33mRESOURCES      [35mto begin a "scorched earth" attack.
+     [37mTARGET [33mZONE <province row> <province col> <zone row> <zone col>
+                           [35mto target a particular zone in a province.
+
+Once you have successfully targeted another AFV or direction,
+your fire control computer will direct all your weapon banks to them.
+
+In navigation, directions and bearing to other players are given in polar
+coordinates - measuring from absolute North. The sign of the angle will
+indicate a bearing to the east or west from the north-south line.
+
+A player directly north                        [32m0
+[35mof you would have a                            [36m|              [32mN
+[35mbearing of 0. If he was                 [32m-90  [36m--+--  [32m90      W [36m+ [32mE
+[35mto the east: [36m90[35m,                               [36m|              [32mS
+[35mthe west: [36m-90[35m.                                [32m180
+
+[35m} T Help for TARGET command
+
+
+HELPTRG2 {[0;1;35mThe format for the [37mTARGET ZONE [35mcommand is:
+
+     [37mTARGET ZONE <province row> <province col> <zone row> <zone col>
+
+[35mWhere [37m<province row> [35mand [37m<province column> [35mare the coordinates
+of the province you are targeting.
+
+[37m<zone row> [35mand [37m<zone column> [35mare the coordinates of the zone
+within the province you are targeting.
+
+When the missile lands, anyone in that zone or the blast area will
+be hit. If it is a nuclear weapon, terrain will be permanently
+destroyed.  Targeting a zone is primarily for nuclear strikes in that
+area.  However, it CAN be used as clever weapon against other AFVs!
+
+} T Help for TARGET command - ZONE
+
+
+HELPSIGH {[0m
+[1;35mThe format for the [37mSIGHT [35mcommand is:
+
+     [37mSIGHT <AFV>
+
+[35mSighting gives you a passive scan of a potential contact.
+It will NOT alert the other person of your scan.
+
+A passive sensor (like [37mSIGHT[35m) is one that detects energy.  It will
+give direction, but not distance.  An active sensor (like [33mSCAN[35m)
+radiates energy, which is then reflected back to the sensor.
+Active sensors give direction and range, but at a price.
+Since the sensor is giving off energy, it will be detected.
+
+} T Help for SIGHT command
+
+
+HELPSCAN {[0m
+[1;35mThe format for the [37mSCAN [35mcommand is:
+
+     [37mSCAN <AFV>
+
+[35mWhere [37m<AFV> [35mis the letter of an opponent (as appears in the MAP
+or SRS displays). Remember the letter is case sensitive, so you'll
+need to differentiate between upper and lower case.
+
+Scanning gives you complete details of a potential contact.
+It WILL alert the other person of your scan.
+
+A passive sensor (like [33mSIGHT[35m) is one that detects energy, it will
+give direction, but not distance.  An active sensor (like [37mSCAN[35m)
+radiates energy, which is then reflected back to the sensor.
+Active sensors give direction and range, but at a price.
+Since the sensor is giving off energy, it will be detected.
+
+} T Help for SCAN command
+
+
+HELPSHI {[0m
+[1;35mTo activate your shields type:
+
+     [37mSHI
+
+[35mTo activate defense screens type:
+
+     [37mSCR
+
+[35mThe difference between [37mSHIELDS [35mand [37mSCREENS [35mis that shields will NOT
+allow you to fire through them.  Screens will.
+
+} T Help for SHI/SCR command
+
+
+HELPSRS {[0m
+[1;35mThe format for the [37mSHORT RANGE SCAN [35mcommand is:
+
+     [37mSRS <magnification>
+
+[35mDisplay position of other AFV's in the area.  Terrain is not shown.
+SRS will default to a magnification of 1 (your current province).
+You may also specify a magnification range from 1 to 10.
+
+} T Help for SRS command
+
+
+HELPLRS {[0m
+[1;35mThe format for the [37mLONG RANGE SCAN [35mcommand is:
+
+     [37mLRS
+
+[35mProvides general direction and distance to all units on the world.
+
+} T Help for LRS command
+
+
+HELPMAP {[0m
+[1;35mThe format for the [37mTERRAIN MAP [35mcommand is:
+
+     [37mMAP
+
+[35mThis will display the terrain of the province you are in.
+Terrain plays an important factor as to what areas you can
+move through as well as the cover it offers from enemy fire.
+
+Another player's armored fighting vehicle (AFV) will be indicated
+by letters (A-Z).  Capitol cities are represented by an [37m@[35m.  Weapons
+factories (for repairing vehicles or building nukes) are displayed
+as [37m#[35m. For details on the various terrain types that appear in the map
+type [33mHELP TERRAIN[35m.
+
+} T Help for MAP command
+
+
+HELPDISP {[0m
+[1;35mThe format for the [37mDISPLAY [35mcommand is:
+
+     [37mDISPLAY
+
+[35mDescription of your Armored Fighting Vehicle.
+
+} T Help for DISPLAY command
+
+
+HELPICR {[0m
+[1;35mThe format for the [37mINCOMING ORDINANCE CONTROL REPORT [35mcommand is:
+
+     [37mICR
+
+[35mYour fire control computer keeps track of all incoming missiles.
+
+} T Help for ICR command
+
+
+HELPLOAD {[0m
+[1;35mTo [37mLOAD [35ma nuclear warhead into its silo on your AFV, type:
+
+     [37mLOAD NUKE <bank #>
+
+[35mwhere [37m<bank #> [35mis an installed weapon bank (nuclear ready).
+You must be on a factory you own in order to do this. This will load
+1 nuclear warhead from your provincial supply into that bank.
+
+Remember, you must first build your nuclear weapons in factories
+before you can load them.
+
+} T Help for LOAD command
+
+
+HELPFCR {[0m
+[1;35mThe format for the [37mFIRE CONTROL REPORT [35mis:
+
+     [37mFCR
+
+FCR [35mtells you where or who your Fire Control Computer is directing
+your weapons too.  It will also indicate if that target is behind
+any cover and the percentage of fire error expected as a result
+of that cover.  The current weapon status and ammo/lifetime of
+each bank is also displayed.
+
+} T Help for FCR command
+
+
+HELPDCR {[0m
+[1;35mThe format for the [37mDAMAGE/DEFENSE CONTROL REPORT [35mis:
+
+     [37mDCR
+
+DCR [35mreports the Damage and Defense status of your AFV.
+Hull integrity is the amount of damage you can take before being
+destroyed.  Each defense system and its current status is listed.
+
+} T Help for DCR command
+
+
+HELPAMS {[0m
+[1;35mThe [37mANTI-MISSILE SYSTEM [35mis a rapid fire, point-defense machine gun
+capable if tracking, engaging, and destroying incoming missiles.
+While very effective, the system's primary drawback is its high
+ammunition consumption.  Because the system works by flooding the
+area with flechette munition, creating a virtual wall of defense,
+it consumes ammunition at an extraordinary rate.
+
+To activate it type "[37mAMS[35m", turn it off by typing [37mAMS [35magain.
+
+* Keep in mind that it will consume ammunition EACH second it is on.
+* Due to its tremendous rate of fire, the AMS will overheat if it's
+  kept active for very long. It's a good idea to let it cool down
+  when you are not using it.
+
+You can track the status of your [37mAMS [35mwith [37mDCR[35m.
+
+} T Help for AMS command
+
+
+HELPECM {[0m
+[1mELECTRONIC COUNTER MEASURES
+
+[35mThe [37mECM [35msuite is a broad-spectrum jamming and electronic countermeasure
+device designed to reduce the effectiveness of enemy scanning and
+surveillance equipment.
+
+To activate it type "[37mECM[35m", turn it off by typing [37mECM [35magain.
+
+[37mECM [35mnullifies scanning (even your own) and weapons targeting by
+flooding the area with intense radar, overpowering return signal.
+
+[5;36mEXCEPTION: [0;1;35mMissiles with HARM (high speed anti-radar) guidance
+do not require targeting; they home in on the energy given off
+by the [37mECM [35msignal. These missiles do not recognize friend or foe,
+the simply lock on the first available [37mECM [35msource.
+
+} T Help for ECM command
+
+
+HELPHOLO {[0m
+[1;35mThe [37mHOLOGRAPHIC GENERATOR [35mis designed to reduce the effectiveness
+of enemy surveillance equipment by projecting an image of your AFV
+at a different location. Anyone attempting passive scanning
+([33mSIGHT[35m) will see the hologram. Active scanning ([33mSCAN[35m), however, will
+disrupt the image. In addition, use of your [32mECM [35mwill also disrupt
+your OWN hologram (but not others).
+
+To activate it type "[37mHOLO[35m", turn it off by typing [37mHOLO [35magain.
+
+Due to power consumption, the image will only last so long until
+the [37mHOLOGRAPHIC PROJECTOR [35mneeds to recharge.
+
+A holographic image is a great way to prevent someone from
+sneaking up on you.
+
+} T Help for HOLO command
+
+
+HELPHELM {[0m
+[1;35mThe format for the [37mHELM [35mcommand is:
+
+     [37mHELM
+
+HELM [35mreports your current navigation information as well as any
+defensive cover bonus you might receive for the terrain you are in.
+
+} T Help for HELM command
+
+
+HELPSURV {[0m
+[1;35mThe format for the [37mSURVEY [35mcommand is:
+
+     [37mSURVEY
+
+[35mThis will give you details about the current province you are in.
+Economic conditions, resources, and contentment of the masses.  If it is
+YOUR province, it will also list industrial settings and population.
+
+} T Help for SURV command
+
+
+HELPTOP {[0m
+[1;35mThe format for the [37mTOP [35mcommand is:
+
+     [37mTOP
+
+[35mDisplays [37mTOP PLAYERS [35mand Superpowers.
+
+} T Help for TOP command
+
+
+HELPHELP {[0m
+[1;35mTo get help on a topic type [37mHELP <topic name or topic number>[35m.
+To get a list of available help topics type [37mHELP [35mby itself.
+
+Help can be shortened to "[5;37m?[0;1;35m".
+
+} T Help for HELP command
+
+
+HELPNAME {[0m
+[1;35mThe format for the [37mNAME [35mcommand is:
+
+     [37mNAME AFV <name>
+     NAME PROVINCE <name>
+     NAME NATION <name>
+
+[35mWhere [37m<name> [35mcan be any text string up to 30 characters long.
+
+[37mAFV [35mwill assign the given name to your current Armored Fighting Vehicle.
+[37mPROVINCE [35massigns a name to an individual province you own.
+[37mNATION [35mwill let you assign yourself a national name. You can also use this
+as an alliance name to indicate members of a team.
+
+} T Help for NAME command
+
+
+HELPSELF {[0m
+[1;35mThe format for the [37mSELF DESTRUCTION [35mcommand is:
+
+     [37mSELF START  [35m- Initiate self destruction sequence.
+     [37mSELF STOP   [35m- Abort self destruction sequence.
+
+Anyone in the immediate area when your vehicle goes will receive damage.
+The larger your vehicle, the larger the blast area and damage.
+
+} T Help for SELF destruction command
+
+
+HELPWHO {[0m
+[1;35mTo see [37mWHO [35mis currently in the game, type:
+
+     [37mWHO
+
+[35mAnyone currently playing will be listed.
+
+} T Help for WHO command
+
+
+HELPREPA {[0m
+[1;35mThe format for the [37mREPAIR [35mcommand is:
+
+     [37mREPAIR
+
+[35mExecute this command while you are in a zone with a factory or Capital
+you own. It will instruct your people to begin work on your AFV,
+repairing hull damage, loading weapons, and stocking ammo.
+
+Factory repairs are much faster than field repairs normally handled by
+your AFV crew. The factory is the only place you can repair Hull damage.
+
+While you are in your factory getting repairs, you won't be able to fire
+weapons or use your defense systems (after all they're being worked on).
+However, you will be able to add new weapons and defenses, replace your
+chassis, upgrade your hull type, etc.  See the [33mLIST [35mand [33mADD [35mcommands
+for details on how to upgrade your AFV.
+
+} T Help for REPAIR command
+
+
+HELPLIST {[0m
+[1;35mThe format for the [37mLIST [35mcommand is:
+
+     [37mLIST W   [35m- to list the various Weapon systems available.
+     [37mLIST D   [35m- to list the various Defense systems available.
+     [37mLIST H   [35m- to list the various Hulls available.
+     [37mLIST A   [35m- to list the various Armor types available.
+     [37mLIST C   [35m- to list the various Chassis available.
+     [37mLIST F   [35m- to list the various Fire control systems available.
+
+When you are repairing your vehicle in a factory, you may also upgrade
+the various systems on your unit.  Use the [37mLIST [35mcommand to see what's
+available and then the [33mADD [35mcommand (see [33mHELP ADD[35m) to instruct your
+factory workers to install/upgrade that system.
+
+} T Help for LIST command
+
+
+HELPADD {[0m
+[1;35mThe format for the [37mADD [35mcommand is:
+
+     [37mADD W <#>  [35m- add Weapon system number to your unit.
+     [37mADD D <#>  [35m- add Defense system number to your unit.
+     [37mADD H <#>  [35m- replace Hull on your unit.
+     [37mADD A <#>  [35m- replace Armor on your unit.
+     [37mADD C <#>  [35m- replace Chassis on your unit.
+     [37mADD F <#>  [35m- replace Fire Control on your unit.
+
+Where [37m<#> [35mis the number that appears by the items in the [33mLIST [35mcommand.
+
+When you are repairing your vehicle in a factory, you may also upgrade
+the various systems on your unit.  Use the [33mLIST [35mcommand to see what's
+available and then the [37mADD [35mcommand to instruct your factory workers
+to install/upgrade that system.
+
+The [37mADD [35mcommand is only available when you are [33mREPAIR[35ming in a factory.
+
+} T Help for ADD command
+
+
+HELPDROP {[0m
+[1;35mThe format for the [37mDROP [35mcommand is:
+
+     [37mDROP <bank number>
+
+[35mUse the [37mDROP [35mcommand along with the [33mLIST [35mand [33mADD [35mcommands to upgrade
+weapons systems on your vehicle. If you have a weapon installed in
+the given bank number, it will be removed. This frees up the weapon
+bank in which you can [33mADD [35manother weapon.
+
+The [37mDROP [35mcommand is only available when you are [33mREPAIR[35ming in a factory.
+
+} T Help for DROP command
+
+
+HELPRPT {[0m
+[1;35mThe format for the [37mREPORT [35mcommand is:
+
+     [37mRPT [36mNATION    [35m- status of your nation
+     [37mRPT [36mPROVINCE  [35m- lists provinces still under your control
+
+The [36mNATION [35mparameter tells the status of your nation,
+its treasury, your score, and other items about your nation.
+
+You generate cash by defeating other units in combat and
+through taxes in the provinces you control. You increase
+your score the same way.
+
+Status will indicate when your nation has become a SuperPower.
+
+Use the [36mPROVINCE [35mparameter to list the provinces that you control.
+
+} T Help for REPORT command
+
+
+HELPBUIL {[0m
+[1;35mThe format for the [37mBUILD [35mcommand is:
+
+     [37mBUILD [36mCAPITAL
+     [37mBUILD [36mFACTORY
+
+[35mYou control a province by establishing a [36mCAPITAL [35min it, providing
+someone else has not already built a [36mCAPITAL [35min it. Factories
+product goods as well as provide a place for you to get repairs.
+
+To remove it, use [33mREMOVE[35m.  See the [33mREMOVE [35mcommand.
+
+} T Help for BUILD command
+
+
+HELPREMV {[0m
+[1;35mThe format for the [37mREMOVE [35mcommand is:
+
+     [37mREMOVE
+
+[35mThis dismantles a [36mFACTORY [35mor [36mCAPITAL [35min a province that you control.
+You must be in the same zone that your factory or Capital is in when
+you enter this command.  If you dismantle your Capital you will no
+longer control that province.
+
+See also the [33mBUILD [35mcommand.
+
+} T Help for REMOVE command
+
+
+HELPFIRE {[0m
+[1;35mThe format for the [37mFIRE [35mcommand is:
+
+     [37mFIRE <bank #> <optional parameters>
+
+[35mThis fires/launches/activates the current weapon installed in that bank.
+
+} T Help for FIRE command
+
+
+HELPHULL {[0;1;33m
+The size of an AFV gives a general indication of its intended
+role in combat, as well as determine the vehicle's damage and
+cargo capacity.  The larger the hull the more weapons and defense
+systems you can add to it.  Weapons have a modular design and are
+fit into "slots" on the hull.  Defensive system, by their nature,
+cover the ship and add to its weight.
+
+Heavier vehicles may require specific suspension types to be able
+to move.  All weights are given in metric tons.
+
+Due to their immense size, "very" and "super" heavy vehicles require
+air-cushion or anti-gravity suspension systems.  Any "heavy" or above
+cannot rest on Wheels.
+
+} T Help - hull size
+
+
+HELPARMR {[0m[2J
+[1;35mArmor helps protect the internal structure and critical components.
+When combined with the hull size it determines how much damage the
+unit can take.  The weight of armor also affects the maximum speed.
+
+ [36mREACTIVE ARMOR
+      [35mDeveloped by the Bolo units in 2103 to use "the enemy's strength
+      against him", reactive armor uses the very force of a kinetic
+      energy concussion to blow the direction away from the unit.
+      All kinetic (cannons/rifles/particle projectors) weaponry
+      cannot affect this armor.
+
+ [36mREFLEC
+      [35mLaser/Energy weapons will simply reflect off its surface.
+
+ [36mFERRO-FIBROUS
+      [35mUsing a complex weave of ferro-steel and titanium it protects
+      against the deadly effects of PLASMA.
+
+ [36mENDO-STEEL
+      [35mThe strongest synthetic metal known, only it can afford protection
+      against Fusion weapons.
+
+} T Help - armor
+
+
+HELPCHAS {[0m[2J
+[1;33mEach chassis is rated by the maximum speed it can travel and the
+terrains it can cross. Heavier vehicles may require a specific chassis
+to be able to move at all.  Terrain plays an important factor as to
+what areas you can move through as well as the cover it offers
+from enemy fire.  You should consider carefully what chassis to select.
+
+  [36mWHEELS[33m:        [35mCheap transport for flat open spaces, but can't move
+                 through swamps, mountains or water.
+
+  [36mTRACKS[33m:        [35mLike wheels, but also afford transport through swamps.
+
+  [36mLEGS[33m:          [35mCan cross all terrain except water.. but they're slow.
+
+  [36mAIR CUSHION[33m:   [35mCan cross all terrain except water, at high speeds!
+                 The main drawback.. because it is above terrain, it
+                 receives no bonus for ground cover.
+
+  [36mANTI-GRAVITY[33m:  [35mCan cross any terrain at extremely high speed!
+                 Like air cushions, it is above terrain and offers
+                 no bonus for defensive ground cover.
+
+} T Help - chassis
+
+
+HELPWPNS {[0m
+
+     [1;33mAs the weapons systems are too numerous to detail here,
+     please see the Player's Manual in the Forums.
+
+     [0mNOTE: you cannot buy nuclear weapons, you must build them.
+[0;1;35m
+} T Help - weapon system
+
+
+HELPDEFS {[0;1;33m
+
+     As the defense systems are too numerous to detail here,
+     please see the Player's Manual in the Forums.
+[0;1;35m
+} T Help - defense system
+
+
+HELPFCTL {[0m[2J[36mThe most important piece of equipment is the [1;35mFIRE CONTROL COMPUTER[0;36m.
+The chances of locking your weapons onto another are dictated by it.
+
+[1;32mMark I[33m:    Bargain basement FCC's only have an accuracy of 50%%,
+           limited scanning range, and reliability of 75%%.
+[32mMark II[33m:   A more efficient Mark unit provides greatly improved scan
+           and accuracy. 70%% accurate and reliable up to 80%%
+[32mMark III[33m:  The top of the line Mark unit provides a huge sensor radius
+           (up to 60 zones active and 120 passive), as well as being
+           90%% accurate and reliable.
+
+[36mArtemis V[33m: Equipped with the latest Psychotronic circuitry, Artemis V
+           uses its semi-sentient state to target at 95%% with a
+           reliability of 95%%.  It's active sensors outreach even the
+           MARK III at 100 zones, with passive stretching to 300.
+
+[37mHAL 2000[33m:  The quintessential fire control solution, [37mHAL [33mruns the gauntlet
+           of only the best sensor and scan media (reaching an incredible
+           1000 zones active and 1000 passive). [37mHAL [33mis a self-aware,
+           fully sentient computer.  With this he can target at 100%% with
+           100%% reliability.  [35m(Rumors have it that [37mHAL [35mhas taken over
+           a unit's command, but these as of now are unsubstantiated).
+
+} T Help - fire control
+
