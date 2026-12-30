@@ -1,0 +1,147 @@
+{
+  "candidate": "build/whole-dll/alias_link/INFCT.DLL",
+  "candidate_sha256": "7d843ed8516687ccf74dfcd7a9b38133e2b0600074a84917eecb4c7cf0b608a4",
+  "candidate_size": 112410,
+  "original_sha256": "da344568e0c47006e52cc981c458a3d13be4b01aeb3d720440636809d44e0801",
+  "original_size": 129698,
+  "exact_byte_diff_count": 114501,
+  "common_length_diffs": 97213,
+  "length_delta": -17288,
+  "first_diffs": [
+    148,
+    158,
+    172,
+    174,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    208,
+    210,
+    214,
+    216,
+    224,
+    232,
+    234,
+    238,
+    240,
+    242,
+    246,
+    248,
+    256,
+    264,
+    272,
+    274,
+    275,
+    277
+  ],
+  "header_diffs": 679,
+  "original_segment_regions": [
+    {
+      "segment": 1,
+      "byte_diffs_at_same_file_offset": 3951
+    },
+    {
+      "segment": 2,
+      "byte_diffs_at_same_file_offset": 8808
+    },
+    {
+      "segment": 3,
+      "byte_diffs_at_same_file_offset": 7215
+    },
+    {
+      "segment": 4,
+      "byte_diffs_at_same_file_offset": 6408
+    },
+    {
+      "segment": 5,
+      "byte_diffs_at_same_file_offset": 5085
+    },
+    {
+      "segment": 6,
+      "byte_diffs_at_same_file_offset": 7249
+    },
+    {
+      "segment": 7,
+      "byte_diffs_at_same_file_offset": 26173
+    },
+    {
+      "segment": 8,
+      "byte_diffs_at_same_file_offset": 377
+    },
+    {
+      "segment": 9,
+      "byte_diffs_at_same_file_offset": 1379
+    },
+    {
+      "segment": 10,
+      "byte_diffs_at_same_file_offset": 801
+    },
+    {
+      "segment": 11,
+      "byte_diffs_at_same_file_offset": 2136
+    },
+    {
+      "segment": 12,
+      "byte_diffs_at_same_file_offset": 411
+    },
+    {
+      "segment": 13,
+      "byte_diffs_at_same_file_offset": 214
+    },
+    {
+      "segment": 14,
+      "byte_diffs_at_same_file_offset": 4265
+    },
+    {
+      "segment": 15,
+      "byte_diffs_at_same_file_offset": 36
+    },
+    {
+      "segment": 16,
+      "byte_diffs_at_same_file_offset": 67
+    },
+    {
+      "segment": 17,
+      "byte_diffs_at_same_file_offset": 24
+    },
+    {
+      "segment": 18,
+      "byte_diffs_at_same_file_offset": 128
+    },
+    {
+      "segment": 19,
+      "byte_diffs_at_same_file_offset": 13
+    },
+    {
+      "segment": 20,
+      "byte_diffs_at_same_file_offset": 16
+    },
+    {
+      "segment": 21,
+      "byte_diffs_at_same_file_offset": 14
+    },
+    {
+      "segment": 22,
+      "byte_diffs_at_same_file_offset": 18
+    },
+    {
+      "segment": 23,
+      "byte_diffs_at_same_file_offset": 1771
+    },
+    {
+      "segment": 24,
+      "byte_diffs_at_same_file_offset": 162
+    },
+    {
+      "segment": 25,
+      "byte_diffs_at_same_file_offset": 0
+    }
+  ]
+}

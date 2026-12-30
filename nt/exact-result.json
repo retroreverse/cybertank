@@ -1,0 +1,35 @@
+{
+  "target_sha256": "9e8bb889eff25d0145c86cdddf37835462fa11a5ff0c6b248671d7741f7ed002",
+  "candidate_sha256": "9e8bb889eff25d0145c86cdddf37835462fa11a5ff0c6b248671d7741f7ed002",
+  "target_size": 81920,
+  "candidate_size": 81920,
+  "total_byte_diff": 0,
+  "pe_header_byte_diff": 0,
+  "regions": {
+    "CODE": {
+      "target_bytes": 56832,
+      "candidate_bytes": 56832,
+      "byte_diff": 0
+    },
+    "DATA": {
+      "target_bytes": 13824,
+      "candidate_bytes": 13824,
+      "byte_diff": 0
+    },
+    ".idata": {
+      "target_bytes": 2560,
+      "candidate_bytes": 2560,
+      "byte_diff": 0
+    },
+    ".edata": {
+      "target_bytes": 512,
+      "candidate_bytes": 512,
+      "byte_diff": 0
+    },
+    ".reloc": {
+      "target_bytes": 5120,
+      "candidate_bytes": 5120,
+      "byte_diff": 0
+    }
+  }
+}

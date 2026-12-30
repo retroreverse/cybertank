@@ -1,9 +1,8 @@
-"""Headless DOSBox Staging runner for the whole-DLL build (Borland C++ 5.01, TASM 4.0, TLINK 7.1).
+"""Headless DOSBox Staging runner for the INFCT.DLL whole-DLL build (Borland C++ 3.1, TLINK 5.1).
 
     dos.py <workdir> <batch-file-in-workdir> [timeout]
 
-Mounts  B: Borland C++ 5.01 (BCC, IMPLIB, TLINK 7.1.32.2, headers)   I: TASM 4.0   P: Phar Lap 286 3.12
-        S: Worldgroup 3.00 SDK INC
+Mounts  B: Borland C++ 3.1   P: Phar Lap RUN286 BC3 libraries   S: Worldgroup 2 SDK src
         C: workdir (cwd)
 No window, no sound (SDL dummy drivers, DISPLAY unset).  Nothing but the batch runs.
 """
@@ -12,10 +11,9 @@ from pathlib import Path
 
 DEDOS = Path.home().joinpath('agent/dedos')
 MOUNTS = {
-    'b': DEDOS / 'research/elwynor-rebuilds/ezeglobs/I/BC5',
-    'i': DEDOS / 'research/dos-ico/toolchain/BC50',
-    'p': DEDOS / 'research/dos-ico/toolchain/PHAR312',
-    's': Path.home().joinpath('agent/wgmod/wg312-recovery/older-cd/dos/unpacked/GALSRC/SRC__INCDOS.ZIP/INC'),
+    'b': DEDOS / 'research/mbbs-62-td/toolchain/BC31',
+    'p': DEDOS / 'research/mbbs-62-td/toolchain/RUN286/BC3/LIB',
+    's': DEDOS / 'research/wg200-patches/work/base200/src',
 }
 CONF = "[sdl]\noutput=surface\n[dosbox]\nmemsize=32\n[cpu]\ncore=normal\ncpu_cycles=max\n[mixer]\nnosound=true\n"
 
@@ -30,7 +28,7 @@ def run(work, batch, timeout=600):
         q = work / ('xdg-' + kind.lower()); q.mkdir(exist_ok=True); env['XDG_' + kind + '_HOME'] = str(q)
     args = ['timeout', str(timeout), 'dosbox-staging', '-conf', str(conf), '-noprimaryconf']
     for d, p in MOUNTS.items():
-        args += ['-c', f'mount {d} "{p}" -ro']
+        args += ['-c', f'mount {d} {p}']
     args += ['-c', f'mount c {work}', '-c', 'c:', '-c', batch, '-c', 'exit']
     with (work / 'dosbox.log').open('w') as f:
         return subprocess.run(args, env=env, stdout=f, stderr=subprocess.STDOUT).returncode

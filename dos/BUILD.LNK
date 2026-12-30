@@ -1,12 +1,17 @@
-C0WGDLL.OBJ P:\BC4\LIB\FPDMY.OBJ +
+PAD p:\c0phdll p:\fpdmy +
 G02 +
+D09 +
 G03 +
+D10 +
 G04 +
+D11 +
 G05 +
+D12 +
 G06 +
+D13 +
 G07 +
-G08
+D14
 INFCT.DLL
-INFCT.MAP
-PHAPI WGSERVER GALGSBL GALME B:\LIB\MATHH /m /n /s /Twd
-NODEF.DEF
+INFCT.MAP /m
+p:\phapi b:\lib\mathh INFREG GALIMP GSBLIMP p:\bch286 /Twd /s /n
+INFCT.DEF

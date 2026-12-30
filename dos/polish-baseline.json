@@ -1,0 +1,20 @@
+{
+  "gotos": 11,
+  "placeholders": [],
+  "pruned": [
+    "data_units",
+    "alias_units",
+    "alias_link",
+    "link",
+    "part04_5",
+    "part04_55",
+    "raw-bytes-backup",
+    "link_alias.py",
+    "link_probe.py",
+    "link_diagnostics.json",
+    "alias_link_diagnostics.json",
+    "alias_map.json",
+    "prepare.raw-bytes-backup.py",
+    "gen/wholedll.raw-bytes-backup.py"
+  ]
+}

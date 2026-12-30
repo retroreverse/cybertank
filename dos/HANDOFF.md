@@ -1,84 +1,127 @@
-# Cybertank 2.0 for Worldgroup 3 DOS: whole-DLL reconstruction
+# Handoff: names and types in the whole-DLL build (2026-12-22)
 
-`INFCT.DLL`, 130,052 bytes, SHA-256 `1bec69614c338cbf175d1fd8a492d0d5c6ef7e444d1e2215504b71d73c679086`.
-The rebuilt file is byte-identical to the one in `Cybertank 2.0 DOS.zip` (`INFCT.ZIP` / `INFCT.DLL`).
+The generated sources of `INFCT.DLL` no longer hold placeholder names. The DLL is still
+byte-identical to the vendor's.
 
-    python3 build.py        # clean, stage, compile, link, compare; exits with the status of cmp -s
+| check | result |
+|---|---|
+| clean build (all generated files and `stage/` deleted, then `python3 build.py`) | exit 0, TLINK exit 0, 0 errors, 0 unresolved symbols |
+| `cmp -s INFCT.DLL orig-uncracked/INFCT.DLL` | exit 0 |
+| size, SHA-256 | 129,698 bytes, `b8b6622185c1edfe6e76adb4a8e6e2e4baee0c89b35dfb95b53775c9e939bbf3` |
+| `python3 fdiff.py` | 0 of 162 functions differ |
+| `python3 compare.py --functions` | 0 of 162 functions differ at their original address |
+| inline assembly, `__emit__`, pseudo-registers | 0 |
+| runs of raw hex bytes in `G*.C`, `D*.C`, `CYBTANK.H` | 0 |
+| post-link patching | none: `INFCT.DLL` is what TLINK writes |
+| files in `src/` and in `build/` outside this directory | unchanged (SHA-256 list before and after) |
 
-Every generated file is deleted first. The build runs in headless DOSBox Staging. Only this directory is written.
+## Before and after
 
-## Sources
+Distinct identifiers in `G02..G08.C`, `D09..D14.C`, `D23.C` and `CYBTANK.H`, comments and strings left out.
 
-| File | Code / data segment | Contents |
-|---|---|---|
-| `CYBTANK.H` | | record layouts (with size checks), variables, prototypes |
-| `G02.C` | 2 / 9 | module entry points, menu, nightly run, demo counter (18 functions) |
-| `G03.C` | 3 / 10 | weapons and firing (12) |
-| `G04.C` | 4 / 11 | the tank shop, mechanoid creation (27) |
-| `G05.C` | 5 / 12 | messages, distances, damage (25) |
-| `G06.C` | 6 / 13 | real-time ticks (17) |
-| `G07.C` | 7 / 14 | player commands (61) |
-| `G08.C` | 8 / 15 | activation (3) |
+| | before | after |
+|---|---:|---:|
+| `unk_*`, `bss_*`, `pad_*` | 0 | 0 |
+| data objects named by address (`d09_06a7`) | 595 | 0 |
+| functions named by address (`sub_07_31fb`) | 157 of 162 | 0 |
+| placeholder members (`unknown_40`, `reserved5c`, `field_e0`, `property_46`) | 126 | 0 |
+| members made up by the generator (`f0c`) | 24 | 0 |
+| structures made up by the generator (`d09_004d_t`) | 2 | 0 |
+| per-shard structures (`p05a_P05Tank`, `p06a_Ct06Vehicle`) | 186 | 0 |
+| per-shard view types (`ct06_current__p06a`) | 1,018 | 0 |
+| casts through those view types | 1,155 | 0 |
+| pseudo-register uses (`_AX`) | 3 | 0 |
+| lines, `G*.C` | 10,198 | 5,176 |
+| lines, `D*.C` | 1,570 | 1,205 |
+| lines, `CYBTANK.H` | none | 408 |
 
-That is 163 functions, all in C. The C has no inline assembly, no `__emit__` and no byte dumps, and nothing is patched
-after TLINK. The comment above each function is its segment:offset in the DLL. Message numbers come from the vendor's
-own `INFCTMSG.MSG` through the SDK's `WGSMSX.EXE`. Names of functions, variables and fields are ours, not the author's.
+The `unk_*`/`bss_*`/`pad_*` patterns were already absent. The placeholders were the
+address-made names in the rows below them.
 
-`G08.C` and `INFCT.DLL` contain the activation table, and `INFCTMSG.MSG`, `orig/` and the libraries are vendor files.
-**Do not publish or commit those.** `prepare.py` stages the vendor files again on each build, `G08.C` is kept by hand.
+## How it works
 
-## Toolchain
+`G*.C`, `D*.C` and `CYBTANK.H` are generated: **edit the files in `gen/`, not the output.**
 
-| Tool | Version | SHA-256 starts |
-|---|---|---|
-| `BCC.EXE` | Borland C++ 5.01 (its banner says 5.0) | `538956c320d6835f` |
-| `TLINK.EXE` | 7.1.32.2, from the same kit | `56119244595b4568` |
-| `MATHH.LIB` | Borland C++ 5.01 | `147253ccf4a88be1` |
-| `FPDMY.OBJ`, `PHAPI.LIB` | Phar Lap 286 DOS-Extender 3.12, BC4 set | `a06d4598b3090723`, `9a3858381611d55b` |
-| `TASM.EXE` | 4.0, for the start-up object only | `30b5dd70bb8d9770` |
-| headers, `.DEF` files, `WGSMSX.EXE` | Worldgroup 3.00 DOS SDK | |
+| file | holds |
+|---|---|
+| `gen/names.py` | the name of every function and data object by address, with its type; `TABLES` names the texts that only tables point at |
+| `gen/cybtank.h` | the record layouts (`Tank`, `Session`, `Province`, `Account`, `WeaponType`, ...) with member offsets and size checks |
+| `gen/canon.py` | rewrites the staged shard copies to those names and types; `EDITS`, `ARRAYS` and `TIDY` hold the hand-made changes |
+| `CYBTANK.H` | output: `gen/cybtank.h` plus a prototype of each of the 162 functions |
 
-- Compiler flags are the SDK's own (`GCRULES.MAK`, `OS=DOS MODEL=P`):
-  `-2 -DGCDOS -DGCDOSP -DPACSOFT -P-c -d -DTSC_C -mh! -h -Tt -K -c -Ob -Oe -Os -k- -Ol -Op`. Only the warning switches differ.
-- Borland C++ 4.52 and three 5.0 builds (October 1995, January 1996, release) were tried and rejected: they turn
-  `test word ...,1` into `test byte ...,1`, the DLL does not.
-- Link order: `C0WGDLL FPDMY G02..G08`, then `PHAPI WGSERVER GALGSBL GALME MATHH`, `/m /n /s /Twd`, `NODEF.DEF`.
+`canon.py` finds the byte offset of each member access in the shard's own structure and writes
+the member of the `cybtank.h` structure at that offset. An offset that does not resolve stops
+the build. To rename something, change `gen/names.py` or `gen/cybtank.h`, run `python3 build.py`,
+then `cmp`.
 
-### One reconstructed input: the start-up object
+The number in the comment in front of each function and data object is its original address.
 
-The SDK links `bc5\lib\c0phdll.obj`, and no copy of that Phar Lap object is known here. `C0WGDLL.OBJ` replaces it. It is
-assembled from this workspace's reconstruction (`research/dos-gsbl-wg3/src96/c0wgdll.asm`) plus the empty `FARORDER`
-segment, the same object as in the exact Fazuul build. So "no assembly" holds for the game's code, not for
-this start-up object, which is an assembly file in `C0WGDLL.ASM`.
+## Where the names come from
 
-## What changed from 1.1 to 2.0 (DOS)
+- The module's own text: the sysop DEBUG command prints field labels, and `INFCTMSG.MSG` has the option names and descriptions.
+- The command table for the `cmd_*` functions, and the tables' own strings for `weapon_*`, `hull_*`, `topic_*` and so on.
+- What the code does with a value. These names are inferences. A matching build proves the
+  layout, sizes and types, not that the vendor used the same names.
+- `cybertank-nt-decomp` has only address names, so it gave none.
 
-Behaviour:
+Members called `unused` (six) are bytes that no function of the DLL names. In the bank flags of
+a tank (`WeaponSlot.flags`) bit 2 is cleared but never tested, so it has no meaning on record.
 
-- **Player's manual.** New option `DOCRPT` (message 36, so every later message number is one higher). Menu entry 6 now
-  shows the manual (state 6), and the Hall of Heroes moved to 7. Hang-up closes the file in the new state too.
-- **Demo.** It expires after more than 21 days (was 14). `count_demo_day` has a new argument: the first start of an
-  unregistered copy calls it with 1, which wipes the player and tank files at once. The nightly run passes 0.
-- **Expiration notice.** New function `send_expiration_notice` (2:2619) sends the local "Sysop" an e-mail that
-  bears the vendor's address as its sender, through `simpsnd` of `GALME`, whenever the demo is reset.
-- **Activation.** 21 built-in activation records (12 in 1.1).
-- The menu heading shows "3.0" (was "1.2"), and the expiry audit line reads "CYBERTANK -  DEMO EXPIRED".
+## Left as it is
 
-Port to Worldgroup 3:
+- `usrnum_volatile`: a second import name for `usrnum`, used twice in `cmd_send` (`G07.C`).
+  The shard declares it `volatile`. It was there before, as a numbered alias.
+- `#define usrnum sdk_usrnum` and the like at the top of each unit: the SDK headers make only the
+  first variable of a list far, so the units declare these variables themselves.
+- `D10.C` compiles with 8 "suspicious pointer conversion" warnings. They are new: the weapon
+  table's handlers now have a prototype, and 8 entries hold a handler that takes no arguments.
+- `D23.C` and `orig-uncracked/INFCT.DLL` hold the vendor's activation tables. Do not quote or commit them.
 
-- Btrieve calls became the `dfa*` functions, `setmem` became `memset`, `user[]` became `usroff()`.
-- Imports are `PHAPI`, `WGSERVER`, `GALGSBL`, `GALME` (were `DOSCALLS`, `PHAPI`, `MAJORBBS`, `GALGSBL`). The only export
-  is `_INIT__INFCT`; 1.1 also exported `BCC286_EXE`.
-- 18 segments instead of 25.
+## Tier-3 cleanup and Paladine polish (2026-12-22)
 
-Source form: many `else` chains became "message, send, return" guards, G02's zero-initialised variables lie in
-the opposite order, and floating constants that were variables in our 1.1 source are plain literals.
+This pass started with zero placeholder identifiers and 11 executable `goto`s. It ends with
+zero placeholders and nine `goto`s, each explained with an adjacent `(sic)` comment. The two
+jumps in `damage_tank` became calls followed by returns: BCC emits precisely the same bytes.
+Equivalent rewrites of `fire_weapon`, `victory_text` and `cmd_build` changed machine code and
+were rejected. Those nine shared branch targets preserve the original Borland jump layout.
+`usrnum_volatile` now carries its own `(sic)` reload explanation.
 
-Bugs of the original, kept: `shop_message` tests `message == -1` although callers pass -1 in the other argument when
-there is nothing to show; `victory_text` calls 95 to 99 percent "easily defeated"; "Manaul" is misspelt.
+All 162 functions have an author comment ending in `Original address: SS:OOOO.`. The generator
+gets those addresses from the same function map used to name the functions. `gen/polish.py`
+holds the documentation and the one accepted control-flow rewrite; `gen/wholedll.py` applies it
+when writing each function. Both `gen/cybtank.h` and the generated header spell record offsets
+as `+0xNN`; the audit independently checks all 141 annotated declaration offsets against the
+parsed, packed record layout (a grouped declaration annotates its first member).
 
-## Verification
+Verified-unused paths removed after checking the active build, generator and comparisons:
 
-- `python3 build.py`: 7 of 7 units compile without errors, TLINK exit 0, `cmp -s` exit 0, SHA-256 as above.
-- `build.py` checks the SHA-256 of the reference it extracts from the archive before it compares.
-- Not done: the DLL was not run in a Worldgroup system. Identity with the shipped file is the whole claim.
+- `data_units/`, `alias_units/`, `alias_link/`, `link/`, `part04_5/`, `part04_55/`, `raw-bytes-backup/`
+- `link_alias.py`, `link_probe.py`, `link_diagnostics.json`, `alias_link_diagnostics.json`, `alias_map.json`
+- `prepare.raw-bytes-backup.py`, `gen/wholedll.raw-bytes-backup.py`
+
+`orig-uncracked/` is retained. `polish-baseline.json` records the before counts and removal list.
+No protected activation table contents were included in audit output.
+
+The previous verification gap was that a byte-identical DLL alone did not check documentation,
+field annotations, placeholder names or unexplained code-generation constructs. `audit_polish.py`
+now checks those classes, all original function addresses, absence of inline assembly/raw byte
+runs, the pruned paths and whole-DLL identity. `build.py` runs it after a successful link.
+`python3 audit_polish.py --self-test` also runs six in-memory negative tests to ensure malformed
+sources and annotations are rejected. These are presentation/build changes, with no runtime
+behavior change or parity-harness/spec change outside this directory.
+
+Final verification after deleting generated C/header/config files, objects, libraries, DLL/map
+and all of `stage/`:
+
+| Check | Result |
+|---|---|
+| `python3 build.py` | exit 0, TLINK exit 0, no errors/unresolved symbols; integrated audit PASS |
+| `cmp -s INFCT.DLL orig-uncracked/INFCT.DLL` | exit 0 |
+| `python3 fdiff.py` | 0/162 functions differ |
+| `python3 compare.py --functions` | 0/162 functions differ at original addresses |
+| `python3 audit_polish.py --self-test` | PASS, six rejection classes |
+| Size | 129,698 bytes |
+| SHA-256 | `b8b6622185c1edfe6e76adb4a8e6e2e4baee0c89b35dfb95b53775c9e939bbf3` |
+
+Build and verification output is in `polish-clean-build.log` and `polish-verification.log`.
+Only this whole-DLL directory was edited for this module. No commits or pushes were made.

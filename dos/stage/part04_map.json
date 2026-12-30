@@ -1,0 +1,533 @@
+{
+ "symbols": {
+  "_percent_text": {
+   "segment": 7,
+   "offset": 9114
+  },
+  "_terrain_cover": {
+   "segment": 5,
+   "offset": 2591
+  },
+  "_in_neutral_zone": {
+   "segment": 5,
+   "offset": 2676
+  },
+  "_terrain_types": {
+   "segment": 9,
+   "offset": 0
+  },
+  "_neutral_zone_enabled": {
+   "segment": 9,
+   "offset": 1629
+  },
+  "_neutral_zone_row": {
+   "segment": 9,
+   "offset": 1627
+  },
+  "_neutral_zone_col": {
+   "segment": 9,
+   "offset": 1625
+  },
+  "_sessions": {
+   "segment": 9,
+   "offset": 1707
+  },
+  "_send_to_all": {
+   "segment": 5,
+   "offset": 52
+  },
+  "_send_to_others": {
+   "segment": 5,
+   "offset": 117
+  },
+  "_scratch_text": {
+   "segment": 9,
+   "offset": 1513
+  },
+  "_tank_models": {
+   "segment": 11,
+   "offset": 434
+  },
+  "_daily_log": {
+   "segment": 9,
+   "offset": 1609
+  },
+  "_tank_db": {
+   "segment": 9,
+   "offset": 1593
+  },
+  "_create_mechanoid": {
+   "segment": 4,
+   "offset": 5308
+  },
+  "_combat_log": {
+   "segment": 12,
+   "offset": 116
+  },
+  "_province_number_format": {
+   "segment": 12,
+   "offset": 139
+  },
+  "_province_text_format": {
+   "segment": 12,
+   "offset": 154
+  },
+  "_guard_won_log": {
+   "segment": 12,
+   "offset": 157
+  },
+  "_army_won_log": {
+   "segment": 12,
+   "offset": 209
+  },
+  "_weapon_type_count": {
+   "segment": 10,
+   "offset": 480
+  },
+  "_antimissile_percent": {
+   "segment": 9,
+   "offset": 1635
+  },
+  "_incoming_error": {
+   "segment": 13,
+   "offset": 18
+  },
+  "_outgoing_error": {
+   "segment": 13,
+   "offset": 114
+  },
+  "_missile_error_format": {
+   "segment": 13,
+   "offset": 92
+  },
+  "_send_to_others_in_province": {
+   "segment": 5,
+   "offset": 526
+  },
+  "_hull_text": {
+   "segment": 13,
+   "offset": 182
+  },
+  "_system_types": {
+   "segment": 11,
+   "offset": 344
+  },
+  "_chassis_types": {
+   "segment": 11,
+   "offset": 120
+  },
+  "_fire_control_types": {
+   "segment": 11,
+   "offset": 264
+  },
+  "_shield_absorption": {
+   "segment": 9,
+   "offset": 1639
+  },
+  "_screen_absorption": {
+   "segment": 9,
+   "offset": 1637
+  },
+  "_province_db": {
+   "segment": 9,
+   "offset": 1597
+  },
+  "_load_key": {
+   "segment": 12,
+   "offset": 62
+  },
+  "_province_read_error": {
+   "segment": 12,
+   "offset": 380
+  },
+  "_run_hologram": {
+   "segment": 6,
+   "offset": 4950
+  },
+  "_count_down_self_destruct": {
+   "segment": 6,
+   "offset": 5215
+  },
+  "_north_text": {
+   "segment": 12,
+   "offset": 82
+  },
+  "_northeast_text": {
+   "segment": 12,
+   "offset": 84
+  },
+  "_east_text": {
+   "segment": 12,
+   "offset": 85
+  },
+  "_southeast_text": {
+   "segment": 12,
+   "offset": 87
+  },
+  "_south_text": {
+   "segment": 12,
+   "offset": 90
+  },
+  "_southwest_text": {
+   "segment": 12,
+   "offset": 92
+  },
+  "_west_text": {
+   "segment": 12,
+   "offset": 93
+  },
+  "_northwest_text": {
+   "segment": 12,
+   "offset": 95
+  },
+  "_no_heading_text": {
+   "segment": 12,
+   "offset": 98
+  },
+  "_effortlessly_text": {
+   "segment": 12,
+   "offset": 269
+  },
+  "_handily_text": {
+   "segment": 12,
+   "offset": 307
+  },
+  "_defeated_text": {
+   "segment": 12,
+   "offset": 282
+  },
+  "_narrowly_text": {
+   "segment": 12,
+   "offset": 324
+  },
+  "_barely_text": {
+   "segment": 12,
+   "offset": 342
+  },
+  "_easily_text": {
+   "segment": 12,
+   "offset": 291
+  },
+  "_miraculously_text": {
+   "segment": 12,
+   "offset": 358
+  },
+  "_mechanoid_count": {
+   "segment": 9,
+   "offset": 1659
+  },
+  "_infct_messages": {
+   "segment": 9,
+   "offset": 1613
+  },
+  "_weapon_types": {
+   "segment": 10,
+   "offset": 0
+  },
+  "_current_session": {
+   "segment": 9,
+   "offset": 1703
+  },
+  "_map_size": {
+   "segment": 9,
+   "offset": 1711
+  },
+  "_send_to_channel": {
+   "segment": 5,
+   "offset": 194
+  },
+  "_tank_bearing": {
+   "segment": 5,
+   "offset": 1838
+  },
+  "_zone_bearing": {
+   "segment": 5,
+   "offset": 1960
+  },
+  "_heading_name": {
+   "segment": 5,
+   "offset": 2258
+  },
+  "_nearest_heading": {
+   "segment": 5,
+   "offset": 2422
+  },
+  "_count_buildings": {
+   "segment": 5,
+   "offset": 2520
+  },
+  "_damage_tank": {
+   "segment": 5,
+   "offset": 2756
+  },
+  "_damage_component": {
+   "segment": 5,
+   "offset": 3087
+  },
+  "_destroy_tank": {
+   "segment": 5,
+   "offset": 3727
+  },
+  "_victory_text": {
+   "segment": 5,
+   "offset": 5010
+  },
+  "_load_province": {
+   "segment": 5,
+   "offset": 5167
+  },
+  "_movement_tick": {
+   "segment": 6,
+   "offset": 0
+  },
+  "_turn_tank": {
+   "segment": 6,
+   "offset": 293
+  },
+  "_change_speed": {
+   "segment": 6,
+   "offset": 392
+  },
+  "_move_tank": {
+   "segment": 6,
+   "offset": 480
+  },
+  "_weapons_tick": {
+   "segment": 6,
+   "offset": 1387
+  },
+  "_reload_weapons": {
+   "segment": 6,
+   "offset": 1599
+  },
+  "_advance_incoming": {
+   "segment": 6,
+   "offset": 1773
+  },
+  "_advance_outgoing": {
+   "segment": 6,
+   "offset": 2399
+  },
+  "_repair_tick": {
+   "segment": 6,
+   "offset": 2907
+  },
+  "_repair_tank": {
+   "segment": 6,
+   "offset": 3162
+  },
+  "_run_antimissile": {
+   "segment": 6,
+   "offset": 4609
+  },
+  "_fprintf": {
+   "module": "MAJORBBS",
+   "ordinal": 226
+  },
+  "_nterms": {
+   "module": "MAJORBBS",
+   "ordinal": 437
+  },
+  "_outprf": {
+   "module": "MAJORBBS",
+   "ordinal": 463
+  },
+  "_usrnum": {
+   "module": "MAJORBBS",
+   "ordinal": 628
+  },
+  "_prfmsg": {
+   "module": "MAJORBBS",
+   "ordinal": 476
+  },
+  "_obtbtv": {
+   "module": "MAJORBBS",
+   "ordinal": 444
+  },
+  "_setbtv": {
+   "module": "MAJORBBS",
+   "ordinal": 534
+  },
+  "_setmbk": {
+   "module": "MAJORBBS",
+   "ordinal": 543
+  },
+  "_rtkick": {
+   "module": "MAJORBBS",
+   "ordinal": 516
+  },
+  "_clrprf": {
+   "module": "MAJORBBS",
+   "ordinal": 113
+  },
+  "_prf": {
+   "module": "MAJORBBS",
+   "ordinal": 474
+  },
+  "_btupmt": {
+   "module": "GALGSBL",
+   "ordinal": 40
+  },
+  "_rand": {
+   "module": "MAJORBBS",
+   "ordinal": 486
+  },
+  "_delbtv": {
+   "module": "MAJORBBS",
+   "ordinal": 162
+  },
+  "_sprintf": {
+   "module": "MAJORBBS",
+   "ordinal": 560
+  },
+  "_l2as": {
+   "module": "MAJORBBS",
+   "ordinal": 377
+  },
+  "_user": {
+   "module": "MAJORBBS",
+   "ordinal": 625
+  }
+ },
+ "functions": [
+  {
+   "symbol": "_tank_bearing",
+   "segment": 5,
+   "offset": 1838,
+   "size": 122
+  },
+  {
+   "symbol": "_zone_bearing",
+   "segment": 5,
+   "offset": 1960,
+   "size": 298
+  },
+  {
+   "symbol": "_heading_name",
+   "segment": 5,
+   "offset": 2258,
+   "size": 132
+  },
+  {
+   "symbol": "_nearest_heading",
+   "segment": 5,
+   "offset": 2422,
+   "size": 98
+  },
+  {
+   "symbol": "_count_buildings",
+   "segment": 5,
+   "offset": 2520,
+   "size": 71
+  },
+  {
+   "symbol": "_terrain_cover",
+   "segment": 5,
+   "offset": 2591,
+   "size": 85
+  },
+  {
+   "symbol": "_in_neutral_zone",
+   "segment": 5,
+   "offset": 2676,
+   "size": 80
+  },
+  {
+   "symbol": "_damage_tank",
+   "segment": 5,
+   "offset": 2756,
+   "size": 331
+  },
+  {
+   "symbol": "_damage_component",
+   "segment": 5,
+   "offset": 3087,
+   "size": 640
+  },
+  {
+   "symbol": "_destroy_tank",
+   "segment": 5,
+   "offset": 3727,
+   "size": 1283
+  },
+  {
+   "symbol": "_victory_text",
+   "segment": 5,
+   "offset": 5010,
+   "size": 157
+  },
+  {
+   "symbol": "_load_province",
+   "segment": 5,
+   "offset": 5167,
+   "size": 121
+  },
+  {
+   "symbol": "_movement_tick",
+   "segment": 6,
+   "offset": 0,
+   "size": 293
+  },
+  {
+   "symbol": "_turn_tank",
+   "segment": 6,
+   "offset": 293,
+   "size": 99
+  },
+  {
+   "symbol": "_change_speed",
+   "segment": 6,
+   "offset": 392,
+   "size": 88
+  },
+  {
+   "symbol": "_move_tank",
+   "segment": 6,
+   "offset": 480,
+   "size": 875
+  },
+  {
+   "symbol": "_weapons_tick",
+   "segment": 6,
+   "offset": 1387,
+   "size": 212
+  },
+  {
+   "symbol": "_reload_weapons",
+   "segment": 6,
+   "offset": 1599,
+   "size": 174
+  },
+  {
+   "symbol": "_advance_incoming",
+   "segment": 6,
+   "offset": 1773,
+   "size": 626
+  },
+  {
+   "symbol": "_advance_outgoing",
+   "segment": 6,
+   "offset": 2399,
+   "size": 508
+  },
+  {
+   "symbol": "_repair_tick",
+   "segment": 6,
+   "offset": 2907,
+   "size": 255
+  },
+  {
+   "symbol": "_repair_tank",
+   "segment": 6,
+   "offset": 3162,
+   "size": 1447
+  },
+  {
+   "symbol": "_run_antimissile",
+   "segment": 6,
+   "offset": 4609,
+   "size": 341
+  }
+ ],
+ "units": {}
+}

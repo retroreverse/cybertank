@@ -1,0 +1,787 @@
+{
+ "symbols": {
+  "_province_db": {
+   "segment": 9,
+   "offset": 1597
+  },
+  "_current_session": {
+   "segment": 9,
+   "offset": 1703
+  },
+  "_weapon_types": {
+   "segment": 10,
+   "offset": 0
+  },
+  "_system_types": {
+   "segment": 11,
+   "offset": 344
+  },
+  "_send_to_channel": {
+   "segment": 5,
+   "offset": 194
+  },
+  "_send_to_others_in_province": {
+   "segment": 5,
+   "offset": 526
+  },
+  "_word_people": {
+   "segment": 14,
+   "offset": 4242
+  },
+  "_word_agg": {
+   "segment": 14,
+   "offset": 4249
+  },
+  "_word_score": {
+   "segment": 14,
+   "offset": 4253
+  },
+  "_word_super": {
+   "segment": 14,
+   "offset": 4259
+  },
+  "_terrain_types": {
+   "segment": 9,
+   "offset": 0
+  },
+  "_scratch_text": {
+   "segment": 9,
+   "offset": 1513
+  },
+  "_scratch_text2": {
+   "segment": 9,
+   "offset": 1433
+  },
+  "_province_key": {
+   "segment": 14,
+   "offset": 1406
+  },
+  "_turning_format": {
+   "segment": 14,
+   "offset": 3163
+  },
+  "_accelerating_format": {
+   "segment": 14,
+   "offset": 3176
+  },
+  "_decelerating_format": {
+   "segment": 14,
+   "offset": 3197
+  },
+  "_under_repair_text": {
+   "segment": 14,
+   "offset": 3218
+  },
+  "_province_not_found": {
+   "segment": 14,
+   "offset": 3233
+  },
+  "_heading_name": {
+   "segment": 5,
+   "offset": 2258
+  },
+  "_terrain_cover": {
+   "segment": 5,
+   "offset": 2591
+  },
+  "_critical_text": {
+   "segment": 14,
+   "offset": 3122
+  },
+  "_word_troopmax": {
+   "segment": 14,
+   "offset": 3285
+  },
+  "_word_farming": {
+   "segment": 14,
+   "offset": 3294
+  },
+  "_word_refining": {
+   "segment": 14,
+   "offset": 3302
+  },
+  "_word_mine": {
+   "segment": 14,
+   "offset": 3311
+  },
+  "_word_population": {
+   "segment": 14,
+   "offset": 3316
+  },
+  "_word_tax": {
+   "segment": 14,
+   "offset": 3327
+  },
+  "_word_levy": {
+   "segment": 14,
+   "offset": 3331
+  },
+  "_word_guard": {
+   "segment": 14,
+   "offset": 3336
+  },
+  "_word_formation": {
+   "segment": 14,
+   "offset": 3342
+  },
+  "_word_attack": {
+   "segment": 14,
+   "offset": 3352
+  },
+  "_line_end": {
+   "segment": 14,
+   "offset": 2665
+  },
+  "_debug_refused": {
+   "segment": 14,
+   "offset": 3359
+  },
+  "_debug_usage": {
+   "segment": 14,
+   "offset": 3368
+  },
+  "_debug_mechanoid": {
+   "segment": 14,
+   "offset": 3408
+  },
+  "_debug_player_head": {
+   "segment": 14,
+   "offset": 3460
+  },
+  "_debug_userid": {
+   "segment": 14,
+   "offset": 3476
+  },
+  "_debug_nation": {
+   "segment": 14,
+   "offset": 3490
+  },
+  "_debug_score": {
+   "segment": 14,
+   "offset": 3504
+  },
+  "_debug_ruler_score": {
+   "segment": 14,
+   "offset": 3518
+  },
+  "_debug_combat_score": {
+   "segment": 14,
+   "offset": 3532
+  },
+  "_debug_cash": {
+   "segment": 14,
+   "offset": 3546
+  },
+  "_debug_kills": {
+   "segment": 14,
+   "offset": 3560
+  },
+  "_debug_population": {
+   "segment": 14,
+   "offset": 3574
+  },
+  "_debug_flags": {
+   "segment": 14,
+   "offset": 3588
+  },
+  "_debug_last_tank_id": {
+   "segment": 14,
+   "offset": 3602
+  },
+  "_debug_tank_head": {
+   "segment": 14,
+   "offset": 3620
+  },
+  "_debug_tank_id": {
+   "segment": 14,
+   "offset": 3632
+  },
+  "_debug_tank_name": {
+   "segment": 14,
+   "offset": 3648
+  },
+  "_debug_tank_model": {
+   "segment": 14,
+   "offset": 3664
+  },
+  "_debug_tank_hull": {
+   "segment": 14,
+   "offset": 3680
+  },
+  "_debug_tank_chassis": {
+   "segment": 14,
+   "offset": 3696
+  },
+  "_debug_tank_fire_control": {
+   "segment": 14,
+   "offset": 3715
+  },
+  "_debug_tank_armor": {
+   "segment": 14,
+   "offset": 3734
+  },
+  "_debug_tank_heading": {
+   "segment": 14,
+   "offset": 3751
+  },
+  "_debug_tank_speed": {
+   "segment": 14,
+   "offset": 3788
+  },
+  "_debug_tank_top_speed": {
+   "segment": 14,
+   "offset": 3825
+  },
+  "_debug_tank_max_damage": {
+   "segment": 14,
+   "offset": 3842
+  },
+  "_debug_tank_damage": {
+   "segment": 14,
+   "offset": 3860
+  },
+  "_debug_tank_province": {
+   "segment": 14,
+   "offset": 3878
+  },
+  "_debug_tank_zone": {
+   "segment": 14,
+   "offset": 3905
+  },
+  "_debug_weapons_head": {
+   "segment": 14,
+   "offset": 3932
+  },
+  "_debug_weapon": {
+   "segment": 14,
+   "offset": 3997
+  },
+  "_debug_systems_head": {
+   "segment": 14,
+   "offset": 4068
+  },
+  "_debug_system": {
+   "segment": 14,
+   "offset": 4076
+  },
+  "_debug_position": {
+   "segment": 14,
+   "offset": 4097
+  },
+  "_debug_last_attacker": {
+   "segment": 14,
+   "offset": 4129
+  },
+  "_debug_incoming_head": {
+   "segment": 14,
+   "offset": 4145
+  },
+  "_debug_incoming": {
+   "segment": 14,
+   "offset": 4155
+  },
+  "_debug_outgoing_head": {
+   "segment": 14,
+   "offset": 4200
+  },
+  "_debug_outgoing": {
+   "segment": 14,
+   "offset": 4210
+  },
+  "_sessions": {
+   "segment": 9,
+   "offset": 1707
+  },
+  "_mechanoid_count": {
+   "segment": 9,
+   "offset": 1659
+  },
+  "_map_size": {
+   "segment": 9,
+   "offset": 1711
+  },
+  "_can_buy_weapon": {
+   "segment": 4,
+   "offset": 3148
+  },
+  "_can_buy_system": {
+   "segment": 4,
+   "offset": 4145
+  },
+  "_can_buy_hull": {
+   "segment": 4,
+   "offset": 1589
+  },
+  "_can_buy_armor": {
+   "segment": 4,
+   "offset": 2027
+  },
+  "_can_buy_chassis": {
+   "segment": 4,
+   "offset": 2468
+  },
+  "_can_buy_fire_control": {
+   "segment": 4,
+   "offset": 4711
+  },
+  "_install_weapon": {
+   "segment": 4,
+   "offset": 3345
+  },
+  "_install_system": {
+   "segment": 4,
+   "offset": 4278
+  },
+  "_install_hull": {
+   "segment": 4,
+   "offset": 1686
+  },
+  "_install_armor": {
+   "segment": 4,
+   "offset": 2124
+  },
+  "_install_chassis": {
+   "segment": 4,
+   "offset": 2675
+  },
+  "_install_fire_control": {
+   "segment": 4,
+   "offset": 4808
+  },
+  "_count_buildings": {
+   "segment": 5,
+   "offset": 2520
+  },
+  "_in_neutral_zone": {
+   "segment": 5,
+   "offset": 2676
+  },
+  "_capital_cost": {
+   "segment": 9,
+   "offset": 1641
+  },
+  "_factory_cost": {
+   "segment": 9,
+   "offset": 1645
+  },
+  "_max_factories": {
+   "segment": 9,
+   "offset": 1649
+  },
+  "_word_capital": {
+   "segment": 14,
+   "offset": 3238
+  },
+  "_word_factory": {
+   "segment": 14,
+   "offset": 3277
+  },
+  "_free_capital_text": {
+   "segment": 14,
+   "offset": 3246
+  },
+  "_format_number": {
+   "segment": 5,
+   "offset": 1057
+  },
+  "_default_debt": {
+   "segment": 9,
+   "offset": 1669
+  },
+  "_hull_types": {
+   "segment": 11,
+   "offset": 0
+  },
+  "_armor_types": {
+   "segment": 11,
+   "offset": 180
+  },
+  "_chassis_types": {
+   "segment": 11,
+   "offset": 120
+  },
+  "_fire_control_types": {
+   "segment": 11,
+   "offset": 264
+  },
+  "_damage_text": {
+   "segment": 7,
+   "offset": 17580
+  },
+  "_heat_text": {
+   "segment": 7,
+   "offset": 17670
+  },
+  "_cmd_incoming_report": {
+   "segment": 7,
+   "offset": 17775
+  },
+  "_cmd_helm": {
+   "segment": 7,
+   "offset": 17962
+  },
+  "_cmd_repair": {
+   "segment": 7,
+   "offset": 18559
+  },
+  "_cmd_load": {
+   "segment": 7,
+   "offset": 18960
+  },
+  "_cmd_list": {
+   "segment": 7,
+   "offset": 19471
+  },
+  "_cmd_add": {
+   "segment": 7,
+   "offset": 19628
+  },
+  "_cmd_drop": {
+   "segment": 7,
+   "offset": 20389
+  },
+  "_cmd_build": {
+   "segment": 7,
+   "offset": 20622
+  },
+  "_cmd_remove": {
+   "segment": 7,
+   "offset": 21937
+  },
+  "_cmd_set": {
+   "segment": 7,
+   "offset": 22523
+  },
+  "_cmd_ecm": {
+   "segment": 7,
+   "offset": 23725
+  },
+  "_cmd_antimissile": {
+   "segment": 7,
+   "offset": 24144
+  },
+  "_cmd_hologram": {
+   "segment": 7,
+   "offset": 24416
+  },
+  "_cmd_shield": {
+   "segment": 7,
+   "offset": 24749
+  },
+  "_cmd_screen": {
+   "segment": 7,
+   "offset": 24986
+  },
+  "_cmd_debug": {
+   "segment": 7,
+   "offset": 25223
+  },
+  "_debug_tank": {
+   "segment": 7,
+   "offset": 25946
+  },
+  "_select_province_db": {
+   "segment": 7,
+   "offset": 27057
+  },
+  "_cmd_sysop_set": {
+   "segment": 7,
+   "offset": 27088
+  },
+  "_activation_records": {
+   "segment": 23,
+   "offset": 0
+  },
+  "_check_activation": {
+   "segment": 8,
+   "offset": 0
+  },
+  "_decode_activation": {
+   "segment": 8,
+   "offset": 94
+  },
+  "_find_activation": {
+   "segment": 8,
+   "offset": 180
+  },
+  "_neutral_zone_col": {
+   "segment": 9,
+   "offset": 1625
+  },
+  "_neutral_zone_row": {
+   "segment": 9,
+   "offset": 1627
+  },
+  "_neutral_zone_enabled": {
+   "segment": 9,
+   "offset": 1629
+  },
+  "_percent_text": {
+   "segment": 7,
+   "offset": 9114
+  },
+  "_send_to_all": {
+   "segment": 5,
+   "offset": 52
+  },
+  "_send_to_others": {
+   "segment": 5,
+   "offset": 117
+  },
+  "_found_record": {
+   "segment": 23,
+   "offset": 1305
+  },
+  "_decoded_activation": {
+   "segment": 23,
+   "offset": 1296
+  },
+  "_setmem": {
+   "module": "MAJORBBS",
+   "ordinal": 544
+  },
+  "_nterms": {
+   "module": "MAJORBBS",
+   "ordinal": 437
+  },
+  "_stzcpy": {
+   "module": "MAJORBBS",
+   "ordinal": 589
+  },
+  "_usrptr": {
+   "module": "MAJORBBS",
+   "ordinal": 629
+  },
+  "_usrnum": {
+   "module": "MAJORBBS",
+   "ordinal": 628
+  },
+  "_prfmsg": {
+   "module": "MAJORBBS",
+   "ordinal": 476
+  },
+  "_margv": {
+   "module": "MAJORBBS",
+   "ordinal": 403
+  },
+  "_margc": {
+   "module": "MAJORBBS",
+   "ordinal": 401
+  },
+  "_obtbtv": {
+   "module": "MAJORBBS",
+   "ordinal": 444
+  },
+  "_usaptr": {
+   "module": "MAJORBBS",
+   "ordinal": 624
+  },
+  "_setbtv": {
+   "module": "MAJORBBS",
+   "ordinal": 534
+  },
+  "_prf": {
+   "module": "MAJORBBS",
+   "ordinal": 474
+  },
+  "_atol": {
+   "module": "MAJORBBS",
+   "ordinal": 77
+  },
+  "_sameas": {
+   "module": "MAJORBBS",
+   "ordinal": 520
+  },
+  "_rand": {
+   "module": "MAJORBBS",
+   "ordinal": 486
+  },
+  "_updbtv": {
+   "module": "MAJORBBS",
+   "ordinal": 621
+  },
+  "_sprintf": {
+   "module": "MAJORBBS",
+   "ordinal": 560
+  },
+  "_l2as": {
+   "module": "MAJORBBS",
+   "ordinal": 377
+  },
+  "_user": {
+   "module": "MAJORBBS",
+   "ordinal": 625
+  },
+  "_sameto": {
+   "module": "MAJORBBS",
+   "ordinal": 522
+  },
+  "_strnicmp": {
+   "module": "MAJORBBS",
+   "ordinal": 754
+  },
+  "_tolower": {
+   "module": "MAJORBBS",
+   "ordinal": 603
+  },
+  "_strncmp": {
+   "module": "MAJORBBS",
+   "ordinal": 581
+  },
+  "_strcmp": {
+   "module": "MAJORBBS",
+   "ordinal": 573
+  },
+  "_bturno": {
+   "module": "GALGSBL",
+   "ordinal": 72
+  }
+ },
+ "functions": [
+  {
+   "symbol": "_damage_text",
+   "segment": 7,
+   "offset": 17580,
+   "size": 90
+  },
+  {
+   "symbol": "_heat_text",
+   "segment": 7,
+   "offset": 17670,
+   "size": 105
+  },
+  {
+   "symbol": "_cmd_incoming_report",
+   "segment": 7,
+   "offset": 17775,
+   "size": 187
+  },
+  {
+   "symbol": "_cmd_helm",
+   "segment": 7,
+   "offset": 17962,
+   "size": 597
+  },
+  {
+   "symbol": "_cmd_repair",
+   "segment": 7,
+   "offset": 18559,
+   "size": 401
+  },
+  {
+   "symbol": "_cmd_load",
+   "segment": 7,
+   "offset": 18960,
+   "size": 511
+  },
+  {
+   "symbol": "_cmd_list",
+   "segment": 7,
+   "offset": 19471,
+   "size": 157
+  },
+  {
+   "symbol": "_cmd_add",
+   "segment": 7,
+   "offset": 19628,
+   "size": 761
+  },
+  {
+   "symbol": "_cmd_drop",
+   "segment": 7,
+   "offset": 20389,
+   "size": 233
+  },
+  {
+   "symbol": "_cmd_build",
+   "segment": 7,
+   "offset": 20622,
+   "size": 1315
+  },
+  {
+   "symbol": "_cmd_remove",
+   "segment": 7,
+   "offset": 21937,
+   "size": 586
+  },
+  {
+   "symbol": "_cmd_set",
+   "segment": 7,
+   "offset": 22523,
+   "size": 1202
+  },
+  {
+   "symbol": "_cmd_ecm",
+   "segment": 7,
+   "offset": 23725,
+   "size": 419
+  },
+  {
+   "symbol": "_cmd_antimissile",
+   "segment": 7,
+   "offset": 24144,
+   "size": 272
+  },
+  {
+   "symbol": "_cmd_hologram",
+   "segment": 7,
+   "offset": 24416,
+   "size": 333
+  },
+  {
+   "symbol": "_cmd_shield",
+   "segment": 7,
+   "offset": 24749,
+   "size": 237
+  },
+  {
+   "symbol": "_cmd_screen",
+   "segment": 7,
+   "offset": 24986,
+   "size": 237
+  },
+  {
+   "symbol": "_cmd_debug",
+   "segment": 7,
+   "offset": 25223,
+   "size": 723
+  },
+  {
+   "symbol": "_debug_tank",
+   "segment": 7,
+   "offset": 25946,
+   "size": 1111
+  },
+  {
+   "symbol": "_select_province_db",
+   "segment": 7,
+   "offset": 27057,
+   "size": 31
+  },
+  {
+   "symbol": "_cmd_sysop_set",
+   "segment": 7,
+   "offset": 27088,
+   "size": 697
+  },
+  {
+   "symbol": "_check_activation",
+   "segment": 8,
+   "offset": 0,
+   "size": 94
+  },
+  {
+   "symbol": "_decode_activation",
+   "segment": 8,
+   "offset": 94,
+   "size": 86
+  },
+  {
+   "symbol": "_find_activation",
+   "segment": 8,
+   "offset": 180,
+   "size": 225
+  }
+ ],
+ "units": {}
+}

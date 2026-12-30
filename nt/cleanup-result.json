@@ -1,0 +1,28 @@
+{
+  "grep_exit": 1,
+  "reference_matches": 0,
+  "scripts_checked": [
+    "build_exact.py",
+    "canonical_members.py",
+    "group_code.py",
+    "humanize_sources.py",
+    "make_code_aliases.py",
+    "make_exact_sources.py",
+    "resolve_data_aliases.py",
+    "symbol_names.py",
+    "test_humanization.py",
+    "typed_data.py",
+    "verify_alias_code.py",
+    "verify_code.py",
+    "verify_exact.py",
+    "verify_humanization.py"
+  ],
+  "pruned": [
+    "superseded-diagnostic-link",
+    "REG.raw-bytes-backup.C.txt",
+    "U2.raw-bytes-backup.C.txt",
+    "XBSS.raw-bytes-backup.C.txt",
+    "XDATA.raw-bytes-backup.C.txt",
+    "make_exact_sources.raw-bytes-backup.py"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "sub": 0,
+    "g": 0,
+    "s": 0,
+    "loc": 0,
+    "arg1_arg2": 0,
+    "unknown_reserved": 0
+  },
+  "offset_annotations": 2204,
+  "function_comment_blocks": 341,
+  "unread_offset_fields": 35
+}

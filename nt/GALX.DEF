@@ -1,0 +1,6 @@
+LIBRARY galgsbl.dll
+EXPORTS
+    _btuinj
+    _btuoba
+    _btupmt
+    _bturno

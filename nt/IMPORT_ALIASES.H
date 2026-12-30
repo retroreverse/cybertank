@@ -1,0 +1,20 @@
+/* Map imported data names onto the authentic SDK exports. */
+#define ct06_argc margc
+#define ct06_argv margv
+#define ct06_ctype _ctype
+#define ct06_other_number othusn
+#define ct_ctype _ctype
+#define ct_genbb genbb
+#define ct_input input
+#define ct_margc margc
+#define ct_margv margv
+#define ct_mmucrr mmucrr
+#define ct_othusn othusn
+#define ct_status status
+#define ct_usaptr usaptr
+#define ct_usrptr usrptr
+#define p05_argv margv
+#define p05_channel usrnum
+#define p05_module mmucrr
+#define p05_other othusn
+#define p3_usrptr usrptr

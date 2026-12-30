@@ -49,3 +49,7 @@ Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `
     - CodeBase 5.0 and CodeScreens**: `discmaster.textfiles.com`, `07.iso`, folders
     - LGCOMM**: `4 Source Code & Development/MajorBBS/MajorBBS 6.12 Dev Kit.zip`
 
+## Version History (Git Tags)
+
+- **`v2.0`:** Cybertank v2.0 (INFCT.DLL DOS byte-exact)
+- **`v2.1`:** Cybertank v2.1 (Unified DOS + NT INFCT.DLL byte-exact + infctmap)

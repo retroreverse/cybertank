@@ -1,0 +1,328 @@
+{
+  "path": "/home/retroreverse/agent/dedos/rmbbs/oracle/byo-modules/cybertank/dos/TRM-CBTK/INFCT.DLL",
+  "size": 129698,
+  "sha256": "da344568e0c47006e52cc981c458a3d13be4b01aeb3d720440636809d44e0801",
+  "alignment_shift": 9,
+  "auto_data_seg": 24,
+  "modules": [
+    "DOSCALLS",
+    "PHAPI",
+    "MAJORBBS",
+    "GALGSBL"
+  ],
+  "exports": [
+    {
+      "ordinal": 1,
+      "segment": 24,
+      "offset": 91,
+      "flags": 3
+    },
+    {
+      "ordinal": 2,
+      "segment": 2,
+      "offset": 0,
+      "flags": 3
+    }
+  ],
+  "names": [
+    {
+      "name": "INFCT",
+      "ordinal": 0,
+      "table": "resident"
+    },
+    {
+      "name": "BCC286_EXE",
+      "ordinal": 1,
+      "table": "resident"
+    },
+    {
+      "name": "_INIT__INFCT",
+      "ordinal": 2,
+      "table": "resident"
+    },
+    {
+      "name": "INFCT.DLL",
+      "ordinal": 0,
+      "table": "nonresident"
+    }
+  ],
+  "import_relocations": 2229,
+  "relocation_sites": 4864,
+  "segments": [
+    {
+      "segment": 1,
+      "file_offset": 1024,
+      "size": 4028,
+      "flags": 3328,
+      "code": true,
+      "minalloc": 4028,
+      "bss": 0,
+      "relocation_sites": 249,
+      "sha256": "dc2a5d6a116ad1fc4833a6ed14745c1a3bb283b1ff1461f28036eac50d0c719d"
+    },
+    {
+      "segment": 2,
+      "file_offset": 7168,
+      "size": 9338,
+      "flags": 3328,
+      "code": true,
+      "minalloc": 9338,
+      "bss": 0,
+      "relocation_sites": 620,
+      "sha256": "a13bfef7e61999f0960eff43de1c643005d0b2c2322022d23b0aa0443efa5081"
+    },
+    {
+      "segment": 3,
+      "file_offset": 22016,
+      "size": 7679,
+      "flags": 3328,
+      "code": true,
+      "minalloc": 7679,
+      "bss": 0,
+      "relocation_sites": 431,
+      "sha256": "946e78e4513977cd183fd38b93bce376c96876a5237edd46159ff2dcd3f9f0d5"
+    },
+    {
+      "segment": 4,
+      "file_offset": 33280,
+      "size": 6727,
+      "flags": 3328,
+      "code": true,
+      "minalloc": 6727,
+      "bss": 0,
+      "relocation_sites": 429,
+      "sha256": "02da3ef923784e1b52fa3082d9056141f7326446e977c5ec1d898f871d61f5d6"
+    },
+    {
+      "segment": 5,
+      "file_offset": 44032,
+      "size": 5288,
+      "flags": 3328,
+      "code": true,
+      "minalloc": 5288,
+      "bss": 0,
+      "relocation_sites": 312,
+      "sha256": "a8cf6fee10be12d8d41538b192942c17f5d94664a94c0c9af5a3f2327c3cfe91"
+    },
+    {
+      "segment": 6,
+      "file_offset": 52224,
+      "size": 7788,
+      "flags": 3328,
+      "code": true,
+      "minalloc": 7788,
+      "bss": 0,
+      "relocation_sites": 513,
+      "sha256": "0cba99436486d3383ed9650f8ac9a75e0a7e07c32eaabe6dcc04712b460c91d8"
+    },
+    {
+      "segment": 7,
+      "file_offset": 64512,
+      "size": 27785,
+      "flags": 3328,
+      "code": true,
+      "minalloc": 27785,
+      "bss": 0,
+      "relocation_sites": 1912,
+      "sha256": "374d006b5f8718f2cb7e8c8d5990d357e764b8ff0d443c90964d858356f8262d"
+    },
+    {
+      "segment": 8,
+      "file_offset": 108032,
+      "size": 405,
+      "flags": 3328,
+      "code": true,
+      "minalloc": 405,
+      "bss": 0,
+      "relocation_sites": 9,
+      "sha256": "04da2f7604071ee6c741045262b4ef00ecce7a1f6c1bf9558560c9a950ed9faa"
+    },
+    {
+      "segment": 9,
+      "file_offset": 108544,
+      "size": 2914,
+      "flags": 3361,
+      "code": false,
+      "minalloc": 2914,
+      "bss": 0,
+      "relocation_sites": 21,
+      "sha256": "5628e8672d79b10379150b378f503d27761323778e8923ea289afe2590d29ef4"
+    },
+    {
+      "segment": 10,
+      "file_offset": 112128,
+      "size": 855,
+      "flags": 3361,
+      "code": false,
+      "minalloc": 855,
+      "bss": 0,
+      "relocation_sites": 48,
+      "sha256": "df3850e1d332af3229a760313e5cc047a11b80e6699313f7caa35108d87d8b5e"
+    },
+    {
+      "segment": 11,
+      "file_offset": 113664,
+      "size": 2136,
+      "flags": 3361,
+      "code": false,
+      "minalloc": 2136,
+      "bss": 0,
+      "relocation_sites": 47,
+      "sha256": "b283e5d956f24efa9c70c5b62251c59dbf416bdf95355e99d79cecda7a28040d"
+    },
+    {
+      "segment": 12,
+      "file_offset": 116224,
+      "size": 411,
+      "flags": 3105,
+      "code": false,
+      "minalloc": 411,
+      "bss": 0,
+      "relocation_sites": 0,
+      "sha256": "af0e3e97a45d25e5dead512a192bb1a97cbf198bcc6254f1a8180c16c3a5aea9"
+    },
+    {
+      "segment": 13,
+      "file_offset": 116736,
+      "size": 214,
+      "flags": 3105,
+      "code": false,
+      "minalloc": 214,
+      "bss": 0,
+      "relocation_sites": 0,
+      "sha256": "a9bf88880be9154140320ebb6b303da64626d522194590ea3390aab0c5c91f3c"
+    },
+    {
+      "segment": 14,
+      "file_offset": 117248,
+      "size": 4265,
+      "flags": 3361,
+      "code": false,
+      "minalloc": 4265,
+      "bss": 0,
+      "relocation_sites": 217,
+      "sha256": "6ae1fe0818a8b41cdf7e2145b10029a375b4f398af82d450fcd6691d205e937e"
+    },
+    {
+      "segment": 15,
+      "file_offset": 123392,
+      "size": 36,
+      "flags": 3105,
+      "code": false,
+      "minalloc": 36,
+      "bss": 0,
+      "relocation_sites": 0,
+      "sha256": "65b1f7f6f7cfbdb9ef9079ec443d157993f09e58c404e58ab749d97bc2c68365"
+    },
+    {
+      "segment": 16,
+      "file_offset": 123904,
+      "size": 67,
+      "flags": 3361,
+      "code": false,
+      "minalloc": 67,
+      "bss": 0,
+      "relocation_sites": 6,
+      "sha256": "92cd57944e5539680579ca77fb56d0ffde81ebdf04014d8f4f831d5fd93fe493"
+    },
+    {
+      "segment": 17,
+      "file_offset": 124416,
+      "size": 24,
+      "flags": 3105,
+      "code": false,
+      "minalloc": 24,
+      "bss": 0,
+      "relocation_sites": 0,
+      "sha256": "cf89c89271ee8f61cb5057b9d39e63c3cf96f144bed8b8029ee89c140b3bda95"
+    },
+    {
+      "segment": 18,
+      "file_offset": 124928,
+      "size": 128,
+      "flags": 3105,
+      "code": false,
+      "minalloc": 128,
+      "bss": 0,
+      "relocation_sites": 0,
+      "sha256": "fa7274ed68c38b74d136999cc2e1caa07ea1d68e81ed8c5fce59880d1ac306d0"
+    },
+    {
+      "segment": 19,
+      "file_offset": 125440,
+      "size": 13,
+      "flags": 3105,
+      "code": false,
+      "minalloc": 13,
+      "bss": 0,
+      "relocation_sites": 0,
+      "sha256": "46b8beec7614e4ed55e07c98e7f48c76b21bab5438edcff1e2e87d1cc41e6fe7"
+    },
+    {
+      "segment": 20,
+      "file_offset": 125952,
+      "size": 16,
+      "flags": 3105,
+      "code": false,
+      "minalloc": 16,
+      "bss": 0,
+      "relocation_sites": 0,
+      "sha256": "c262d29538ca117ff78d344dc3ce281199f3736f300ec7218ce50aee740a340a"
+    },
+    {
+      "segment": 21,
+      "file_offset": 126464,
+      "size": 14,
+      "flags": 3105,
+      "code": false,
+      "minalloc": 14,
+      "bss": 0,
+      "relocation_sites": 0,
+      "sha256": "899feb938d4e0d8011bce7c8cf73734f081ffac8271c7130f48d7d84d4225e1f"
+    },
+    {
+      "segment": 22,
+      "file_offset": 126976,
+      "size": 18,
+      "flags": 3105,
+      "code": false,
+      "minalloc": 18,
+      "bss": 0,
+      "relocation_sites": 0,
+      "sha256": "7cf483172cc35ba188e6653e38076bbd6e14b8524747886843586c75033905bc"
+    },
+    {
+      "segment": 23,
+      "file_offset": 127488,
+      "size": 1771,
+      "flags": 3361,
+      "code": false,
+      "minalloc": 1771,
+      "bss": 0,
+      "relocation_sites": 50,
+      "sha256": "0c2d8314193e28951901ab1e808cbe6f9bd83f0aed3bd713d1b912501ca6d556"
+    },
+    {
+      "segment": 24,
+      "file_offset": 129536,
+      "size": 162,
+      "flags": 3105,
+      "code": false,
+      "minalloc": 162,
+      "bss": 0,
+      "relocation_sites": 0,
+      "sha256": "d16fb17ceb19ae30eff6ee770b4ba0f1dd619dd72486a8f62cece2e551fa8305"
+    },
+    {
+      "segment": 25,
+      "file_offset": 0,
+      "size": 0,
+      "flags": 3105,
+      "code": false,
+      "minalloc": 128,
+      "bss": 128,
+      "relocation_sites": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

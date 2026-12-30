@@ -1,0 +1,633 @@
+{
+ "symbols": {
+  "_current_session": {
+   "segment": 9,
+   "offset": 1703
+  },
+  "_sessions": {
+   "segment": 9,
+   "offset": 1707
+  },
+  "_system_types": {
+   "segment": 11,
+   "offset": 344
+  },
+  "_send_to_channel": {
+   "segment": 5,
+   "offset": 194
+  },
+  "_destroy_tank": {
+   "segment": 5,
+   "offset": 3727
+  },
+  "_run_hologram": {
+   "segment": 6,
+   "offset": 4950
+  },
+  "_count_down_self_destruct": {
+   "segment": 6,
+   "offset": 5215
+  },
+  "_mechanoid_tick": {
+   "segment": 6,
+   "offset": 5328
+  },
+  "_run_mechanoid": {
+   "segment": 6,
+   "offset": 5504
+  },
+  "_ground_forces_tick": {
+   "segment": 6,
+   "offset": 7133
+  },
+  "_ground_forces_fire": {
+   "segment": 6,
+   "offset": 7381
+  },
+  "_find_command": {
+   "segment": 7,
+   "offset": 0
+  },
+  "_game_input": {
+   "segment": 7,
+   "offset": 255
+  },
+  "_cmd_help": {
+   "segment": 7,
+   "offset": 536
+  },
+  "_cmd_quit": {
+   "segment": 7,
+   "offset": 710
+  },
+  "_cmd_top": {
+   "segment": 7,
+   "offset": 964
+  },
+  "_cmd_name": {
+   "segment": 7,
+   "offset": 1190
+  },
+  "_cmd_give": {
+   "segment": 7,
+   "offset": 1860
+  },
+  "_cmd_bank": {
+   "segment": 7,
+   "offset": 2470
+  },
+  "_bank_borrow": {
+   "segment": 7,
+   "offset": 2912
+  },
+  "_bank_repay": {
+   "segment": 7,
+   "offset": 3209
+  },
+  "_cmd_report": {
+   "segment": 7,
+   "offset": 3461
+  },
+  "_list_provinces": {
+   "segment": 7,
+   "offset": 3759
+  },
+  "_cmd_self_destruct": {
+   "segment": 7,
+   "offset": 4079
+  },
+  "_cmd_send": {
+   "segment": 7,
+   "offset": 4385
+  },
+  "_cmd_encrypt": {
+   "segment": 7,
+   "offset": 4802
+  },
+  "_cmd_silence": {
+   "segment": 7,
+   "offset": 4972
+  },
+  "_cmd_who": {
+   "segment": 7,
+   "offset": 5019
+  },
+  "_infct_messages": {
+   "segment": 9,
+   "offset": 1613
+  },
+  "_ground_fire_count": {
+   "segment": 13,
+   "offset": 16
+  },
+  "_damage_component": {
+   "segment": 5,
+   "offset": 3087
+  },
+  "_format_number": {
+   "segment": 5,
+   "offset": 1057
+  },
+  "_max_single_loan": {
+   "segment": 9,
+   "offset": 1679
+  },
+  "_max_total_loans": {
+   "segment": 9,
+   "offset": 1675
+  },
+  "_commands": {
+   "segment": 14,
+   "offset": 0
+  },
+  "_current_command": {
+   "segment": 14,
+   "offset": 1860
+  },
+  "_help_topics": {
+   "segment": 14,
+   "offset": 728
+  },
+  "_superpower_population": {
+   "segment": 9,
+   "offset": 1661
+  },
+  "_tank_db": {
+   "segment": 9,
+   "offset": 1593
+  },
+  "_account_db": {
+   "segment": 9,
+   "offset": 1601
+  },
+  "_top_player_count": {
+   "segment": 9,
+   "offset": 1665
+  },
+  "_has_prefix": {
+   "segment": 5,
+   "offset": 0
+  },
+  "_word_afv": {
+   "segment": 14,
+   "offset": 2548
+  },
+  "_word_province": {
+   "segment": 14,
+   "offset": 2552
+  },
+  "_word_nation": {
+   "segment": 14,
+   "offset": 2561
+  },
+  "_word_account": {
+   "segment": 14,
+   "offset": 2568
+  },
+  "_word_borrow": {
+   "segment": 14,
+   "offset": 2576
+  },
+  "_word_repay": {
+   "segment": 14,
+   "offset": 2583
+  },
+  "_word_provinces": {
+   "segment": 14,
+   "offset": 2589
+  },
+  "_superpower_text": {
+   "segment": 14,
+   "offset": 2599
+  },
+  "_minor_power_text": {
+   "segment": 14,
+   "offset": 2610
+  },
+  "_word_start": {
+   "segment": 14,
+   "offset": 2622
+  },
+  "_word_stop": {
+   "segment": 14,
+   "offset": 2628
+  },
+  "_province_db": {
+   "segment": 9,
+   "offset": 1597
+  },
+  "_min_balance_to_give": {
+   "segment": 9,
+   "offset": 1683
+  },
+  "_default_debt": {
+   "segment": 9,
+   "offset": 1669
+  },
+  "_loan_interest": {
+   "segment": 9,
+   "offset": 1673
+  },
+  "_province_key": {
+   "segment": 14,
+   "offset": 1406
+  },
+  "_find_online_user": {
+   "segment": 5,
+   "offset": 687
+  },
+  "_tank_distance": {
+   "segment": 5,
+   "offset": 1582
+  },
+  "_mechanoid_count": {
+   "segment": 9,
+   "offset": 1659
+  },
+  "_allow_gang_up": {
+   "segment": 9,
+   "offset": 1651
+  },
+  "_min_kills_hunted": {
+   "segment": 9,
+   "offset": 1655
+  },
+  "_hunting_range": {
+   "segment": 9,
+   "offset": 1657
+  },
+  "_other_session": {
+   "segment": 9,
+   "offset": 1699
+  },
+  "_mechanoid_headings": {
+   "segment": 13,
+   "offset": 0
+  },
+  "_no_session_error": {
+   "segment": 13,
+   "offset": 187
+  },
+  "_saved_target_error": {
+   "segment": 13,
+   "offset": 199
+  },
+  "_weapon_types": {
+   "segment": 10,
+   "offset": 0
+  },
+  "_fire_control_types": {
+   "segment": 11,
+   "offset": 264
+  },
+  "_find_target": {
+   "segment": 3,
+   "offset": 1139
+  },
+  "_count_hunters": {
+   "segment": 5,
+   "offset": 1479
+  },
+  "_tank_bearing": {
+   "segment": 5,
+   "offset": 1838
+  },
+  "_nearest_heading": {
+   "segment": 5,
+   "offset": 2422
+  },
+  "_fire_weapon": {
+   "segment": 3,
+   "offset": 144
+  },
+  "_terrain_types": {
+   "segment": 9,
+   "offset": 0
+  },
+  "_neutral_zone_col": {
+   "segment": 9,
+   "offset": 1625
+  },
+  "_neutral_zone_row": {
+   "segment": 9,
+   "offset": 1627
+  },
+  "_neutral_zone_enabled": {
+   "segment": 9,
+   "offset": 1629
+  },
+  "_percent_text": {
+   "segment": 7,
+   "offset": 9114
+  },
+  "_terrain_cover": {
+   "segment": 5,
+   "offset": 2591
+  },
+  "_in_neutral_zone": {
+   "segment": 5,
+   "offset": 2676
+  },
+  "_send_to_all": {
+   "segment": 5,
+   "offset": 52
+  },
+  "_send_to_others": {
+   "segment": 5,
+   "offset": 117
+  },
+  "__ctype": {
+   "module": "MAJORBBS",
+   "ordinal": 11
+  },
+  "_nterms": {
+   "module": "MAJORBBS",
+   "ordinal": 437
+  },
+  "_stzcpy": {
+   "module": "MAJORBBS",
+   "ordinal": 589
+  },
+  "_usrptr": {
+   "module": "MAJORBBS",
+   "ordinal": 629
+  },
+  "_outprf": {
+   "module": "MAJORBBS",
+   "ordinal": 463
+  },
+  "_usrnum": {
+   "module": "MAJORBBS",
+   "ordinal": 628
+  },
+  "_prfmsg": {
+   "module": "MAJORBBS",
+   "ordinal": 476
+  },
+  "_hasmkey": {
+   "module": "MAJORBBS",
+   "ordinal": 335
+  },
+  "_margv": {
+   "module": "MAJORBBS",
+   "ordinal": 403
+  },
+  "_margc": {
+   "module": "MAJORBBS",
+   "ordinal": 401
+  },
+  "_obtbtv": {
+   "module": "MAJORBBS",
+   "ordinal": 444
+  },
+  "_usaptr": {
+   "module": "MAJORBBS",
+   "ordinal": 624
+  },
+  "_setbtv": {
+   "module": "MAJORBBS",
+   "ordinal": 534
+  },
+  "_setmbk": {
+   "module": "MAJORBBS",
+   "ordinal": 543
+  },
+  "_rtkick": {
+   "module": "MAJORBBS",
+   "ordinal": 516
+  },
+  "_catastro": {
+   "module": "MAJORBBS",
+   "ordinal": 94
+  },
+  "_clrprf": {
+   "module": "MAJORBBS",
+   "ordinal": 113
+  },
+  "_atol": {
+   "module": "MAJORBBS",
+   "ordinal": 77
+  },
+  "_mmucrr": {
+   "module": "MAJORBBS",
+   "ordinal": 414
+  },
+  "_sameas": {
+   "module": "MAJORBBS",
+   "ordinal": 520
+  },
+  "_btupmt": {
+   "module": "GALGSBL",
+   "ordinal": 40
+  },
+  "_rand": {
+   "module": "MAJORBBS",
+   "ordinal": 486
+  },
+  "_qnpbtv": {
+   "module": "MAJORBBS",
+   "ordinal": 484
+  },
+  "_gabbtv": {
+   "module": "MAJORBBS",
+   "ordinal": 313
+  },
+  "_absbtv": {
+   "module": "MAJORBBS",
+   "ordinal": 53
+  },
+  "_qrybtv": {
+   "module": "MAJORBBS",
+   "ordinal": 485
+  },
+  "_updbtv": {
+   "module": "MAJORBBS",
+   "ordinal": 621
+  },
+  "_getbtv": {
+   "module": "MAJORBBS",
+   "ordinal": 317
+  },
+  "_othusn": {
+   "module": "MAJORBBS",
+   "ordinal": 459
+  },
+  "_l2as": {
+   "module": "MAJORBBS",
+   "ordinal": 377
+  },
+  "_strncpy": {
+   "module": "MAJORBBS",
+   "ordinal": 582
+  },
+  "_rstrin": {
+   "module": "MAJORBBS",
+   "ordinal": 511
+  },
+  "_strlen": {
+   "module": "MAJORBBS",
+   "ordinal": 578
+  },
+  "_user": {
+   "module": "MAJORBBS",
+   "ordinal": 625
+  },
+  "_sameto": {
+   "module": "MAJORBBS",
+   "ordinal": 522
+  },
+  "_tolower": {
+   "module": "MAJORBBS",
+   "ordinal": 603
+  },
+  "_strncmp": {
+   "module": "MAJORBBS",
+   "ordinal": 581
+  },
+  "_p05_channel": {
+   "module": "MAJORBBS",
+   "ordinal": 628
+  }
+ },
+ "functions": [
+  {
+   "symbol": "_run_hologram",
+   "segment": 6,
+   "offset": 4950,
+   "size": 265
+  },
+  {
+   "symbol": "_count_down_self_destruct",
+   "segment": 6,
+   "offset": 5215,
+   "size": 113
+  },
+  {
+   "symbol": "_mechanoid_tick",
+   "segment": 6,
+   "offset": 5328,
+   "size": 176
+  },
+  {
+   "symbol": "_run_mechanoid",
+   "segment": 6,
+   "offset": 5504,
+   "size": 1629
+  },
+  {
+   "symbol": "_ground_forces_tick",
+   "segment": 6,
+   "offset": 7133,
+   "size": 248
+  },
+  {
+   "symbol": "_ground_forces_fire",
+   "segment": 6,
+   "offset": 7381,
+   "size": 407
+  },
+  {
+   "symbol": "_find_command",
+   "segment": 7,
+   "offset": 0,
+   "size": 255
+  },
+  {
+   "symbol": "_game_input",
+   "segment": 7,
+   "offset": 255,
+   "size": 281
+  },
+  {
+   "symbol": "_cmd_help",
+   "segment": 7,
+   "offset": 536,
+   "size": 174
+  },
+  {
+   "symbol": "_cmd_quit",
+   "segment": 7,
+   "offset": 710,
+   "size": 254
+  },
+  {
+   "symbol": "_cmd_top",
+   "segment": 7,
+   "offset": 964,
+   "size": 226
+  },
+  {
+   "symbol": "_cmd_name",
+   "segment": 7,
+   "offset": 1190,
+   "size": 670
+  },
+  {
+   "symbol": "_cmd_give",
+   "segment": 7,
+   "offset": 1860,
+   "size": 610
+  },
+  {
+   "symbol": "_cmd_bank",
+   "segment": 7,
+   "offset": 2470,
+   "size": 442
+  },
+  {
+   "symbol": "_bank_borrow",
+   "segment": 7,
+   "offset": 2912,
+   "size": 297
+  },
+  {
+   "symbol": "_bank_repay",
+   "segment": 7,
+   "offset": 3209,
+   "size": 252
+  },
+  {
+   "symbol": "_cmd_report",
+   "segment": 7,
+   "offset": 3461,
+   "size": 298
+  },
+  {
+   "symbol": "_list_provinces",
+   "segment": 7,
+   "offset": 3759,
+   "size": 320
+  },
+  {
+   "symbol": "_cmd_self_destruct",
+   "segment": 7,
+   "offset": 4079,
+   "size": 306
+  },
+  {
+   "symbol": "_cmd_send",
+   "segment": 7,
+   "offset": 4385,
+   "size": 417
+  },
+  {
+   "symbol": "_cmd_encrypt",
+   "segment": 7,
+   "offset": 4802,
+   "size": 170
+  },
+  {
+   "symbol": "_cmd_silence",
+   "segment": 7,
+   "offset": 4972,
+   "size": 47
+  },
+  {
+   "symbol": "_cmd_who",
+   "segment": 7,
+   "offset": 5019,
+   "size": 190
+  }
+ ],
+ "units": {}
+}

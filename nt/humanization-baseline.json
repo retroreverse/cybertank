@@ -1,0 +1,43 @@
+{
+  "files": [
+    "SEG2.C",
+    "SEG3.C",
+    "SEG4.C",
+    "SEG5.C",
+    "SEG6.C",
+    "SEG7.C",
+    "U2.C",
+    "U7.C",
+    "XDATA.C",
+    "XBSS.C",
+    "REG.C",
+    "VALIDATE.C",
+    "CODE_ALIASES.H",
+    "IMPORT_ALIASES.H"
+  ],
+  "counts": {
+    "sub": 1484,
+    "g": 0,
+    "s": 0,
+    "loc": 0,
+    "arg1_arg2": 0,
+    "unk": 0,
+    "unknown_reserved": 42
+  },
+  "target_sha256": "9e8bb889eff25d0145c86cdddf37835462fa11a5ff0c6b248671d7741f7ed002",
+  "build_exit": 0,
+  "cmp_exit": 0,
+  "upstream_hashes": {
+    "../../src/calibration.c": "7834c6c594283f2d9de28a5734babf490abccb8b725899eb4532760487f771fb",
+    "../../src/common.h": "b032ec16dda0cfe1ac0b1126f0b7887a629fd5685a1caa911845e462825c2a76",
+    "../../src/nt.h": "791df8578b913668581beb2ff0bf5f94d11532c77452c0202f0c94b4c6e4785f",
+    "../../src/nt_report.c": "dd1f1429b055ddb80a2d8c623437aee6f5635efdca8667484d242f305ddbe181",
+    "../../src/part01.c": "7a99e16fac010f237c08ff0a8e86f72879643a6de37b005b0091fc00ea79b868",
+    "../../src/part02.c": "23730ff5ae423dcc8bb125718e6e4d02dc1d0f3892cc2e7b3efa1792b73afb3a",
+    "../../src/part03.c": "e8b2b4b032fc3ad36d268e69526f35b3f661568e5366cc489677856ffe44fa66",
+    "../../src/part04.c": "40ac1c6681021b9a794428c7d678b7d9e00aaab8e74b3637277f8f98cbcfe7dd",
+    "../../src/part05.c": "72388f2af1798a043ba625e401bd42410dbaa23eda3f2402ee11df300a697d68",
+    "../../src/part06.c": "0c2ba97465bfd918004103bf9322674b587515929372e8067443417d4300759f",
+    "../../src/part07.c": "9de11e9c61dbe08c53ca1d90abec2226ec1e462d39c0de75e19c01f6b0ee356e"
+  }
+}

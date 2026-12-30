@@ -1,0 +1,4 @@
+LIBRARY INFCT
+EXPORTS
+    _init__infct=_init__infct @1
+    __DebuggerHookData @2
