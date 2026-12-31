@@ -3,6 +3,7 @@
 Do not normalize expressions, declarations, packing or compiler pragmas here.
 The Borland compiler's choices for those spellings are part of the build.
 """
+import os
 from pathlib import Path
 import json
 import re
@@ -31,7 +32,7 @@ def rename_identifiers(source, names):
 
 def function_notes(source, names):
     """Keep the recovered descriptions, and cite the NT address of every body."""
-    functions = json.loads((Path.home().joinpath('agent/dedos') / 'analysis/correspondence.json').read_text())['functions']
+    functions = json.loads((Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'analysis/correspondence.json').read_text())['functions']
     addresses = {f['dos_symbol'][1:]: f['va'] for f in functions}
     addresses['sub_004032C4'] = 0x4032c4
     # The registration functions already have domain names. No table contents
@@ -102,7 +103,7 @@ def member_offsets(source):
     """
     db = typed_data.TypeDB(int_size=4, default_pack=1)
     for header in ('common.h', 'nt.h'):
-        db.read((Path.home().joinpath('agent/dedos') / 'src' / header).read_text())
+        db.read((Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'src' / header).read_text())
     db.read(source)
     masked = _masked(source)
     additions = []

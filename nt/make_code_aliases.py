@@ -7,7 +7,7 @@ from symbol_names import FUNCTION_NAMES
 from humanize_sources import rename_identifiers
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path.home().joinpath('agent/dedos')
+ROOT = Path(os.environ.get('RETRO_WORKSPACE', '.'))
 symbols = json.loads((ROOT / 'analysis/symbol-map.json').read_text())['parts']
 functions = {}
 for part in symbols.values():
@@ -33,7 +33,7 @@ named_lines = [line for line in named_lines
 print('internal code aliases', len(aliases))
 
 target = Path(os.environ.get('INFCT_NT_DLL',
-    str(Path.home().joinpath('agent/dedos') / 'rmbbs/oracle/byo-modules/cybertank/nt/INFCTW3N/payload/INFCT.DLL')))
+    str(Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'rmbbs/oracle/byo-modules/cybertank/nt/INFCTW3N/payload/INFCT.DLL')))
 pe = pefile.PE(str(target))
 imports = {entry.address: entry.name.decode()
            for group in pe.DIRECTORY_ENTRY_IMPORT for entry in group.imports

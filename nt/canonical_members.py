@@ -4,6 +4,7 @@ Only identifiers change. Partial records, NT integer widths, signedness,
 overlapping table views and each shard's deliberately distinct types stay put.
 pycparser supplies member-expression types; its C printer is never used.
 """
+import os
 from pathlib import Path
 import re
 
@@ -123,8 +124,8 @@ def canonicalize(source):
     """Rename declarations and typed member references at their source positions."""
     from humanize_sources import LEXEMES
     prelude = ('typedef int FILE;\ntypedef int va_list;\n' +
-               (Path.home().joinpath('agent/dedos') / 'src/common.h').read_text() + '\n' +
-               (Path.home().joinpath('agent/dedos') / 'src/nt.h').read_text() + '\n')
+               (Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'src/common.h').read_text() + '\n' +
+               (Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'src/nt.h').read_text() + '\n')
     joined = prelude + source
     joined = LEXEMES.sub(lambda m: ''.join('\n' if c == '\n' else ' ' for c in m.group())
                         if m.group().startswith(('/*', '//')) else m.group(), joined)

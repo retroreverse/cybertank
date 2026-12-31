@@ -15,9 +15,9 @@ from symbol_names import FUNCTION_NAMES
 from humanize_sources import humanize
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path.home().joinpath('agent/dedos')
+ROOT = Path(os.environ.get('RETRO_WORKSPACE', '.'))
 SRC = ROOT / 'src'
-BC = Path.home().joinpath('agent/dedos/research/nt-gsbl/toolchain/BC5')
+BC = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research/nt-gsbl/toolchain/BC5'
 FUNCTIONS = json.loads((ROOT / 'analysis/correspondence.json').read_text())['functions']
 UNITS = {
     'SEG2': (0x40115c, 0x4032c4),

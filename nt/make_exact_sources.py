@@ -32,9 +32,9 @@ from humanize_sources import humanize
 from symbol_names import name_globals
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path.home().joinpath('agent/dedos')
+ROOT = Path(os.environ.get('RETRO_WORKSPACE', '.'))
 TARGET = Path(os.environ.get('INFCT_NT_DLL',
-    str(Path.home().joinpath('agent/dedos') / 'rmbbs/oracle/byo-modules/cybertank/nt/INFCTW3N/payload/INFCT.DLL')))
+    str(Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'rmbbs/oracle/byo-modules/cybertank/nt/INFCTW3N/payload/INFCT.DLL')))
 BASE = 0x40f000
 HEAD_START, HEAD_END = 0xc8, 0x138
 DATA_END = 0x29a8

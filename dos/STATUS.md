@@ -13,7 +13,7 @@ The result is **byte-identical** to the vendor's uncracked `INFCT.DLL`.
 | `fdiff.py` | 0 of 162 functions differ in size or bytes |
 
 The target comes from `ISVJAB/infct.zip`
-(`/home/retroreverse/Claude/ibw/bbs/mirror/nas/BBS/gwart/gwart/ISVJAB/infct.zip`); the copy
+(`<reference-archive-path>`); the copy
 in `orig-uncracked/` is read-only and `prepare.py` checks its SHA-256 before generating.
 No inline assembly, `__emit__`, TASM or post-link patching is used. `src/` and the
 function-level verifiers are unchanged.

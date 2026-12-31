@@ -1,4 +1,5 @@
 """Audit generated source without printing literals or private lookup tables."""
+import os
 from pathlib import Path
 import hashlib
 import json
@@ -20,7 +21,7 @@ OFFSETS = re.compile(r'/\* \+0x([0-9A-F]+) \*/\s*(\w+)')
 
 
 def audit():
-    functions = json.loads((Path.home().joinpath('agent/dedos') / 'analysis/correspondence.json').read_text())['functions']
+    functions = json.loads((Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'analysis/correspondence.json').read_text())['functions']
     by_name = {}
     for function in functions:
         old = function['dos_symbol'][1:]

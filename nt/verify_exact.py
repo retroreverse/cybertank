@@ -7,9 +7,9 @@ import os
 import pefile
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path.home().joinpath('agent/dedos')
+ROOT = Path(os.environ.get('RETRO_WORKSPACE', '.'))
 TARGET = Path(os.environ.get('INFCT_NT_DLL',
-    str(Path.home().joinpath('agent/dedos') / 'rmbbs/oracle/byo-modules/cybertank/nt/INFCTW3N/payload/INFCT.DLL')))
+    str(Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'rmbbs/oracle/byo-modules/cybertank/nt/INFCTW3N/payload/INFCT.DLL')))
 CANDIDATE = HERE / 'infct.DLL'
 
 

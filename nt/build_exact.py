@@ -20,12 +20,12 @@ from symbol_names import FUNCTION_NAMES
 from humanize_sources import humanize
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path.home().joinpath('agent/dedos')
-BC = Path.home().joinpath('agent/dedos/research/nt-gsbl/toolchain/BC5')
+ROOT = Path(os.environ.get('RETRO_WORKSPACE', '.'))
+BC = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research/nt-gsbl/toolchain/BC5'
 TARGET = Path(os.environ.get('INFCT_NT_DLL',
-    str(Path.home().joinpath('agent/dedos') / 'rmbbs/oracle/byo-modules/cybertank/nt/INFCTW3N/payload/INFCT.DLL')))
+    str(Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'rmbbs/oracle/byo-modules/cybertank/nt/INFCTW3N/payload/INFCT.DLL')))
 FAKETIME_LIB = Path(
-    '/home/retroreverse/agent/dedos/research/elwynor-rebuilds/ezedmpst/classic/EZEDMPST/libfaketime.so.1')
+    os.environ.get('FAKETIME_LIB', 'libfaketime.so.1'))
 PREFIX = HERE / 'faketime-prefix'
 HEADLESS = dict(os.environ, DISPLAY='', SDL_VIDEODRIVER='dummy',
                 SDL_AUDIODRIVER='dummy', WINEDEBUG='-all',

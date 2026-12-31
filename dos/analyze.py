@@ -1,4 +1,5 @@
 """Read-only NE layout and whole-file comparison for the Cybertank link work."""
+import os
 from collections import Counter
 from pathlib import Path
 import hashlib
@@ -7,13 +8,13 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-ORIGINAL = Path.home().joinpath('agent/dedos/rmbbs/oracle/byo-modules/cybertank/dos/TRM-CBTK/INFCT.DLL')
+ORIGINAL = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'rmbbs/oracle/byo-modules/cybertank/dos/TRM-CBTK/INFCT.DLL'
 sys.path.insert(0, str(ROOT / 'build/verification_tools'))
 from ne_parse import parse
 
-LIBS = [Path.home().joinpath('agent/dedos/research/rsy-100p1/toolchain/WG20DLIB/GALIMP.LIB'),
-        Path.home().joinpath('agent/dedos/research/rsy-100p1/toolchain/WG20DLIB/GSBLIMP.LIB'),
-        Path.home().joinpath('agent/dedos/research/mbbs-62-td/toolchain/RUN286/BC3/LIB/PHAPI.LIB')]
+LIBS = [Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research/rsy-100p1/toolchain/WG20DLIB/GALIMP.LIB',
+        Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research/rsy-100p1/toolchain/WG20DLIB/GSBLIMP.LIB',
+        Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research/mbbs-62-td/toolchain/RUN286/BC3/LIB/PHAPI.LIB']
 
 
 def inventory(path):

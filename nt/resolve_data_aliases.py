@@ -3,13 +3,14 @@
 Keep the original declarations and field names.  At each use, a C lvalue of
 the shard's declared type is formed over the target-address-ordered object.
 """
+import os
 from collections import defaultdict
 from pathlib import Path
 import json
 import re
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path.home().joinpath('agent/dedos')
+ROOT = Path(os.environ.get('RETRO_WORKSPACE', '.'))
 symbols = json.loads((ROOT / 'analysis/symbol-map.json').read_text())['parts']
 groups = defaultdict(list)
 for part in symbols.values():
