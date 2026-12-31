@@ -35,7 +35,7 @@ g4menu( GET *get_ptr, char *data_buffer, int window_ref )
 
    rc =  n4activate( window_ref ) ;
    w4select( old_window_ref ) ;
-   if ( rc == 0x7FFF )  rc = 0 ;
+   if ( rc == 32767 )  rc = 0 ;
 
    if ( rc > 0 )
    {

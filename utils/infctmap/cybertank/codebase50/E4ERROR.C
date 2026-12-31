@@ -19,7 +19,7 @@ void S4FUNCTION e4hook( CODE4 S4PTR *c4, int err_code, char *desc1, char *desc2,
 
 #ifdef S4WINDOWS
    #ifdef __TURBOC__
-      #if __TURBOC__ == 0x297     /* if Borland C++ 2.0 */
+      #if __TURBOC__ == 663     /* if Borland C++ 2.0 */
          #ifdef __cplusplus
             extern "C"{ void FAR PASCAL FatalAppExit(WORD,LPSTR) ; }
          #else

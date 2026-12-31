@@ -433,11 +433,11 @@ void   destroy_tank(P4Actor  *actor)
         if(nterms>victim && nterms>killer)
             fprintf(p4_log,p4_combat_line,attacker->tank,
                 victory_text(attacker->tank->damage,attacker->tank->max_damage),actor->tank);
-        prfmsg(190,(char  *)attacker->tank+0x20,
+        prfmsg(190,(char  *)attacker->tank+32,
             victory_text(attacker->tank->damage,attacker->tank->max_damage),
-            (char  *)actor->tank+0x20);
+            (char  *)actor->tank+32);
         send_to_all();
-        prfmsg(192,(char  *)actor->tank+0x20,l2as(points),l2as(cash));
+        prfmsg(192,(char  *)actor->tank+32,l2as(points),l2as(cash));
         send_to_channel(killer);
     } else {
         if(killer==-99) {
@@ -450,9 +450,9 @@ void   destroy_tank(P4Actor  *actor)
                     actor->account->nation[0]==0?actor->account->userid:actor->account->nation);
             else fprintf(p4_log,p4_army_line,p4_province_buffer,
                     actor->account->nation[0]==0?actor->account->userid:actor->account->nation);
-            prfmsg(191,(char *)actor->tank+0x20); send_to_all();
+            prfmsg(191,(char *)actor->tank+32); send_to_all();
         } else {
-            prfmsg(191,(char *)actor->tank+0x20); send_to_all();
+            prfmsg(191,(char *)actor->tank+32); send_to_all();
         }
     }
     if(actor->channel>=nterms) create_mechanoid(actor->channel);
@@ -982,7 +982,7 @@ typedef struct {
     short /* +0x38 */ flags, /* +0x3A */ last_tank_id;
     char /* +0x3C */ nation[30];
     long /* +0x5C */ debt, /* +0x60 */ total_borrowed;
-    char /* +0x64 */ unk_0x64[0x20];
+    char /* +0x64 */ unk_0x64[32];
 } P05Account;
 typedef struct {
     short /* +0x00 */ row, /* +0x02 */ col;

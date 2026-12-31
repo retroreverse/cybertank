@@ -202,10 +202,10 @@ void   missile_impact(int item,int owner,int sx,int sy,int row,int column)
                                 world_height*15-(p->tank->prov_row*15+p->tank->zone_row));
             if(local_weapons[item].blast_radius >= distance) {
                 prfmsg(199,local_weapons[item].name,local_weapons[item].damage,
-                       (char  *)p->tank+0x20);
+                       (char  *)p->tank+32);
                 send_to_channel(owner);
                 if(distance==0)
-                    prfmsg(200,local_weapons[item].name,(char  *)players[owner].tank+0x20,
+                    prfmsg(200,local_weapons[item].name,(char  *)players[owner].tank+32,
                            local_weapons[item].damage);
                 else prfmsg(201,local_weapons[item].damage,local_weapons[item].name);
                 send_to_channel(channel);
@@ -237,10 +237,10 @@ void   nuclear_impact(int item,int owner,int sx,int sy,int row,int column)
                                 world_height*15-(p->tank->prov_row*15+p->tank->zone_row));
             if(local_weapons[item].blast_radius >= distance) {
                 prfmsg(199,local_weapons[item].name,local_weapons[item].damage,
-                       (char  *)p->tank+0x20);
+                       (char  *)p->tank+32);
                 send_to_channel(owner);
                 if(distance==0)
-                    prfmsg(200,local_weapons[item].name,(char  *)players[owner].tank+0x20,
+                    prfmsg(200,local_weapons[item].name,(char  *)players[owner].tank+32,
                            local_weapons[item].damage);
                 else prfmsg(201,local_weapons[item].damage,local_weapons[item].name);
                 send_to_channel(channel);
@@ -309,7 +309,7 @@ void   launch_antiradar(void)
                 p->incoming[slot].distance=tank_distance(current_player->tank,p->tank);
                 prfmsg(74,local_weapons[selected_weapon].name);
                 send_to_channel(usrnum);
-                prfmsg(75,local_weapons[selected_weapon].name,(char  *)current_player->tank+0x20);
+                prfmsg(75,local_weapons[selected_weapon].name,(char  *)current_player->tank+32);
                 send_to_channel(channel);
                 return;
             }
@@ -1445,11 +1445,11 @@ int   can_buy_system(int weapon)
 {
     typedef P3User  * AliasType_p3_current;
 
-    if (weapon>=5 || weapon<0) { prfmsg(0x10e,5); return 0; }
+    if (weapon>=5 || weapon<0) { prfmsg(270,5); return 0; }
     if (p3_weapon_types[weapon].price>(*(AliasType_p3_current *)&ct_current)->account->cash) {
-        prfmsg(0x10f); return 0;
+        prfmsg(271); return 0;
     }
-    if ((*(AliasType_p3_current *)&ct_current)->tank->systems[weapon].flags&1) { prfmsg(0x114); return 0; }
+    if ((*(AliasType_p3_current *)&ct_current)->tank->systems[weapon].flags&1) { prfmsg(276); return 0; }
     return 1;
 }
 
@@ -1510,14 +1510,14 @@ void   shop_fire_control(void)
 
     int armor;
     if (sameas(margv[0],((AliasType_p3_question *)&help_word)) || sameas(margv[0],((AliasType_p3_help *)&question_word)))
-        shop_message(0x17c,-1);
-    else if (isalpha((unsigned char)*margv[0])) shop_message(0x10e,5);
+        shop_message(380,-1);
+    else if (isalpha((unsigned char)*margv[0])) shop_message(270,5);
     else {
         armor=atol(margv[0])-1;
         if (can_buy_fire_control(armor)) {
             (*(AliasType_p3_current *)&ct_current)->account->cash-=p3_armor[armor].price;
             install_fire_control(armor);
-            prfmsg(p3_usrptr->substt=0x123);
+            prfmsg(p3_usrptr->substt=291);
         } else shop_prompt();
     }
 }
@@ -1544,9 +1544,9 @@ int   can_buy_fire_control(int armor)
 {
     typedef P3User  * AliasType_p3_current;
 
-    if (armor>=5 || armor<0) {prfmsg(0x10e,5);return 0;}
+    if (armor>=5 || armor<0) {prfmsg(270,5);return 0;}
     if (p3_armor[armor].price>(*(AliasType_p3_current *)&ct_current)->account->cash) {
-        prfmsg(0x10f);return 0;
+        prfmsg(271);return 0;
     }
     return 1;
 }
@@ -1602,9 +1602,9 @@ void   shop_tank_name(void)
     rstrin();
     strncpy((*(AliasType_p3_current *)&ct_current)->tank->name,margv[0],29);
     save_new_tank();
-    prfmsg(0x130);
+    prfmsg(304);
     p3_usrptr->substt=1;
-    prfmsg(0x2d);
+    prfmsg(45);
 }
 
 #undef P3_USER_AT
@@ -1775,6 +1775,6 @@ void   shop_prompt(void)
 
     if (p3_usrptr->substt>=0x116 && p3_usrptr->substt<=0x121)
         prfmsg(p3_usrptr->substt+1);
-    prfmsg(0x10d,format_number((*(AliasType_p3_current *)&ct_current)->account->cash));
+    prfmsg(269,format_number((*(AliasType_p3_current *)&ct_current)->account->cash));
 }
 

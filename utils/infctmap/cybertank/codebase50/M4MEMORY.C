@@ -441,7 +441,7 @@ MEM4 *S4FUNCTION mem4type( int start, unsigned unit_size, int expand, int is_tem
 #endif
 
 #ifdef S4MAX
-   long  mem4max_memory = 0x4000 ;
+   long  mem4max_memory = 16384 ;
    long  mem4allocated = 0L ;
    #ifndef S4DEBUG
       S4DEBUG should be set with S4MAX (force compile error.)

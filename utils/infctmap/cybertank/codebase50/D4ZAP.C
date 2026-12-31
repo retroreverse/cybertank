@@ -105,7 +105,7 @@ int S4FUNCTION d4zap_data( DATA4 *d4, long start_rec, long end_rec )
       d4opt_suspend( d4->code_base ) ;
    #endif
 
-   for ( ; buf_size > d4->record_width ; buf_size -= 0x800 )
+   for ( ; buf_size > d4->record_width ; buf_size -= 2048 )
    {
       rd_buf = (char *)u4alloc( buf_size ) ;
       if ( rd_buf == 0 )

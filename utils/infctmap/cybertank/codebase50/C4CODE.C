@@ -69,19 +69,19 @@ void S4FUNCTION d4init( CODE4 *c4 )
    #endif
 
    #ifdef S4DEBUG
-      c4->debug_int = 0x5281 ; /* Some random value for double checking. */
+      c4->debug_int = 21121 ; /* Some random value for double checking. */
    #endif  /* S4DEBUG */
 
-   c4->mem_size_block   = 0x400 ;   /* 1024 */
+   c4->mem_size_block   = 1024 ;   /* 1024 */
 
    #ifdef S4VBASIC
-      c4->debug_int = 0x5281 ;
+      c4->debug_int = 21121 ;
    #endif  /* S4VBASIC */
 
    c4->mem_size_sort_pool   = 0xF000 ;  /* 61440 */
-   c4->mem_size_sort_buffer = 0x1000 ;  /* 4096 */
-   c4->mem_size_buffer      = 0x4000 ;  /* 16384 */
-   c4->mem_size_memo        =  0x200 ;  /*   512 */
+   c4->mem_size_sort_buffer = 4096 ;  /* 4096 */
+   c4->mem_size_buffer      = 16384 ;  /* 16384 */
+   c4->mem_size_memo        =  512 ;  /*   512 */
 
    c4->default_unique_error = r4unique_continue ;
 
@@ -115,15 +115,15 @@ void S4FUNCTION d4init( CODE4 *c4 )
       c4->optimize = -1 ;   /* by default optimize non-shared files */
       c4->optimize_write = -1 ; 
       #ifdef OS2
-         c4->mem_start_max = 0xF0000L ;
+         c4->mem_start_max = 983040L ;
       #else
          #ifdef S4UNIX
-            c4->mem_start_max = 0xF0000L ;
+            c4->mem_start_max = 983040L ;
          #else
             #ifdef S4WINDOWS
-               c4->mem_start_max = 0xF0000L ;
+               c4->mem_start_max = 983040L ;
             #else
-               c4->mem_start_max = 0x50000L ;
+               c4->mem_start_max = 327680L ;
             #endif  /* S4WINDOWS */
          #endif
       #endif

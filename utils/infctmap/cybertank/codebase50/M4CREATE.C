@@ -54,7 +54,7 @@ int memo4file_create( MEMO4FILE *m4file, CODE4 *c4, DATA4 *d4, char *name )
          header_ptr->next_block = 1 ;
       #else
          header_ptr->next_block = 1 ;
-         header_ptr->x102 = 0x102 ;
+         header_ptr->x102 = 258 ;
          m4file->block_size = header_ptr->block_size = c4->mem_size_memo ;
       #endif
    #endif
@@ -98,7 +98,7 @@ int memo4file_create( MEMO4FILE *m4file, CODE4 *c4, DATA4 *d4, char *name )
       memcpy( (void *)&swap, (void *)header_ptr, sizeof( MEMO4HEADER ) ) ;
 
       swap.next_block = x4reverse_long( swap.next_block ) ;
-      swap.x102 = 0x0201 ;
+      swap.x102 = 513 ;
       swap.block_size = x4reverse_short( swap.block_size ) ;
 
       rc = file4write( &m4file->file, 0L, &swap, sizeof( MEMO4HEADER ) ) ;
@@ -117,7 +117,7 @@ int  memo4file_dump( MEMO4FILE *f4memo, long memo_id, char *ptr, unsigned len )
    long pos ;
    int  rc ;
    #ifdef S4MNDX
-      char one_a = 0x1A ;
+      char one_a = 26 ;
    #else
       MEMO4BLOCK  memo_block ;
 

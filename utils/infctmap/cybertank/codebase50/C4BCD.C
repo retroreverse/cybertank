@@ -94,7 +94,7 @@ void c4bcd_from_a( char *result, char *input_ptr, int input_ptr_len )
 
    is_before_dec =  1 ;
 
-   ((C4BCD *)result)->sig_dig =  0x34 ;
+   ((C4BCD *)result)->sig_dig =  52 ;
    if ( pos <= last_pos )
       if ( input_ptr[pos] == '.' )
       {

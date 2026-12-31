@@ -31,7 +31,7 @@ DATA4 * S4FUNCTION d4open( CODE4 *c4, char *name )
       return 0 ;
 
    #ifdef S4DEBUG
-      if ( c4->debug_int != 0x5281 )
+      if ( c4->debug_int != 21121 )
          e4severe( e4result, E4_RESULT_D4I ) ;
 
       u4name_piece( name_buf, sizeof( name_buf ), name, 0, 0 ) ;
@@ -59,7 +59,7 @@ DATA4 * S4FUNCTION d4open( CODE4 *c4, char *name )
    }
 
    #ifdef S4VBASIC
-      d4->debug_int = 0x5281 ;
+      d4->debug_int = 21121 ;
    #endif
    d4->code_base = c4 ;
 
@@ -136,7 +136,7 @@ DATA4 * S4FUNCTION d4open( CODE4 *c4, char *name )
 
    /* count the number of fields */
    for (count=0; count < field_data_len; count+= 32 )
-      if ( info[count] == 0xD )  break ;
+      if ( info[count] == 13 )  break ;
    d4->n_fields = (int) (count/32) ;
    if ( field_data_len/32 < (unsigned) d4->n_fields )
    {
@@ -178,7 +178,7 @@ DATA4 * S4FUNCTION d4open( CODE4 *c4, char *name )
             d4->n_fields_memo++ ;
 
          #ifdef S4VBASIC
-            d4->fields[i_fields].debug_int = 0x5281 ;
+            d4->fields[i_fields].debug_int = 21121 ;
          #endif
          d4->fields[i_fields].offset = d4->record_width ;
          d4->record_width += d4->fields[i_fields].len ;

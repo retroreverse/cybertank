@@ -510,9 +510,9 @@ int r4reindex_tag_headers_write( R4REINDEX *r4 )
 
          #ifdef S4BYTE_SWAP
             tag_info.header_pos = x4reverse_long( tag_info.header_pos ) ;
-            tag_info.x1000 = 0x0010 ;
+            tag_info.x1000 = 16 ;
          #else
-            tag_info.x1000 = 0x1000 ;
+            tag_info.x1000 = 4096 ;
          #endif  /* S4BYTE_SWAP */
 
          tag_info.x2 = 2 ;

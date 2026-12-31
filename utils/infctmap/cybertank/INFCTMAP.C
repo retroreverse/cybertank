@@ -167,7 +167,7 @@ int mainmenu(int parm)
     n4key('E', 1, 0);
     n4("Exit");
     n4message("Terminate this program.");
-    n4parm(0x2d00);
+    n4parm(11520);
     n4key('X', 1, 1);
     genwin = w4define(-1, -1, -1, -1);
     rptwin = w4define(-1, -1, -1, -1);

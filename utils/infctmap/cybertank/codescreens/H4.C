@@ -183,9 +183,9 @@ char * h4alloc_try( unsigned num )
             memory_ptr.far_ptr =  0 ;
             num_par =   ( (num) -1)/16 + 1 ;
 
-            _AH =  0x48 ;
+            _AH =  72 ;
             _BX =  num_par ;
-            geninterrupt(0x21) ;
+            geninterrupt(33) ;
             if ( _FLAGS & 1 )  return( 0 ) ;
 
             memory_ptr.p.seg =  _AX ;
@@ -237,9 +237,9 @@ void  h4free_memory( void *ptr )
             unsigned int  save_es ;
    
             save_es =  _ES ;
-            _AH =  0x49 ;
+            _AH =  73 ;
             _ES =  FP_SEG(ptr) ;
-            geninterrupt( 0x21 ) ;
+            geninterrupt( 33 ) ;
             _ES =  save_es ;
 
             if ( _FLAGS & 1 )  
@@ -274,7 +274,7 @@ int h4get( char **ptr_ptr, int previous_ref)
 
       new_size = (unsigned int) memory->len_unit*
 	   ((unsigned long)memory->num_unit+memory->add_unit)+sizeof(MEMORY);
-      if ( new_size > 0xFFE0L )
+      if ( new_size > 65504L )
       {
          u4error( E_ALLOCATE, "h45create()", (char *) 0 ) ;
 	 return -1 ;
@@ -351,7 +351,7 @@ int  h45create( char **ptr_ptr, int num, int len, int add )
    if (add<=0)	add = 1 ;
 
    total =  (unsigned long) len * num + sizeof(MEMORY) ;
-   if (total > 0xFFE0L )
+   if (total > 65504L )
       u4error( E_ALLOCATE, "h45create()", (char *) 0 ) ;
    ptr.char_ptr =  h4alloc( (unsigned int) total ) ;
    if ( ptr.char_ptr == (char *) 0 )  return -1 ;

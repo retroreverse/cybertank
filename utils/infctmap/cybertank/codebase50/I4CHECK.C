@@ -551,7 +551,7 @@ static int i4check_blocks( INDEX4 *i4 )
                break ;
             #ifdef S4BYTE_SWAP
                desc[i].header_pos = x4reverse_long( desc[i].header_pos ) ;
-               desc[i].x1000 = 0x1000 ;
+               desc[i].x1000 = 4096 ;
             #endif
 
             flag_no = (int) ((desc[i].header_pos * I4MULTIPLY - 2048) / (long) i4->header.block_rw) ;

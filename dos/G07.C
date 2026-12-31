@@ -733,16 +733,16 @@ void far _loadds cmd_velocity(void)
 {
     int speed;
     if (margc != 2 || isalpha((unsigned char)*margv[1]) || (speed = atol(margv[1])) < 0)
-        prfmsg(0x154);
+        prfmsg(340);
     else if (current_session->tank->chassis_damage > 0)
-        prfmsg(0x7a, chassis_types[current_session->tank->chassis].name);
+        prfmsg(122, chassis_types[current_session->tank->chassis].name);
     else if (chassis_types[current_session->tank->chassis].top_speed < speed)
-        prfmsg(0x37, chassis_types[current_session->tank->chassis].top_speed);
+        prfmsg(55, chassis_types[current_session->tank->chassis].top_speed);
     else {
         if (current_session->tank->flags & 1)
             current_session->tank->flags &= ~1;
         current_session->tank->new_speed = atol(margv[1]);
-        prfmsg(0x38, current_session->tank->new_speed);
+        prfmsg(56, current_session->tank->new_speed);
     }
     send_to_channel(usrnum);
 }
@@ -755,7 +755,7 @@ void far _loadds cmd_velocity(void)
 void far _loadds cmd_heading(void)
 {
     if (current_session->tank->chassis_damage > 0)
-        prfmsg(0x7a, chassis_types[current_session->tank->chassis].name);
+        prfmsg(122, chassis_types[current_session->tank->chassis].name);
     else if (sameas(margv[0], word_n)) {
         current_session->tank->new_heading = 0;
         prf(turning_north);
@@ -792,11 +792,11 @@ void far _loadds cmd_heading(void)
 void far _loadds cmd_jump(void)
 {
     if (margc != 3 || isalpha((unsigned char)*margv[1]) || isalpha((unsigned char)*margv[2]))
-        prfmsg(0x155);
+        prfmsg(341);
     else {
         current_session->tank->prov_row = atol(margv[1]);
         current_session->tank->prov_col = atol(margv[2]);
-        prfmsg(0x156);
+        prfmsg(342);
     }
     send_to_channel(usrnum);
 }
@@ -817,7 +817,7 @@ void far _loadds cmd_map(void)
     province_key[0] = current_session->tank->prov_row;
     province_key[1] = current_session->tank->prov_col;
     if (!obtbtv(current_session->province, province_key, 0, 5)) {
-        prfmsg(0x3b);
+        prfmsg(59);
         return;
     }
     row = 0;
@@ -846,8 +846,8 @@ void far _loadds cmd_map(void)
             current_session->tank->prov_row == player->tank->prov_row &&
             current_session->tank->prov_col == player->tank->prov_col)
             map_cells[player->tank->zone_row * 30 + player->tank->zone_col] = player->letter;
-    prfmsg(0x4c, current_session->province->row, current_session->province->col);
-    prfmsg(0x4d);
+    prfmsg(76, current_session->province->row, current_session->province->col);
+    prfmsg(77);
     if (color_maps) {
         for (previous = old = -1, row = 0; row < 15; ++row) {
             prf(map_left_border);
@@ -884,7 +884,7 @@ void far _loadds cmd_map(void)
             prf(map_right_border);
         }
     }
-    prfmsg(0x4e);
+    prfmsg(78);
     send_to_channel(usrnum);
 }
 
@@ -902,7 +902,7 @@ void far _loadds cmd_survey(void)
     province_key[0] = current_session->tank->prov_row;
     province_key[1] = current_session->tank->prov_col;
     if (!obtbtv(current_session->province, province_key, 0, 5)) {
-        prfmsg(0x3b);
+        prfmsg(59);
         return;
     }
     relation = strncmp(current_session->province->owner, usaptr->userid, 30);
@@ -913,7 +913,7 @@ void far _loadds cmd_survey(void)
         sprintf(scratch_text, troops_format, format_number(friendly));
         other = current_session->province->troops - friendly;
         sprintf(scratch_text2, troops_format, format_number(other));
-        prfmsg(0xf8, current_session->province->row, current_session->province->col, current_session->province->name,
+        prfmsg(248, current_session->province->row, current_session->province->col, current_session->province->name,
             current_session->province->owner[0] == 0 ? no_owner_text : current_session->province->owner,
             format_number(current_session->province->population), format_number(current_session->province->troops),
             format_number(current_session->province->max_troops), current_session->province->growth_rate,
@@ -930,7 +930,7 @@ void far _loadds cmd_survey(void)
             rating_text(current_session->province->aggression), current_session->province->mining_labor,
             rating_text(current_session->province->mineral_quality), current_session->province->minerals);
     } else {
-        prfmsg(0xf9, current_session->province->row, current_session->province->col, current_session->province->name,
+        prfmsg(249, current_session->province->row, current_session->province->col, current_session->province->name,
             current_session->province->owner[0] == 0 ? no_owner_text : current_session->province->owner,
             quantity_text(current_session->province->population), quantity_text(current_session->province->troops),
             rating_text(current_session->province->loyalty), percent_text(current_session->province->farming_labor),
@@ -1006,20 +1006,20 @@ char far * far _loadds quantity_text(long value)
 void far _loadds cmd_target(void)
 {
     if (margc == 1) {
-        prfmsg(0x157);
+        prfmsg(343);
         send_to_channel(usrnum);
         return;
     }
     current_session->target_type = 1;
     if (current_session->tank->fire_control_damage > 0) {
-        prfmsg(0x7b, fire_control_types[current_session->tank->fire_control].name);
+        prfmsg(123, fire_control_types[current_session->tank->fire_control].name);
         send_to_channel(usrnum);
         return;
     }
     if (isdigit((unsigned char)margv[1][0]) || margv[1][0] == '-')
         target_bearing();
     else if (current_session->tank->systems[3].flags & 2) {
-        prfmsg(0x86);
+        prfmsg(134);
         send_to_channel(usrnum);
     } else if (sameas(margv[1], topic_troops))
         target_troops();
@@ -1042,21 +1042,21 @@ void far _loadds target_tank(void)
     int distance;
     find_session_by_letter(margv[1]);
     if (othusn == -1)
-        prfmsg(0x85);
+        prfmsg(133);
     else if (othusn == usrnum)
-        prfmsg(0x8b);
+        prfmsg(139);
     else if (other_session->tank->systems[3].flags & 2)
-        prfmsg(0x87, other_session->tank->name);
+        prfmsg(135, other_session->tank->name);
     else if (rand() % 101 > fire_control_types[current_session->tank->fire_control].accuracy)
-        prfmsg(0x89);
+        prfmsg(137);
     else {
         distance = tank_distance(current_session->tank, other_session->tank);
         if (fire_control_types[current_session->tank->fire_control].target_range < distance)
-            prfmsg(0x88);
+            prfmsg(136);
         else {
             current_session->target_type = 2;
             current_session->target = othusn;
-            prfmsg(0x84, margv[1]);
+            prfmsg(132, margv[1]);
         }
     }
     send_to_channel(usrnum);
@@ -1071,11 +1071,11 @@ void far _loadds target_bearing(void)
 {
     int turn;
     if ((turn = atol(margv[1])) < -180 || turn > 180)
-        prfmsg(0x81);
+        prfmsg(129);
     else {
         current_session->target_type = 3;
         current_session->target = turn;
-        prfmsg(0x82, turn);
+        prfmsg(130, turn);
     }
     send_to_channel(usrnum);
 }
@@ -1090,7 +1090,7 @@ void far _loadds target_bearing(void)
 void far _loadds target_zone(void)
 {
     if (margc != 6) {
-        prfmsg(0x158);
+        prfmsg(344);
         send_to_channel(usrnum);
         return;
     }
@@ -1103,7 +1103,7 @@ void far _loadds target_zone(void)
         current_session->aim_zone_row = atol(margv[4]);
         current_session->aim_zone_col = atol(margv[5]);
     } else {
-        prfmsg(0x158);
+        prfmsg(344);
         send_to_channel(usrnum);
         return;
     }
@@ -1111,13 +1111,13 @@ void far _loadds target_zone(void)
         current_session->aim_prov_col < 0 || current_session->aim_prov_col >= map_size ||
         current_session->aim_zone_row < 0 || current_session->aim_zone_row >= 15 ||
         current_session->aim_zone_col < 0 || current_session->aim_zone_col >= 30)
-        prfmsg(0x83, map_size - 1, map_size - 1, 14, 29);
+        prfmsg(131, map_size - 1, map_size - 1, 14, 29);
     else {
         current_session->target_type = 6;
         current_session->target = 0;
         sprintf(scratch_text, target_zone_format, current_session->aim_prov_row, current_session->aim_prov_col,
                 current_session->aim_zone_row, current_session->aim_zone_col);
-        prfmsg(0x84, scratch_text);
+        prfmsg(132, scratch_text);
     }
     send_to_channel(usrnum);
 }
@@ -1131,7 +1131,7 @@ void far _loadds target_zone(void)
 void far _loadds target_troops(void)
 {
     if (!strncmp(current_session->province->owner, usaptr->userid, 30)) {
-        prfmsg(0xd8);
+        prfmsg(216);
         send_to_channel(usrnum);
         return;
     }
@@ -1147,14 +1147,14 @@ void far _loadds target_troops(void)
         current_session->province->army_troops = current_session->province->troops -
             (current_session->province->guard_percent * percent_fraction * current_session->province->troops);
         current_session->province->guard_troops = current_session->province->troops - current_session->province->army_troops;
-        prfmsg(0xdb);
+        prfmsg(219);
         describe_defenders();
         send_to_channel(usrnum);
         updbtv(current_session->province);
-        prfmsg(0xf7, current_session->province->row, current_session->province->col);
+        prfmsg(247, current_session->province->row, current_session->province->col);
         send_to_user(current_session->province->owner);
     } else {
-        prfmsg(0xd9);
+        prfmsg(217);
         send_to_channel(usrnum);
     }
 }
@@ -1167,7 +1167,7 @@ void far _loadds target_troops(void)
 void far _loadds target_resources(void)
 {
     if (!strncmp(current_session->province->owner, usaptr->userid, 30)) {
-        prfmsg(0xd8);
+        prfmsg(216);
         send_to_channel(usrnum);
         return;
     }
@@ -1183,13 +1183,13 @@ void far _loadds target_resources(void)
         current_session->province->army_troops = current_session->province->troops -
             (current_session->province->guard_percent * percent_fraction * current_session->province->troops);
         current_session->province->guard_troops = current_session->province->troops - current_session->province->army_troops;
-        prfmsg(0xdc);
+        prfmsg(220);
         describe_defenders();
         send_to_channel(usrnum);
-        prfmsg(0xf7, current_session->province->row, current_session->province->col);
+        prfmsg(247, current_session->province->row, current_session->province->col);
         send_to_user(current_session->province->owner);
     } else {
-        prfmsg(0xd9);
+        prfmsg(217);
         send_to_channel(usrnum);
     }
 }
@@ -1207,23 +1207,23 @@ void far _loadds describe_defenders(void)
     else
         population = current_session->province->army_troops;
     if (current_session->province->orders & 1) {
-        if (population == 0L) prfmsg(0xdd);
-        else if (population < 1000L) prfmsg(0xde);
-        else if (population < 10000L) prfmsg(0xdf);
-        else if (population < 50000L) prfmsg(0xe0);
-        else if (population < 100000L) prfmsg(0xe1);
-        else if (population < 500000L) prfmsg(0xe2);
-        else if (population < 1000000L) prfmsg(0xe3);
-        else prfmsg(0xe4);
+        if (population == 0L) prfmsg(221);
+        else if (population < 1000L) prfmsg(222);
+        else if (population < 10000L) prfmsg(223);
+        else if (population < 50000L) prfmsg(224);
+        else if (population < 100000L) prfmsg(225);
+        else if (population < 500000L) prfmsg(226);
+        else if (population < 1000000L) prfmsg(227);
+        else prfmsg(228);
     } else {
-        if (population == 0L) prfmsg(0xe5);
-        else if (population < 1000L) prfmsg(0xe6);
-        else if (population < 10000L) prfmsg(0xe7);
-        else if (population < 50000L) prfmsg(0xe8);
-        else if (population < 100000L) prfmsg(0xe9);
-        else if (population < 500000L) prfmsg(0xea);
-        else if (population < 1000000L) prfmsg(0xeb);
-        else prfmsg(0xec);
+        if (population == 0L) prfmsg(229);
+        else if (population < 1000L) prfmsg(230);
+        else if (population < 10000L) prfmsg(231);
+        else if (population < 50000L) prfmsg(232);
+        else if (population < 100000L) prfmsg(233);
+        else if (population < 500000L) prfmsg(234);
+        else if (population < 1000000L) prfmsg(235);
+        else prfmsg(236);
     }
 }
 
@@ -1236,28 +1236,28 @@ void far _loadds cmd_sight(void)
 {
     int bearing, distance;
     if (margc != 2 || !isalpha((unsigned char)*margv[1])) {
-        prfmsg(0x159);
+        prfmsg(345);
         send_to_channel(usrnum);
         return;
     }
     find_session_by_letter(margv[1]);
     if (othusn < 0 || (other_session->tank->flags & 1)) {
-        prfmsg(0x85);
+        prfmsg(133);
         send_to_channel(usrnum);
         return;
     }
     distance = tank_distance(current_session->tank, other_session->tank);
     bearing = tank_bearing(current_session->tank, other_session->tank);
     if (fire_control_types[current_session->tank->fire_control].sight_range < distance) {
-        prfmsg(0x88);
+        prfmsg(136);
         send_to_channel(usrnum);
         return;
     }
     if (other_session->tank->systems[4].flags & 2)
-        prfmsg(0x66, other_session->tank->systems[4].value, other_session->tank->speed,
+        prfmsg(102, other_session->tank->systems[4].value, other_session->tank->speed,
                heading_name(other_session->tank->heading));
     else
-        prfmsg(0x66, bearing, other_session->tank->speed,
+        prfmsg(102, bearing, other_session->tank->speed,
                heading_name(other_session->tank->heading));
     send_to_channel(usrnum);
 }
@@ -1271,36 +1271,36 @@ void far _loadds cmd_scan(void)
 {
     int distance, bearing, damage;
     if (margc != 2 || !isalpha((unsigned char)*margv[1])) {
-        prfmsg(0x15a); send_to_channel(usrnum); return;
+        prfmsg(346); send_to_channel(usrnum); return;
     }
     if (current_session->tank->fire_control_damage > 0) {
-        prfmsg(0x7b, fire_control_types[current_session->tank->fire_control].name);
+        prfmsg(123, fire_control_types[current_session->tank->fire_control].name);
         send_to_channel(usrnum); return;
     }
     if (current_session->tank->systems[3].flags & 2) {
-        prfmsg(0x5f); send_to_channel(usrnum); return;
+        prfmsg(95); send_to_channel(usrnum); return;
     }
     find_session_by_letter(margv[1]);
     if (othusn < 0 || (other_session->tank->flags & 1) || (other_session->tank->flags & 1)) {
-        prfmsg(0x85); send_to_channel(usrnum); return;
+        prfmsg(133); send_to_channel(usrnum); return;
     }
     if (other_session->tank->systems[3].flags & 2) {
-        prfmsg(0x60, other_session->tank->name); send_to_channel(usrnum); return;
+        prfmsg(96, other_session->tank->name); send_to_channel(usrnum); return;
     }
     if (other_session->tank->systems[4].flags & 2) {
         other_session->tank->systems[4].flags &= ~2;
-        prfmsg(0x7e); send_to_channel(othusn);
+        prfmsg(126); send_to_channel(othusn);
     }
     distance = tank_distance(current_session->tank, other_session->tank);
     bearing = tank_bearing(current_session->tank, other_session->tank);
     if (fire_control_types[current_session->tank->fire_control].target_range < distance) {
-        prfmsg(0x88); send_to_channel(usrnum); return;
+        prfmsg(136); send_to_channel(usrnum); return;
     }
-    prfmsg(0x62, current_session->tank->name);
+    prfmsg(98, current_session->tank->name);
     send_to_channel(othusn);
     clrprf();
     damage = (double)other_session->tank->damage / other_session->tank->max_damage * hundred_percent;
-    prfmsg(0x61, other_session->tank->name, other_session->account, other_session->tank->kills,
+    prfmsg(97, other_session->tank->name, other_session->account, other_session->tank->kills,
            other_session->tank->model == -1 ? unknown_model_text : tank_models[other_session->tank->model].name,
            bearing, hull_types[other_session->tank->hull].name, other_session->tank->speed,
            armor_types[other_session->tank->armor].name,
@@ -1320,14 +1320,14 @@ void far _loadds cmd_long_range_scan(void)
     Session far *player;
     int distance, bearing;
     if (current_session->tank->fire_control_damage > 0)
-        prfmsg(0x7b, fire_control_types[current_session->tank->fire_control].name);
+        prfmsg(123, fire_control_types[current_session->tank->fire_control].name);
     else {
-        prfmsg(0x63);
+        prfmsg(99);
         for (i = 0, player = sessions; i < nterms + mechanoid_count; ++i, ++player)
             if (player->flags & 1) {
                 distance = tank_distance(current_session->tank, player->tank);
                 bearing = tank_bearing(current_session->tank, player->tank);
-                prfmsg(0x65, heading_name(nearest_heading(bearing)), distance);
+                prfmsg(101, heading_name(nearest_heading(bearing)), distance);
             }
     }
     send_to_channel(usrnum);
@@ -1343,20 +1343,20 @@ void far _loadds cmd_short_range_scan(void)
     int count;
     if (margc > 1) {
         if (margc != 2 || !isdigit((unsigned char)*margv[1])) {
-            prfmsg(0x15c);
+            prfmsg(348);
             send_to_channel(usrnum);
             return;
         }
         if ((count = atol(margv[1])) <= 0 || count > 10) {
-            prfmsg(0x10d, 10);
+            prfmsg(269, 10);
             send_to_channel(usrnum);
             return;
         }
     } else count = 1;
     if (current_session->tank->fire_control_damage > 0)
-        prfmsg(0x7b, fire_control_types[current_session->tank->fire_control].name);
+        prfmsg(123, fire_control_types[current_session->tank->fire_control].name);
     else {
-        prfmsg(0x64, count);
+        prfmsg(100, count);
         draw_short_range_scan(count);
     }
     send_to_channel(usrnum);
@@ -1399,7 +1399,7 @@ void far _loadds draw_short_range_scan(int scale)
                 cells[scale * 30 + row] = player->letter;
         }
     }
-    prfmsg(0x4d);
+    prfmsg(77);
     row = 0;
     do {
         prf(map_left_border);
@@ -1411,7 +1411,7 @@ void far _loadds draw_short_range_scan(int scale)
         prf(scan_right_border);
         ++row;
     } while (row < 15);
-    prfmsg(0x4e);
+    prfmsg(78);
 }
 
 /* 7:3B82  (part06) */
@@ -1424,24 +1424,24 @@ void far _loadds draw_short_range_scan(int scale)
 void far _loadds cmd_display(void)
 {
     int i;
-    prfmsg(0x6f, current_session->tank->name, current_session->account, current_session->tank->kills,
+    prfmsg(111, current_session->tank->name, current_session->account, current_session->tank->kills,
            current_session->tank->model == -1 ? unknown_model_text : tank_models[current_session->tank->model].name,
            hull_types[current_session->tank->hull].name,
            armor_types[current_session->tank->armor].name,
            chassis_types[current_session->tank->chassis].name,
            fire_control_types[current_session->tank->fire_control].name);
-    prfmsg(0x70);
+    prfmsg(112);
     i = 0;
     do {
         if (current_session->tank->weapons[i].flags & 1)
-            prfmsg(0x71, i + 1, weapon_types[current_session->tank->weapons[i].type].name);
+            prfmsg(113, i + 1, weapon_types[current_session->tank->weapons[i].type].name);
         ++i;
     } while (i < 10);
-    prfmsg(0x72);
+    prfmsg(114);
     i = 0;
     do {
         if (current_session->tank->systems[i].flags & 1)
-            prfmsg(0x73, system_types[i].code, system_types[i].name);
+            prfmsg(115, system_types[i].code, system_types[i].name);
         ++i;
     } while (i < 10);
     send_to_channel(usrnum);
@@ -1458,35 +1458,35 @@ void far _loadds cmd_fire_control_report(void)
     setmem(scratch_text, 80, 0);
     if (current_session->target_type == 1) {
         sprintf(scratch_text, no_target_text);
-        prfmsg(0x8d, scratch_text, no_cover_text, 0);
+        prfmsg(141, scratch_text, no_cover_text, 0);
     } else if (current_session->target_type == 2) {
         other_session = sessions + current_session->target;
         terrain = other_session->province->terrain[other_session->tank->zone_row * 30 + other_session->tank->zone_col];
         sprintf(scratch_text, char_format, other_session->letter);
-        prfmsg(0x8d, scratch_text, terrain_types[terrain].name,
+        prfmsg(141, scratch_text, terrain_types[terrain].name,
                terrain_cover(other_session));
     } else if (current_session->target_type == 3) {
         sprintf(scratch_text, bearing_format, current_session->target);
-        prfmsg(0x8e, scratch_text);
+        prfmsg(142, scratch_text);
     } else if (current_session->target_type == 6) {
         sprintf(scratch_text, zone_format, current_session->aim_prov_row, current_session->aim_prov_col,
                 current_session->aim_zone_row, current_session->aim_zone_col);
-        prfmsg(0x8f, scratch_text);
+        prfmsg(143, scratch_text);
     }
     i = 0;
     do {
         if (current_session->tank->weapons[i].flags & 1) {
             if (current_session->tank->weapons[i].damage > 0)
-                prfmsg(0x90, i + 1, weapon_types[current_session->tank->weapons[i].type].name);
+                prfmsg(144, i + 1, weapon_types[current_session->tank->weapons[i].type].name);
             else if (current_session->tank->weapons[i].load_timer > 0)
-                prfmsg(0x91, i + 1, weapon_types[current_session->tank->weapons[i].type].name,
+                prfmsg(145, i + 1, weapon_types[current_session->tank->weapons[i].type].name,
                        current_session->tank->weapons[i].ammo);
             else
-                prfmsg(0x92, i + 1, weapon_types[current_session->tank->weapons[i].type].name,
+                prfmsg(146, i + 1, weapon_types[current_session->tank->weapons[i].type].name,
                        current_session->tank->weapons[i].ammo);
         }
         if (current_session->tank->weapons[i].flags & 4)
-            prfmsg(0x93, i + 1, current_session->tank->weapons[i].ammo);
+            prfmsg(147, i + 1, current_session->tank->weapons[i].ammo);
         ++i;
     } while (i < 10);
     send_to_channel(usrnum);
@@ -1500,8 +1500,8 @@ void far _loadds cmd_fire_control_report(void)
 void far _loadds cmd_damage_report(void)
 {
     int i, damage;
-    prfmsg(0x94);
-    prfmsg(0x97);
+    prfmsg(148);
+    prfmsg(151);
     i = 0;
     do {
         if (current_session->tank->systems[i].flags & 1) {
@@ -1511,32 +1511,32 @@ void far _loadds cmd_damage_report(void)
                         heat_text(current_session->tank->systems[i].value),
                         current_session->tank->systems[i].counter);
             if (current_session->tank->systems[i].damage > 0)
-                prfmsg(0x9a, system_types[i].code,
+                prfmsg(154, system_types[i].code,
                        damage_text(current_session->tank->systems[i].damage),
                        current_session->tank->systems[i].damage);
             else if (current_session->tank->systems[i].flags & 2)
-                prfmsg(0x9b, system_types[i].code, scratch_text);
+                prfmsg(155, system_types[i].code, scratch_text);
             else if (current_session->tank->systems[i].flags & 8)
-                prfmsg(0x9e, system_types[i].code, scratch_text);
+                prfmsg(158, system_types[i].code, scratch_text);
             else
-                prfmsg(0x9c, system_types[i].code, scratch_text);
+                prfmsg(156, system_types[i].code, scratch_text);
         }
         if (current_session->tank->systems[i].flags & 4)
-            prfmsg(0x9d, system_types[i].code);
+            prfmsg(157, system_types[i].code);
         ++i;
     } while (i < 10);
     if (current_session->tank->fire_control_damage > 0)
-        prfmsg(0x99, fire_control_types[current_session->tank->fire_control].name,
+        prfmsg(153, fire_control_types[current_session->tank->fire_control].name,
                damage_text(current_session->tank->fire_control_damage), current_session->tank->fire_control_damage);
     else
-        prfmsg(0x98, fire_control_types[current_session->tank->fire_control].name);
+        prfmsg(152, fire_control_types[current_session->tank->fire_control].name);
     if (current_session->tank->chassis_damage > 0)
-        prfmsg(0x99, chassis_types[current_session->tank->chassis].name,
+        prfmsg(153, chassis_types[current_session->tank->chassis].name,
                damage_text(current_session->tank->chassis_damage), current_session->tank->chassis_damage);
     else
-        prfmsg(0x98, chassis_types[current_session->tank->chassis].name);
+        prfmsg(152, chassis_types[current_session->tank->chassis].name);
     damage = (double)current_session->tank->damage / current_session->tank->max_damage * hundred_percent;
-    prfmsg(0x95, 100 - damage);
+    prfmsg(149, 100 - damage);
     send_to_channel(usrnum);
 }
 
@@ -1586,18 +1586,18 @@ void far _loadds cmd_incoming_report(void)
     int type;
     int i;
     int any;
-    prfmsg(0xaf);
+    prfmsg(175);
     i = 0;
     any = 0;
     for (; i < 10; ++i) {
         if ((type = current_session->incoming[i].weapon) > 0) {
-            prfmsg(0xb0, weapon_types[type].name,
+            prfmsg(176, weapon_types[type].name,
                    current_session->incoming[i].distance,
                    current_session->incoming[i].distance / weapon_types[type].speed);
             any = 1;
         }
     }
-    if (!any) prfmsg(0xb1);
+    if (!any) prfmsg(177);
     send_to_channel(usrnum);
 }
 
@@ -1620,7 +1620,7 @@ void far _loadds cmd_helm(void)
     else if (current_session->tank->flags & 1)
         sprintf(scratch_text2, under_repair_text);
     terrain = current_session->province->terrain[current_session->tank->zone_row * 30 + current_session->tank->zone_col];
-    prfmsg(0x67, heading_name(current_session->tank->heading), scratch_text,
+    prfmsg(103, heading_name(current_session->tank->heading), scratch_text,
            current_session->tank->speed, scratch_text2,
            current_session->tank->prov_row, current_session->tank->prov_col,
            current_session->tank->zone_row, current_session->tank->zone_col,
@@ -1636,18 +1636,18 @@ void far _loadds cmd_helm(void)
 void far _loadds cmd_repair(void)
 {
     int i;
-    if (strncmp(current_session->province->owner, usaptr->userid, 30)) prfmsg(0xfd);
+    if (strncmp(current_session->province->owner, usaptr->userid, 30)) prfmsg(253);
     else if (current_session->tank->speed > 0 || current_session->tank->new_speed > 0)
-        prfmsg(0xa6);
-    else if (current_session->combat_timer > 0) prfmsg(0xa7);
+        prfmsg(166);
+    else if (current_session->combat_timer > 0) prfmsg(167);
     else if ((current_session->province->buildings[current_session->tank->zone_row * 30 + current_session->tank->zone_col] & 2) ||
              (current_session->province->buildings[current_session->tank->zone_row * 30 + current_session->tank->zone_col] & 1)) {
         for (i = 0; i < 10; ++i)
             if (current_session->tank->systems[i].flags & 2)
                 current_session->tank->systems[i].flags &= ~2;
         current_session->tank->flags |= 1;
-        prfmsg(0xa8);
-    } else prfmsg(0x104);
+        prfmsg(168);
+    } else prfmsg(260);
     send_to_channel(usrnum);
 }
 
@@ -1660,26 +1660,26 @@ void far _loadds cmd_load(void)
 {
     int type;
     int slot;
-    if (margc != 3 || isalpha((unsigned char)margv[2][0])) prfmsg(0x161);
-    else if (!(current_session->tank->flags & 1)) prfmsg(0xa3);
+    if (margc != 3 || isalpha((unsigned char)margv[2][0])) prfmsg(353);
+    else if (!(current_session->tank->flags & 1)) prfmsg(163);
     else {
         slot = atoi(margv[2]) - 1;
-        if (slot < 0 || slot >= 10) prfmsg(0x3e, 10);
+        if (slot < 0 || slot >= 10) prfmsg(62, 10);
         else if ((type = current_session->tank->weapons[slot].type) < 0 ||
-                 !(current_session->tank->weapons[slot].flags & 1)) prfmsg(0x3f);
-        else if (!(weapon_types[type].flags & 16)) prfmsg(0xab);
-        else if (!(current_session->account->flags & 1)) prfmsg(0xad);
+                 !(current_session->tank->weapons[slot].flags & 1)) prfmsg(63);
+        else if (!(weapon_types[type].flags & 16)) prfmsg(171);
+        else if (!(current_session->account->flags & 1)) prfmsg(173);
         else {
             setbtv(province_db);
             province_key[0] = current_session->tank->prov_row;
             province_key[1] = current_session->tank->prov_col;
             if (!obtbtv(current_session->province, province_key, 0, 5)) prf(province_not_found);
-            else if (current_session->province->nukes <= 0) prfmsg(0xac);
+            else if (current_session->province->nukes <= 0) prfmsg(172);
             else {
                 ++current_session->tank->weapons[slot].ammo;
                 --current_session->province->nukes;
                 updbtv(current_session->province);
-                prfmsg(0xae);
+                prfmsg(174);
             }
         }
     }
@@ -1693,16 +1693,16 @@ void far _loadds cmd_load(void)
  */
 void far _loadds cmd_list(void)
 {
-    if (margc != 2) prfmsg(0x16f);
+    if (margc != 2) prfmsg(367);
     else {
         switch (tolower((unsigned char)margv[1][0])) {
-        case 'w': prfmsg(0x11c); break;
-        case 'd': prfmsg(0x11e); break;
-        case 'h': prfmsg(0x115); break;
-        case 'a': prfmsg(0x117); break;
-        case 'c': prfmsg(0x119); break;
-        case 'f': prfmsg(0x120); break;
-        default: prfmsg(0x16f); break;
+        case 'w': prfmsg(284); break;
+        case 'd': prfmsg(286); break;
+        case 'h': prfmsg(277); break;
+        case 'a': prfmsg(279); break;
+        case 'c': prfmsg(281); break;
+        case 'f': prfmsg(288); break;
+        default: prfmsg(367); break;
         }
     }
     send_to_channel(usrnum);
@@ -1717,10 +1717,10 @@ void far _loadds cmd_add(void)
 {
     int type;
     int slot;
-    if (margc != 3 || isalpha((unsigned char)margv[2][0])) prfmsg(0x170);
-    else if (!(current_session->tank->flags & 1)) prfmsg(0xa3);
+    if (margc != 3 || isalpha((unsigned char)margv[2][0])) prfmsg(368);
+    else if (!(current_session->tank->flags & 1)) prfmsg(163);
     else if (current_session->account->debt >= default_debt)
-        prfmsg(0x59, format_number(default_debt));
+        prfmsg(89, format_number(default_debt));
     else {
         type = atoi(margv[2]) - 1;
         switch (tolower((unsigned char)margv[1][0])) {
@@ -1745,27 +1745,27 @@ void far _loadds cmd_add(void)
             }
             break;
         case 'a':
-            prfmsg(0x117);
+            prfmsg(279);
             if (can_buy_armor(type)) {
                 current_session->account->cash -= armor_types[type].price;
                 install_armor(type);
             }
             break;
         case 'c':
-            prfmsg(0x119);
+            prfmsg(281);
             if (can_buy_chassis(type)) {
                 current_session->account->cash -= chassis_types[type].price;
                 install_chassis(type);
             }
             break;
         case 'f':
-            prfmsg(0x120);
+            prfmsg(288);
             if (can_buy_fire_control(type)) {
                 current_session->account->cash -= fire_control_types[type].price;
                 install_fire_control(type);
             }
             break;
-        default: prfmsg(0x170); break;
+        default: prfmsg(368); break;
         }
     }
     send_to_channel(usrnum);
@@ -1780,16 +1780,16 @@ void far _loadds cmd_drop(void)
 {
     int slot;
     if (margc != 2 || isalpha((unsigned char)margv[1][0]))
-        prfmsg(0x171);
+        prfmsg(369);
     else if (!(current_session->tank->flags & 1)) {
-        prfmsg(0xa3);
+        prfmsg(163);
     } else {
         slot = atoi(margv[1]) - 1;
-        if (slot < 0 || slot >= 10) prfmsg(0x3e, 10);
+        if (slot < 0 || slot >= 10) prfmsg(62, 10);
         else if (current_session->tank->weapons[slot].flags & 1) {
             current_session->tank->weapons[slot].flags &= ~1;
-            prfmsg(0xa4, slot + 1);
-        } else prfmsg(0xa5, slot + 1);
+            prfmsg(164, slot + 1);
+        } else prfmsg(165, slot + 1);
     }
     send_to_channel(usrnum);
 }
@@ -1810,29 +1810,29 @@ void far _loadds cmd_build(void)
     setbtv(province_db);
     province_key[0] = current_session->tank->prov_row;
     province_key[1] = current_session->tank->prov_col;
-    if (!obtbtv(current_session->province, province_key, 0, 5)) prfmsg(0x3b);
-    else if (margc != 2) prfmsg(0x173);
-    else if (in_neutral_zone(current_session)) prfmsg(0x101);
+    if (!obtbtv(current_session->province, province_key, 0, 5)) prfmsg(59);
+    else if (margc != 2) prfmsg(371);
+    else if (in_neutral_zone(current_session)) prfmsg(257);
     else if (sameas(margv[1], word_capital)) {
         if (current_session->province->owner[0] == 0 || !strncmp(current_session->province->owner, usaptr->userid, 30)) {
             if (!count_buildings(1)) {
                 if (CURRENT_CELL & 2) {
                 occupied_site:
-                    prfmsg(0xfe);
+                    prfmsg(254);
                 } else if (current_session->account->cash >= capital_cost || !(current_session->account->flags & 2)) {
                     CURRENT_CELL |= 1;
                     stzcpy(current_session->province->owner, usaptr->userid, 30);
                     updbtv(current_session->province);
                     if (!(current_session->account->flags & 2)) {
-                        prfmsg(0xfa, free_capital_text);
+                        prfmsg(250, free_capital_text);
                         current_session->account->flags |= 2;
                     } else {
-                        prfmsg(0xfa, format_number(capital_cost));
+                        prfmsg(250, format_number(capital_cost));
                         current_session->account->cash -= capital_cost;
                     }
-                } else prfmsg(0x100, format_number(capital_cost));
-            } else prfmsg(0xff);
-        } else prfmsg(0xfd);
+                } else prfmsg(256, format_number(capital_cost));
+            } else prfmsg(255);
+        } else prfmsg(253);
     } else if (sameas(margv[1], word_factory)) {
         if (!strcmp(current_session->province->owner, usaptr->userid)) {
             if (count_buildings(2) < max_factories) {
@@ -1840,12 +1840,12 @@ void far _loadds cmd_build(void)
                 else if (current_session->account->cash > factory_cost) {
                     CURRENT_CELL |= 2;
                     updbtv(current_session->province);
-                    prfmsg(0xfb, format_number(factory_cost));
+                    prfmsg(251, format_number(factory_cost));
                     current_session->account->cash -= factory_cost;
-                } else prfmsg(0x100, format_number(factory_cost));
-            } else prfmsg(0xfc, max_factories);
-        } else prfmsg(0xfd);
-    } else prfmsg(0x173);
+                } else prfmsg(256, format_number(factory_cost));
+            } else prfmsg(252, max_factories);
+        } else prfmsg(253);
+    } else prfmsg(371);
     send_to_channel(usrnum);
 }
 
@@ -1859,18 +1859,18 @@ void far _loadds cmd_remove(void)
     setbtv(province_db);
     province_key[0] = current_session->tank->prov_row;
     province_key[1] = current_session->tank->prov_col;
-    if (!obtbtv(current_session->province, province_key, 0, 5)) prfmsg(0x3b);
-    else if (strncmp(current_session->province->owner, usaptr->userid, 30)) prfmsg(0xfd);
+    if (!obtbtv(current_session->province, province_key, 0, 5)) prfmsg(59);
+    else if (strncmp(current_session->province->owner, usaptr->userid, 30)) prfmsg(253);
     else if (CURRENT_CELL & 1) {
         CURRENT_CELL &= ~1;
         setmem(current_session->province->owner, 30, 0);
         updbtv(current_session->province);
-        prfmsg(0x102);
+        prfmsg(258);
     } else if (CURRENT_CELL & 2) {
         CURRENT_CELL &= ~2;
         updbtv(current_session->province);
-        prfmsg(0x103);
-    } else prfmsg(0x104);
+        prfmsg(259);
+    } else prfmsg(260);
     send_to_channel(usrnum);
 }
 
@@ -1887,28 +1887,28 @@ void far _loadds cmd_set(void)
     province_key[0] = current_session->tank->prov_row;
     province_key[1] = current_session->tank->prov_col;
     do {
-    if (!obtbtv(current_session->province, province_key, 0, 5)) prfmsg(0x3b);
-    else if (margc != 3 || !isdigit((unsigned char)margv[2][0])) prfmsg(0x14e);
-    else if (strncmp(current_session->province->owner, usaptr->userid, 30)) prfmsg(0xfd);
+    if (!obtbtv(current_session->province, province_key, 0, 5)) prfmsg(59);
+    else if (margc != 3 || !isdigit((unsigned char)margv[2][0])) prfmsg(334);
+    else if (strncmp(current_session->province->owner, usaptr->userid, 30)) prfmsg(253);
     else {
         if (sameto(margv[1], word_troopmax)) {
             amount = atol(margv[2]);
-            if (amount < 0) { prfmsg(0x14e); break; }
+            if (amount < 0) { prfmsg(334); break; }
         } else {
             value = atoi(margv[2]);
-            if (value < 0 || value > 100) { prfmsg(0x10d, 100); break; }
+            if (value < 0 || value > 100) { prfmsg(269, 100); break; }
         }
         if (sameto(margv[1], word_farming)) {
             if (current_session->province->refining_labor + current_session->province->mining_labor + value > 100)
-                { prfmsg(0x105); break; }
+                { prfmsg(261); break; }
             else { current_session->province->farming_labor = value; }
         } else if (sameto(margv[1], word_refining)) {
             if (current_session->province->farming_labor + current_session->province->mining_labor + value > 100)
-                { prfmsg(0x105); break; }
+                { prfmsg(261); break; }
             else { current_session->province->refining_labor = value; }
         } else if (sameto(margv[1], word_mine)) {
             if (current_session->province->farming_labor + current_session->province->refining_labor + value > 100)
-                { prfmsg(0x105); break; }
+                { prfmsg(261); break; }
             else { current_session->province->mining_labor = value; }
         } else if (sameto(margv[1], word_population)) {
             current_session->province->growth_rate = value;
@@ -1923,14 +1923,14 @@ void far _loadds cmd_set(void)
         } else if (sameto(margv[1], word_formation)) {
             if (value == 1) { current_session->province->orders |= 1; }
             else if (value == 2) { current_session->province->orders &= ~1; }
-            else { prfmsg(0x10d, 2); break; }
+            else { prfmsg(269, 2); break; }
         } else if (sameto(margv[1], word_attack)) {
             if (value == 1) { current_session->province->orders &= ~2; }
             else if (value == 2) { current_session->province->orders |= 2; }
-            else { prfmsg(0x10d, 2); break; }
-        } else { prfmsg(0x14e); break; }
+            else { prfmsg(269, 2); break; }
+        } else { prfmsg(334); break; }
         updbtv(current_session->province);
-        prfmsg(0x106);
+        prfmsg(262);
     }
     } while (0);
     send_to_channel(usrnum);
@@ -1947,26 +1947,26 @@ void far _loadds cmd_set(void)
 void far _loadds cmd_ecm(void)
 {
     if (!(current_session->tank->systems[3].flags & 1)) {
-        prfmsg(0x74); send_to_channel(usrnum);
+        prfmsg(116); send_to_channel(usrnum);
     } else if (current_session->tank->systems[3].flags & 4) {
-        prfmsg(0x76); send_to_channel(usrnum);
+        prfmsg(118); send_to_channel(usrnum);
     } else if (current_session->tank->systems[3].damage > 0) {
-        prfmsg(0x75); send_to_channel(usrnum);
+        prfmsg(117); send_to_channel(usrnum);
     } else {
         if (current_session->tank->systems[3].flags & 2) {
             current_session->tank->systems[3].flags &= ~2;
-            prfmsg(0x78, system_types[3].name);
+            prfmsg(120, system_types[3].name);
             send_to_channel(usrnum);
-            prfmsg(0x7d);
+            prfmsg(125);
         } else {
             current_session->tank->systems[3].flags |= 2;
-            prfmsg(0x77, system_types[3].name);
+            prfmsg(119, system_types[3].name);
             if (current_session->tank->systems[4].flags & 2) {
                 current_session->tank->systems[4].flags &= ~2;
-                prfmsg(0x7e);
+                prfmsg(126);
             }
             send_to_channel(usrnum);
-            prfmsg(0x7c);
+            prfmsg(124);
         }
         send_to_others_in_province(current_session->tank->prov_row,
                          current_session->tank->prov_col);
@@ -1986,16 +1986,16 @@ void far _loadds cmd_ecm(void)
  */
 void far _loadds cmd_antimissile(void)
 {
-    if (!(current_session->tank->systems[2].flags & 1)) prfmsg(0x74);
-    else if (current_session->tank->systems[2].flags & 4) prfmsg(0x76);
-    else if (current_session->tank->systems[2].damage > 0) prfmsg(0x75);
-    else if (current_session->tank->systems[2].value >= 30) prfmsg(0xcf);
+    if (!(current_session->tank->systems[2].flags & 1)) prfmsg(116);
+    else if (current_session->tank->systems[2].flags & 4) prfmsg(118);
+    else if (current_session->tank->systems[2].damage > 0) prfmsg(117);
+    else if (current_session->tank->systems[2].value >= 30) prfmsg(207);
     else if (current_session->tank->systems[2].flags & 2) {
         current_session->tank->systems[2].flags &= ~2;
-        prfmsg(0x78, system_types[2].name);
+        prfmsg(120, system_types[2].name);
     } else {
         current_session->tank->systems[2].flags |= 2;
-        prfmsg(0x77, system_types[2].name);
+        prfmsg(119, system_types[2].name);
     }
     send_to_channel(usrnum);
 }
@@ -2007,18 +2007,18 @@ void far _loadds cmd_antimissile(void)
  */
 void far _loadds cmd_hologram(void)
 {
-    if (!(current_session->tank->systems[4].flags & 1)) prfmsg(0x74);
-    else if (current_session->tank->systems[4].flags & 4) prfmsg(0x76);
-    else if (current_session->tank->systems[4].flags & 8) prfmsg(0x79);
-    else if (current_session->tank->systems[4].damage > 0) prfmsg(0x75);
+    if (!(current_session->tank->systems[4].flags & 1)) prfmsg(116);
+    else if (current_session->tank->systems[4].flags & 4) prfmsg(118);
+    else if (current_session->tank->systems[4].flags & 8) prfmsg(121);
+    else if (current_session->tank->systems[4].damage > 0) prfmsg(117);
     else if (current_session->tank->systems[4].flags & 2) {
         current_session->tank->systems[4].flags &= ~2;
-        prfmsg(0x78, system_types[4].name);
-    } else if (current_session->tank->systems[3].flags & 2) prfmsg(0x7e);
+        prfmsg(120, system_types[4].name);
+    } else if (current_session->tank->systems[3].flags & 2) prfmsg(126);
     else {
         current_session->tank->systems[4].flags |= 2;
         current_session->tank->systems[4].value = rand() % 361;
-        prfmsg(0x77, system_types[4].name);
+        prfmsg(119, system_types[4].name);
     }
     send_to_channel(usrnum);
 }
@@ -2030,15 +2030,15 @@ void far _loadds cmd_hologram(void)
  */
 void far _loadds cmd_shield(void)
 {
-    if (!(current_session->tank->systems[0].flags & 1)) prfmsg(0x74);
-    else if (current_session->tank->systems[0].flags & 4) prfmsg(0x76);
-    else if (current_session->tank->systems[0].damage > 0) prfmsg(0x75);
+    if (!(current_session->tank->systems[0].flags & 1)) prfmsg(116);
+    else if (current_session->tank->systems[0].flags & 4) prfmsg(118);
+    else if (current_session->tank->systems[0].damage > 0) prfmsg(117);
     else if (current_session->tank->systems[0].flags & 2) {
         current_session->tank->systems[0].flags &= ~2;
-        prfmsg(0x78, system_types[0].name);
+        prfmsg(120, system_types[0].name);
     } else {
         current_session->tank->systems[0].flags |= 2;
-        prfmsg(0x77, system_types[0].name);
+        prfmsg(119, system_types[0].name);
     }
     send_to_channel(usrnum);
 }
@@ -2050,15 +2050,15 @@ void far _loadds cmd_shield(void)
  */
 void far _loadds cmd_screen(void)
 {
-    if (!(current_session->tank->systems[1].flags & 1)) prfmsg(0x74);
-    else if (current_session->tank->systems[1].flags & 4) prfmsg(0x76);
-    else if (current_session->tank->systems[1].damage > 0) prfmsg(0x75);
+    if (!(current_session->tank->systems[1].flags & 1)) prfmsg(116);
+    else if (current_session->tank->systems[1].flags & 4) prfmsg(118);
+    else if (current_session->tank->systems[1].damage > 0) prfmsg(117);
     else if (current_session->tank->systems[1].flags & 2) {
         current_session->tank->systems[1].flags &= ~2;
-        prfmsg(0x78, system_types[1].name);
+        prfmsg(120, system_types[1].name);
     } else {
         current_session->tank->systems[1].flags |= 2;
-        prfmsg(0x77, system_types[1].name);
+        prfmsg(119, system_types[1].name);
     }
     send_to_channel(usrnum);
 }
@@ -2166,11 +2166,11 @@ void far _loadds cmd_sysop_set(void)
     province_key[1] = current_session->tank->prov_col;
     do {
         if (!obtbtv(current_session->province, province_key, 0, 5)) {
-            prfmsg(0x3b); break;
+            prfmsg(59); break;
         }
         if (sameas(margv[1], word_people)) {
             if (margc != 3 || !isdigit((unsigned char)margv[2][0])) {
-                prfmsg(0x14e); break;
+                prfmsg(334); break;
             }
             amount = atol(margv[2]);
             current_session->province->population = amount;
@@ -2178,7 +2178,7 @@ void far _loadds cmd_sysop_set(void)
         }
         if (sameas(margv[1], word_agg)) {
             if (margc != 3 || !isdigit((unsigned char)margv[2][0])) {
-                prfmsg(0x14e); break;
+                prfmsg(334); break;
             }
             value = atoi(margv[2]);
             current_session->province->aggression = value;
@@ -2186,16 +2186,16 @@ void far _loadds cmd_sysop_set(void)
         }
         if (sameas(margv[1], word_score)) {
             if (margc != 3 || !isdigit((unsigned char)margv[2][0])) {
-                prfmsg(0x14e); break;
+                prfmsg(334); break;
             }
             amount = atol(margv[2]);
             current_session->account->score = amount;
         }
         if (sameas(margv[1], word_super)) {
-            if (margc != 2) { prfmsg(0x14e); break; }
+            if (margc != 2) { prfmsg(334); break; }
             current_session->account->flags |= 1;
         }
-        prfmsg(0x106);
+        prfmsg(262);
     } while (0);
     send_to_channel(usrnum);
 }

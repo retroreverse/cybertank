@@ -287,7 +287,7 @@ int S4FUNCTION t4init( TAG4 *t4, INDEX4 *i4, long file_pos, char *name )
    c4trim_n( t4->alias, sizeof(t4->alias) ) ;
    c4upper( t4->alias ) ;
 
-   if ( t4->header.type_code < 0x80 )  /* non-compound header; so expression */
+   if ( t4->header.type_code < 128 )  /* non-compound header; so expression */
    {
       #ifdef S4DEBUG
          if ( t4->header.expr_len+1 > sizeof( expr_buf ) )

@@ -132,8 +132,8 @@ void S4FUNCTION file4seq_read_init( FILE4SEQ_READ *seq_read, FILE4 *file, long s
    if ( buffer_len > 0 )
    {
       seq_read->total = buffer_len & 0xFC00 ;  /* Make it a multiple of 1K */
-      if ( seq_read->total > (unsigned)( start_pos % 0x400 ) )
-         seq_read->next_read_len = seq_read->total - (unsigned)( start_pos % 0x400 ) ;
+      if ( seq_read->total > (unsigned)( start_pos % 1024 ) )
+         seq_read->next_read_len = seq_read->total - (unsigned)( start_pos % 1024 ) ;
       seq_read->buffer = (char *)buffer ;
    }
    seq_read->pos = start_pos ;
@@ -255,8 +255,8 @@ void  S4FUNCTION file4seq_write_init( FILE4SEQ_WRITE *seq_write, FILE4 *file, lo
    {
       seq_write->total = ptr_len & 0xFC00 ;  /* Make it a multiple of 1K */
       seq_write->buffer = (char *)ptr ;
-      if ( seq_write->total > (unsigned)( start_offset % 0x400 ) )
-         seq_write->avail = seq_write->working = seq_write->total - (unsigned)( start_offset % 0x400 ) ;
+      if ( seq_write->total > (unsigned)( start_offset % 1024 ) )
+         seq_write->avail = seq_write->working = seq_write->total - (unsigned)( start_offset % 1024 ) ;
    }
    seq_write->pos = start_offset ;
 }

@@ -2051,7 +2051,7 @@ void   missile_impact(int item,int owner,int sx,int sy,int row,int column)
                                 (*(AliasType_world_height *)&ct_world_size)*15-(p->tank->prov_row*15+p->tank->zone_row));
             if(((AliasType_local_weapons *)&ct_weapons)[item].blast_radius >= distance) {
                 prfmsg(199,((AliasType_local_weapons *)&ct_weapons)[item].name,((AliasType_local_weapons *)&ct_weapons)[item].damage,
-                       (char  *)p->tank+0x20);
+                       (char  *)p->tank+32);
                 send_to_channel(owner);
                 if(distance==0)
                     prfmsg(200,((AliasType_local_weapons *)&ct_weapons)[item].name,(char  *)(*(AliasType_players *)&ct_sessions)[owner].tank+0x20,
@@ -2091,7 +2091,7 @@ void   nuclear_impact(int item,int owner,int sx,int sy,int row,int column)
                                 (*(AliasType_world_height *)&ct_world_size)*15-(p->tank->prov_row*15+p->tank->zone_row));
             if(((AliasType_local_weapons *)&ct_weapons)[item].blast_radius >= distance) {
                 prfmsg(199,((AliasType_local_weapons *)&ct_weapons)[item].name,((AliasType_local_weapons *)&ct_weapons)[item].damage,
-                       (char  *)p->tank+0x20);
+                       (char  *)p->tank+32);
                 send_to_channel(owner);
                 if(distance==0)
                     prfmsg(200,((AliasType_local_weapons *)&ct_weapons)[item].name,(char  *)(*(AliasType_players *)&ct_sessions)[owner].tank+0x20,

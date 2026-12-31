@@ -32,7 +32,7 @@ void t4dbl_to_fox( char *result, double doub )
    {
       for ( i = 0 ; i < 8 ; i++ )
          result[i] = *( (char *)&doub + 7 - i ) ;
-      result[0] += (unsigned)0x80 ;
+      result[0] += (unsigned)128 ;
    }
    else /* negative */
       for ( i = 0 ; i < 8 ; i++ )

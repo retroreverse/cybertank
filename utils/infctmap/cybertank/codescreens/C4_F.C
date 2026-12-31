@@ -537,7 +537,7 @@ c4clip( char *ptr, int len)
    if ( negative )
    {
       for ( i= 0, p= ptr; i< len; i++, p++ )
-	 *p =  (char) 0x5c - *p ;
+	 *p =  (char) 92 - *p ;
    }
 
    return 0 ;

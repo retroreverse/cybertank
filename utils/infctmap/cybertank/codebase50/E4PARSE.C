@@ -726,7 +726,7 @@ int  expr4parse_function( E4PARSE *p4, char *start_ptr, int f_len )
 
    if ( p4->code_base->error_code < 0 )  return -1 ;
 
-   f_num = e4lookup( start_ptr, f_len, E4FIRST_FUNCTION, 0x7FFF) ;
+   f_num = e4lookup( start_ptr, f_len, E4FIRST_FUNCTION, 32767) ;
    if( f_num < 0 )
    {
       new_or_total_ptr = calc = expr4calc_lookup( p4->code_base, start_ptr, f_len ) ;

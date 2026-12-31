@@ -12,7 +12,7 @@ DATA4 *S4FUNCTION d4create( CODE4 *c4, char *name, FIELD4INFO *field_data, TAG4I
    unsigned n_flds ;
    int      is_memo, i ;
    long     calc_record_len, lheader_len ;
-   char     buf[258], buffer[0x800] ;
+   char     buf[258], buffer[2048] ;
    FILE4SEQ_WRITE seq_write ;
    DATA4  *d4 ;
    DATA4HEADER_FULL create_header ;
@@ -105,16 +105,16 @@ DATA4 *S4FUNCTION d4create( CODE4 *c4, char *name, FIELD4INFO *field_data, TAG4I
    memset( (void *)&create_header, 0, sizeof(create_header) ) ;
    if ( is_memo )
       #ifdef S4MFOX
-         create_header.version =  (char) 0xF5 ;
+         create_header.version =  (char) 245 ;
       #endif  /* S4MFOX */
       #ifdef S4MNDX
-         create_header.version =  (char) 0x83 ;
+         create_header.version =  (char) 131 ;
       #endif  /* S4MNDX */
       #ifdef S4MMDX
-         create_header.version =  (char) 0x8B ;
+         create_header.version =  (char) 139 ;
       #endif  /* S4MMDX */
    else
-      create_header.version =  (char) 0x03 ;
+      create_header.version =  (char) 3 ;
 
    u4yymmdd( &create_header.yy ) ;
    create_header.header_len =  (unsigned short) (32*(n_flds+1) + 1) ;

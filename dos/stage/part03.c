@@ -260,11 +260,11 @@ int far _loadds zone_distance(int x1,int y1,int x2,int y2)
 /* NE 0004:1031, 133 bytes. */
 int far _loadds can_buy_system(int weapon)
 {
-    if (weapon>=5 || weapon<0) { prfmsg(0x10d,5); return 0; }
+    if (weapon>=5 || weapon<0) { prfmsg(269,5); return 0; }
     if (system_types[weapon].price>current_session->account->cash) {
-        prfmsg(0x10e); return 0;
+        prfmsg(270); return 0;
     }
-    if (current_session->tank->systems[weapon].flags&1) { prfmsg(0x113); return 0; }
+    if (current_session->tank->systems[weapon].flags&1) { prfmsg(275); return 0; }
     return 1;
 }
 /* NE 0004:10b6, 193 bytes. */
@@ -283,23 +283,23 @@ void far _loadds shop_fire_control(void)
 {
     int armor;
     if (sameas(margv[0],help_word) || sameas(margv[0],question_mark))
-        shop_message(0x17b);
-    else if (isalpha((unsigned char)*margv[0])) shop_message(0x10d,5);
+        shop_message(379);
+    else if (isalpha((unsigned char)*margv[0])) shop_message(269,5);
     else {
         armor=atol(margv[0])-1;
         if (can_buy_fire_control(armor)) {
             current_session->account->cash-=fire_control_types[armor].price;
             install_fire_control(armor);
-            prfmsg(usrptr->substt=0x122);
+            prfmsg(usrptr->substt=290);
         } else shop_prompt();
     }
 }
 /* NE 0004:1267, 97 bytes. */
 int far _loadds can_buy_fire_control(int armor)
 {
-    if (armor>=5 || armor<0) {prfmsg(0x10d,5);return 0;}
+    if (armor>=5 || armor<0) {prfmsg(269,5);return 0;}
     if (fire_control_types[armor].price>current_session->account->cash) {
-        prfmsg(0x10e);return 0;
+        prfmsg(270);return 0;
     }
     return 1;
 }
@@ -315,9 +315,9 @@ void far _loadds shop_tank_name(void)
     rstrin();
     strncpy(current_session->tank->name,margv[0],29);
     save_new_tank();
-    prfmsg(0x12f);
+    prfmsg(303);
     usrptr->substt=1;
-    prfmsg(0x2c);
+    prfmsg(44);
 }
 /* NE 0004:1362, 346 bytes. */
 void far _loadds save_new_tank(void)
@@ -405,6 +405,6 @@ void far _loadds shop_prompt(void)
 {
     if (usrptr->substt>=0x115 && usrptr->substt<=0x120)
         prfmsg(usrptr->substt+1);
-    prfmsg(0x10c,format_number(current_session->account->cash));
+    prfmsg(268,format_number(current_session->account->cash));
 }
 #endif

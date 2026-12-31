@@ -96,7 +96,7 @@ int S4FUNCTION report4driver_new_page()
    #ifdef S4CODE_SCREENS
       if( output_code == 1)
       {
-         if(getch() == 0x1b)
+         if(getch() == 27)
             return -1;
          w4clear(1);
          w4cursor(p_height-1,0);
@@ -116,7 +116,7 @@ int S4FUNCTION report4driver_new_page()
            report4position(0,p_height-1);
             cx = 0;
             cline = 0;
-            if(getch() == 0x1b)
+            if(getch() == 27)
               return -1;
            write(output_code,"\r\n",2);
          }

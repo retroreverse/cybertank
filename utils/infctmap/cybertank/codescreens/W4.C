@@ -217,7 +217,7 @@ w4define( int start_row, int start_col, int end_row, int end_col )
 
    #ifdef OS2
      memset( (char *) &vio_data, 0, sizeof(vio_data) ) ;
-     vio_data.stru_len =  0xE ;
+     vio_data.stru_len =  14 ;
 
      VIOGETMODE( (VIO_DATA far *) &vio_data, 0 ) ;
      if ( end_row < start_row )
@@ -254,7 +254,7 @@ w4define( int start_row, int start_col, int end_row, int end_col )
 
       memory_ptr.p.off = 0 ;
       #ifdef IS_386
-         memory_ptr.p.seg =  0x1C ;
+         memory_ptr.p.seg =  28 ;
       #else
          if ( regs.h.al == 0x7 )
          {

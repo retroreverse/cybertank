@@ -28,7 +28,7 @@ int  g4char()
 
    if ( kbd_info.char_code )
    {
-      if ( kbd_info.char_code == (unsigned char) 0xE0 )
+      if ( kbd_info.char_code == (unsigned char) 224 )
 	 kbd_info.char_code =  0 ;
       else
 	 return ( (int) kbd_info.char_code ) ;

@@ -887,7 +887,7 @@ void  n4get_calc( int w_ref )
 	  #endif
 	  w2_ptr->exit_key     =  SHIFT_TAB ;
 	  w2_ptr->return_start =  0 ;
-	  w2_ptr->return_end   =  0x7F ;
+	  w2_ptr->return_end   =  127 ;
 
 	  n4calc( get_ptr->call_data,
 		     w_ptr->start_row + get_ptr->row +1,
@@ -897,7 +897,7 @@ void  n4get_calc( int w_ref )
 	  {
 	     v4menu[on_menu].parm_data =  -on_menu ;
 	     if ( on_menu == 0 )
-		v4menu[on_menu].parm_data =  0x7FFF ;
+		v4menu[on_menu].parm_data =  32767 ;
 	  }
        }
    }

@@ -398,11 +398,11 @@ int   zone_distance(int x1,int y1,int x2,int y2);
  */
 int   can_buy_system(int weapon)
 {
-    if (weapon>=5 || weapon<0) { prfmsg(0x10e,5); return 0; }
+    if (weapon>=5 || weapon<0) { prfmsg(270,5); return 0; }
     if (p3_weapon_types[weapon].price>p3_current->account->cash) {
-        prfmsg(0x10f); return 0;
+        prfmsg(271); return 0;
     }
-    if (p3_current->tank->systems[weapon].flags&1) { prfmsg(0x114); return 0; }
+    if (p3_current->tank->systems[weapon].flags&1) { prfmsg(276); return 0; }
     return 1;
 }
 #else
@@ -435,14 +435,14 @@ void   shop_fire_control(void)
 {
     int armor;
     if (sameas(margv[0],p3_question) || sameas(margv[0],p3_help))
-        shop_message(0x17c,-1);
-    else if (isalpha((unsigned char)*margv[0])) shop_message(0x10e,5);
+        shop_message(380,-1);
+    else if (isalpha((unsigned char)*margv[0])) shop_message(270,5);
     else {
         armor=atol(margv[0])-1;
         if (can_buy_fire_control(armor)) {
             p3_current->account->cash-=p3_armor[armor].price;
             install_fire_control(armor);
-            prfmsg(usrptr->substt=0x123);
+            prfmsg(usrptr->substt=291);
         } else shop_prompt();
     }
 }
@@ -456,9 +456,9 @@ void   shop_fire_control(void);
  */
 int   can_buy_fire_control(int armor)
 {
-    if (armor>=5 || armor<0) {prfmsg(0x10e,5);return 0;}
+    if (armor>=5 || armor<0) {prfmsg(270,5);return 0;}
     if (p3_armor[armor].price>p3_current->account->cash) {
-        prfmsg(0x10f);return 0;
+        prfmsg(271);return 0;
     }
     return 1;
 }
@@ -488,9 +488,9 @@ void   shop_tank_name(void)
     rstrin();
     strncpy(p3_current->tank->name,margv[0],29);
     save_new_tank();
-    prfmsg(0x130);
+    prfmsg(304);
     usrptr->substt=1;
-    prfmsg(0x2d);
+    prfmsg(45);
 }
 #else
 void   shop_tank_name(void);
@@ -607,7 +607,7 @@ void   shop_prompt(void)
 {
     if (usrptr->substt>=0x116 && usrptr->substt<=0x121)
         prfmsg(usrptr->substt+1);
-    prfmsg(0x10d,format_number(p3_current->account->cash));
+    prfmsg(269,format_number(p3_current->account->cash));
 }
 #else
 void   shop_prompt(void);
@@ -1058,11 +1058,11 @@ void   destroy_tank(P4Actor  *actor)
         if(nterms>victim && nterms>killer)
             fprintf((*(AliasType_p4_log *)&ct_log),p4_combat_line,attacker->tank,
                 victory_text(attacker->tank->damage,attacker->tank->max_damage),actor->tank);
-        prfmsg(190,(char  *)attacker->tank+0x20,
+        prfmsg(190,(char  *)attacker->tank+32,
             victory_text(attacker->tank->damage,attacker->tank->max_damage),
-            (char  *)actor->tank+0x20);
+            (char  *)actor->tank+32);
         send_to_all();
-        prfmsg(192,(char  *)actor->tank+0x20,l2as(points),l2as(cash));
+        prfmsg(192,(char  *)actor->tank+32,l2as(points),l2as(cash));
         send_to_channel(killer);
     } else {
         if(killer==-99) {
@@ -1075,9 +1075,9 @@ void   destroy_tank(P4Actor  *actor)
                     actor->account->nation[0]==0?actor->account->userid:actor->account->nation);
             else fprintf((*(AliasType_p4_log *)&ct_log),p4_army_line,((AliasType_p4_province_buffer *)&event_text),
                     actor->account->nation[0]==0?actor->account->userid:actor->account->nation);
-            prfmsg(191,(char *)actor->tank+0x20); send_to_all();
+            prfmsg(191,(char *)actor->tank+32); send_to_all();
         } else {
-            prfmsg(191,(char *)actor->tank+0x20); send_to_all();
+            prfmsg(191,(char *)actor->tank+32); send_to_all();
         }
     }
     if(actor->channel>=nterms) create_mechanoid(actor->channel);
@@ -1213,7 +1213,7 @@ void   move_tank(void)
             if(p4_current->target_type==5) p4_current->target_type=1;
             send_to_channel(usrnum);
             clrprf();
-            prfmsg(62,(char  *)p4_current->tank+0x20);
+            prfmsg(62,(char  *)p4_current->tank+32);
             send_to_others_in_province(x,y);
         }
         p4_current->tank->zone_row=row;

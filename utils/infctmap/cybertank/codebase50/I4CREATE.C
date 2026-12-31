@@ -122,7 +122,7 @@ INDEX4 *S4FUNCTION i4create( DATA4 *d4, char *file_name, TAG4INFO *tag_data )
 
       i4->tag_index->code_base = c4 ;
       i4->tag_index->index = i4 ;
-      i4->tag_index->header.type_code = 0xE0 ;  /* compound, compact */
+      i4->tag_index->header.type_code = 224 ;  /* compound, compact */
       i4->tag_index->header.filter_len = 1 ;
       i4->tag_index->header.filter_pos = 1 ;
       i4->tag_index->header.expr_len = 1 ;
@@ -143,10 +143,10 @@ INDEX4 *S4FUNCTION i4create( DATA4 *d4, char *file_name, TAG4INFO *tag_data )
          u4ncpy( tag_ptr->alias, tag_data[i].name, sizeof(tag_ptr->alias) ) ;
          c4upper( tag_ptr->alias ) ;
 
-         tag_ptr->header.type_code  = 0x60 ;  /* compact */
+         tag_ptr->header.type_code  = 96 ;  /* compact */
          if ( tag_data[i].unique )
          {
-            tag_ptr->header.type_code += 0x01 ;
+            tag_ptr->header.type_code += 1 ;
             tag_ptr->unique_error = tag_data[i].unique ;
 
             #ifdef S4DEBUG
@@ -182,7 +182,7 @@ INDEX4 *S4FUNCTION i4create( DATA4 *d4, char *file_name, TAG4INFO *tag_data )
          if ( tag_data[i].filter != 0 )
             if ( *( tag_data[i].filter ) != '\0' )
             {
-               tag_ptr->header.type_code += 0x08 ;
+               tag_ptr->header.type_code += 8 ;
                tag_ptr->filter = expr4parse( d4, tag_data[i].filter ) ;
                if (tag_ptr->filter)
                   tag_ptr->header.filter_len = strlen( tag_ptr->filter->source ) ;
@@ -201,8 +201,8 @@ INDEX4 *S4FUNCTION i4create( DATA4 *d4, char *file_name, TAG4INFO *tag_data )
       if ( file_name == 0 )
          i4->header.is_production = 1 ;
 
-      i4->header.num_slots = 0x30 ;
-      i4->header.slot_size = 0x20 ;
+      i4->header.num_slots = 48 ;
+      i4->header.slot_size = 32 ;
 
       u4name_piece( i4->header.data_name, sizeof( i4->header.data_name ), d4->file.name, 0, 0 ) ;
       i4->header.block_chunks = c4->mem_size_block/512 ;
@@ -250,11 +250,11 @@ INDEX4 *S4FUNCTION i4create( DATA4 *d4, char *file_name, TAG4INFO *tag_data )
          u4ncpy( tag_ptr->alias, tag_data[i].name, sizeof(tag_ptr->alias) ) ;
          c4upper( tag_ptr->alias ) ;
 
-         tag_ptr->header.type_code  = 0x10 ;
+         tag_ptr->header.type_code  = 16 ;
          if ( tag_data[i].unique )
          {
-            tag_ptr->header.type_code += 0x40 ;
-            tag_ptr->header.unique = 0x4000 ;
+            tag_ptr->header.type_code += 64 ;
+            tag_ptr->header.unique = 16384 ;
             tag_ptr->unique_error = tag_data[i].unique ;
 
             #ifdef S4DEBUG
@@ -266,7 +266,7 @@ INDEX4 *S4FUNCTION i4create( DATA4 *d4, char *file_name, TAG4INFO *tag_data )
          }
          if ( tag_data[i].descending)
          {
-            tag_ptr->header.type_code += 0x08 ;
+            tag_ptr->header.type_code += 8 ;
             #ifdef S4DEBUG
                if ( tag_data[i].descending != r4descending )
                   e4severe( e4parm, E4_PARM_FLA ) ;
@@ -310,7 +310,7 @@ INDEX4 *S4FUNCTION i4create( DATA4 *d4, char *file_name, TAG4INFO *tag_data )
    if ( file_name == 0 )
    {
       #ifdef S4BYTE_SWAP
-         d4->has_mdx = 0x100 ;
+         d4->has_mdx = 256 ;
       #else
          d4->has_mdx = 1 ;
       #endif
@@ -626,10 +626,10 @@ TAG4 *S4FUNCTION t4create( DATA4 *d4, TAG4INFO *tag_data, INDEX4 *i4ndx )
    if ( tag_data->unique )
    {
       #ifdef S4NDX
-         t4->header.unique     = 0x4000 ;
+         t4->header.unique     = 16384 ;
       #else
          #ifdef S4CLIPPER
-            t4->header.unique     = 0x01 ;
+            t4->header.unique     = 1 ;
          #endif
       #endif
 

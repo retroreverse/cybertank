@@ -203,7 +203,7 @@ strnicmp( char *a, char *b, size_t n )
             lrc = lseek( h, sz, 0 ) ;
             if ( lrc != sz )  return -1 ;
    
-            in_regs.h.ah  = 0x40 ;
+            in_regs.h.ah  = 64 ;
             in_regs.x.ebx = h ;
             in_regs.x.ecx = 0 ;
             int386( 0x21, &in_regs, &out_regs ) ;
@@ -221,7 +221,7 @@ strnicmp( char *a, char *b, size_t n )
             lrc = lseek( h, sz, 0 ) ;
             if ( lrc != sz )  return -1 ;
    
-            in_regs.h.ah  = 0x40 ;
+            in_regs.h.ah  = 64 ;
             in_regs.x.bx = h ;
             in_regs.x.cx = 0 ;
             int86( 0x21, &in_regs, &out_regs ) ;

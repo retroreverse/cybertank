@@ -529,7 +529,7 @@ INDEX4 *S4FUNCTION i4open( DATA4 *d4, char *file_name )
 
          #ifdef S4BYTE_SWAP
             tag_info[i_tag].header_pos = x4reverse_long( tag_info[i_tag].header_pos ) ;
-            tag_info[i_tag].x1000 = 0x1000 ;
+            tag_info[i_tag].x1000 = 4096 ;
          #endif
 
          if ( t4init( tag_ptr, i4, tag_info+i_tag ) < 0 )

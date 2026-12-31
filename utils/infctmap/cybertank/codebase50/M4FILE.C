@@ -71,7 +71,7 @@ int memo4file_open( MEMO4FILE *f4memo, DATA4 *d4, char *name )
    #ifdef S4BYTE_SWAP
       header.next_block = x4reverse_long( header.next_block ) ;
       #ifndef S4MNDX
-         header.x102 = 0x102 ;
+         header.x102 = 258 ;
          header.block_size = x4reverse_short( header.block_size ) ;
       #endif
    #endif
@@ -136,7 +136,7 @@ int memo4file_read( MEMO4FILE *f4memo, long memo_id, char **ptr_ptr, unsigned *l
             return -1 ;
 
          for ( ; len_read > 0 ; amt_read++, len_read-- )
-            if ( (*ptr_ptr)[amt_read] == 0x1A ) /* if done */
+            if ( (*ptr_ptr)[amt_read] == 26 ) /* if done */
             {
                if ( amt_read > 0 )
                {
@@ -270,7 +270,7 @@ int memo4file_write( MEMO4FILE *f4memo, long *memo_id_ptr, char *ptr, unsigned p
                return file4read_error( &f4memo->file ) ;
 
             for ( i=0 ; ((unsigned) i) < len_read ; i++ )
-               if ( buf[i] == (char)0x1A )  break ;
+               if ( buf[i] == (char)26 )  break ;
 
             #ifdef S4DEBUG
                if ( buf[i] != (char)0x1A && len_read != MEMO4SIZE )

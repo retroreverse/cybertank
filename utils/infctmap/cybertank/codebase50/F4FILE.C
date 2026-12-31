@@ -123,7 +123,7 @@ int file4change_size( FILE4 *f4, long size )
 
    while ( !buffer )
    {
-      buffer_size -= 0x400 ;
+      buffer_size -= 1024 ;
 
       if ( buffer_size <= 0 )
       {
@@ -421,7 +421,7 @@ int S4FUNCTION file4replace( FILE4 *keep, FILE4 *from )
                d4opt_suspend( from->code_base ) ;
             #endif
 
-            for ( ;; buf_size -= 0x800 )
+            for ( ;; buf_size -= 2048 )
             {
                if ( buf_size < 0 )  /* make one last try */
                {

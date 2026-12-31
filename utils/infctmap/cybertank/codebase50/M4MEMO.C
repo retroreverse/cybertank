@@ -74,7 +74,7 @@ int S4FUNCTION d4memo_compress( DATA4 *data )
       d4opt_suspend( code_base ) ;
    #endif
 
-   for (; buf_size > data->record_width; buf_size -= 0x800 )
+   for (; buf_size > data->record_width; buf_size -= 2048 )
    {
       rd_buf = (char *)u4alloc( buf_size ) ;
       if ( rd_buf == 0 )

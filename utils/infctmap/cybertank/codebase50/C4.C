@@ -19,15 +19,15 @@ int c4parm_check( void *ptr, int do_check, char *message )
    switch (do_check)
    {
       case 1:
-         if ( ((CODE4 *)ptr)->debug_int != 0x5281)
+         if ( ((CODE4 *)ptr)->debug_int != 21121)
             do_check = -1 ;
          break ;
       case 2:
-         if ( ((DATA4 *)ptr)->debug_int != 0x5281)
+         if ( ((DATA4 *)ptr)->debug_int != 21121)
             do_check = -1 ;
          break ;
       case 3:
-         if ( ((FIELD4 *)ptr)->debug_int != 0x5281)
+         if ( ((FIELD4 *)ptr)->debug_int != 21121)
             do_check = -1 ;
          break ;
    }
@@ -173,7 +173,7 @@ void S4FUNCTION c4dtoa_clipper( double val, char *result, int len, int decimals 
    if ( is_neg )
    {
       for ( i=0; i< result_len; i++ )
-         ptr[i] = (char) 0x5c - ptr[i] ;
+         ptr[i] = (char) 92 - ptr[i] ;
    }
 }
 
@@ -205,7 +205,7 @@ int   S4FUNCTION c4clip( char *ptr, int len)
    if ( negative )
    {
       for ( i= 0, p= ptr; i< len; i++, p++ )
-         *p =  (char) 0x5c - *p ;
+         *p =  (char) 92 - *p ;
    }
 
    return 0 ;

@@ -205,7 +205,7 @@ int S4FUNCTION d4append_data( DATA4 *data )
       return -1 ;
    data->file_changed = 1 ;
    pos = d4record_position( data, count + 1L ) ;
-   data->record[data->record_width] = 0x1A ;
+   data->record[data->record_width] = 26 ;
 
    rc = file4write( &data->file, pos, data->record, ( data->record_width + 1 ) ) ;
    if ( rc >= 0 )
