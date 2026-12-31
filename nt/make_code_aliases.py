@@ -7,7 +7,7 @@ from symbol_names import FUNCTION_NAMES
 from humanize_sources import rename_identifiers
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get('RETRO_WORKSPACE', '.'))
+ROOT = HERE.parent
 symbols = json.loads((ROOT / 'analysis/symbol-map.json').read_text())['parts']
 functions = {}
 for part in symbols.values():

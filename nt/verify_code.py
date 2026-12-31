@@ -17,7 +17,7 @@ from check import check
 from symbol_names import FUNCTION_NAMES
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get('RETRO_WORKSPACE', '.'))
+ROOT = HERE.parent
 TARGET = Path(os.environ.get('INFCT_NT_DLL',
     str(Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'rmbbs/oracle/byo-modules/cybertank/nt/INFCTW3N/payload/INFCT.DLL')))
 UNITS = {

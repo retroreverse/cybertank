@@ -20,7 +20,7 @@ from symbol_names import FUNCTION_NAMES
 from humanize_sources import humanize
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get('RETRO_WORKSPACE', '.'))
+ROOT = HERE.parent
 BC = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research/nt-gsbl/toolchain/BC5'
 TARGET = Path(os.environ.get('INFCT_NT_DLL',
     str(Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'rmbbs/oracle/byo-modules/cybertank/nt/INFCTW3N/payload/INFCT.DLL')))

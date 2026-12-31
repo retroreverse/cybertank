@@ -15,7 +15,7 @@ from symbol_names import FUNCTION_NAMES
 from humanize_sources import humanize
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get('RETRO_WORKSPACE', '.'))
+ROOT = HERE.parent
 SRC = ROOT / 'src'
 BC = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research/nt-gsbl/toolchain/BC5'
 FUNCTIONS = json.loads((ROOT / 'analysis/correspondence.json').read_text())['functions']

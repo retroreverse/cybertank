@@ -10,7 +10,7 @@ import json
 import re
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get('RETRO_WORKSPACE', '.'))
+ROOT = HERE.parent
 symbols = json.loads((ROOT / 'analysis/symbol-map.json').read_text())['parts']
 groups = defaultdict(list)
 for part in symbols.values():

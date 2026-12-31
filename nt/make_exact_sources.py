@@ -32,7 +32,7 @@ from humanize_sources import humanize
 from symbol_names import name_globals
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get('RETRO_WORKSPACE', '.'))
+ROOT = HERE.parent
 TARGET = Path(os.environ.get('INFCT_NT_DLL',
     str(Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'rmbbs/oracle/byo-modules/cybertank/nt/INFCTW3N/payload/INFCT.DLL')))
 BASE = 0x40f000
