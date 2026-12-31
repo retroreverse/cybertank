@@ -28,11 +28,11 @@ python3 build.py --target utils  # support utilities only
 
 Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
 
-## Known Original Bugs & DOS/NT Divergences (For Future Light-Patch Pass)
+## Known Original Bugs & DOS/NT Notes
 
-> Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
+> Preserved verbatim to maintain byte-exactness (`cmp -s` exit 0) against the original binary.
 
-- **Obsidian DOS vs. NT Audit Findings (P0/P1/P2):**
+- **DOS vs. NT Audit Notes:**
   - **P1 (NT `N-02`):** Missing general record on first run triggers forced wipe of all accounts/tanks and emails an 'Expiration Notice' to the vendor.
   - **Layout:** DOS vs NT Btrieve strides differ (accounts 125→132 B, tanks 350→592 B, map 1026→1028 B vs shipped 1026 B `INFCTMAP.DAT`).
 - **Preserved original bugs / `(sic)` quirks:**
