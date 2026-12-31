@@ -2,6 +2,7 @@
 #include "gcomm.h"
 #include "majorbbs.h"
 #include "cybtank.h"
+#include "../INFCTMSG.H"
 /* Cybertank part05. Recovered field names describe observed use. */
 
 extern Terrain far terrain_types[7];
@@ -148,15 +149,15 @@ void far _loadds run_hologram(void)
             current_session->tank->systems[4].flags &= ~2;
             current_session->tank->systems[4].flags |= 8;
             current_session->tank->systems[4].counter = system_types[4].counter;
-            prfmsg(127);
-            prfmsg(126);
+            prfmsg(HOLOSPNT);
+            prfmsg(HOLOGONE);
             send_to_channel(usrnum);
         }
     } else if (current_session->tank->systems[4].flags & 8) {
         if (--current_session->tank->systems[4].counter <= 0) {
             current_session->tank->systems[4].flags &= ~8;
             current_session->tank->systems[4].timer = system_types[4].timer;
-            prfmsg(128);
+            prfmsg(HOLORDY);
             send_to_channel(usrnum);
         }
     }
@@ -167,11 +168,11 @@ void far _loadds run_hologram(void)
 void far _loadds count_down_self_destruct(void)
 {
     if (--current_session->self_destruct == 0) {
-        prfmsg(93);
+        prfmsg(SELFNOW);
         send_to_channel(usrnum);
         destroy_tank(current_session);
     } else {
-        prfmsg(92, current_session->self_destruct);
+        prfmsg(SELFTICK, current_session->self_destruct);
         send_to_channel(usrnum);
     }
 }
@@ -314,9 +315,9 @@ void far _loadds ground_forces_fire(void)
     damage = rand() % damage + 1;
     if (current_session->province->orders & 2) {
         damage /= 2;
-        prfmsg(238, damage);
+        prfmsg(ATKDMG2, damage);
     } else {
-        prfmsg(237, damage);
+        prfmsg(ATKDMG1, damage);
     }
     outprf(usrnum);
     current_session->tank->damage = current_session->tank->damage + damage;
@@ -380,23 +381,23 @@ void far _loadds game_input(void)
         }
         if ((current_command = find_command(margv[0], commands, 52)) != 0) {
             if (current_command->needs_credits && !hasmkey(3)) {
-                prfmsg(307);
+                prfmsg(NEEDCRED);
                 outprf(usrnum);
             } else if (current_command->sysop_only && !(usrptr->flags & 0x48L)) {
-                prfmsg(308);
+                prfmsg(SYSONLY);
                 outprf(usrnum);
             } else if ((sessions[usrnum].tank->flags & 1) && !current_command->allowed_in_factory) {
-                prfmsg(315);
+                prfmsg(NOTINFAC);
                 outprf(usrnum);
             } else {
                 current_command->handler();
             }
         } else {
-            prfmsg(317);
+            prfmsg(FORHELP);
             outprf(usrnum);
         }
     } else {
-        prfmsg(317);
+        prfmsg(FORHELP);
         outprf(usrnum);
     }
 }
@@ -417,9 +418,9 @@ void far _loadds cmd_help(void)
             }
         }
         if (i > 113)
-            prfmsg(318);
+            prfmsg(HELPCMDS);
     } else {
-        prfmsg(318);
+        prfmsg(HELPCMDS);
     }
     outprf(usrnum);
 }
@@ -429,7 +430,7 @@ void far _loadds cmd_help(void)
 void far _loadds cmd_quit(void)
 {
     if (current_session->combat_timer > 0) {
-        prfmsg(310);
+        prfmsg(CANTX);
     } else {
         usrptr->crdrat = mmucrr;
         setbtv(tank_db);
@@ -439,7 +440,7 @@ void far _loadds cmd_quit(void)
         current_session->flags &= ~16;
         current_session->flags &= ~32;
         usrptr->substt = 1;
-        prfmsg(44);
+        prfmsg(SHRTMENU);
         btupmt(usrnum, 0);
     }
     outprf(usrnum);
@@ -452,16 +453,16 @@ void far _loadds cmd_top(void)
     Account account;
     int count = 0;
     setbtv(account_db);
-    prfmsg(50);
+    prfmsg(TOPHEAD);
     if (qrybtv(0, 1, 63)) {
         do {
             gabbtv(&account, absbtv(), 1);
             if (account.score == 0L)
                 break;
             if (account.flags & 1)
-                prfmsg(52, &account, account.kills, format_number(account.score), account.nation);
+                prfmsg(TOP2, &account, account.kills, format_number(account.score), account.nation);
             else
-                prfmsg(51, &account, account.kills, format_number(account.score), account.nation);
+                prfmsg(TOP1, &account, account.kills, format_number(account.score), account.nation);
             if (++count >= top_player_count)
                 break;
         } while (qnpbtv(57));
@@ -478,7 +479,7 @@ void far _loadds cmd_name(void)
             rstrin();
             strncpy(current_session->tank->name, margv[2], 29);
             current_session->tank->name[29] = 0;
-            prfmsg(79, current_session->tank->name);
+            prfmsg(NAMED1, current_session->tank->name);
         } else if (sameto(margv[1], word_province)) {
             setbtv(province_db);
             province_key[0] = current_session->tank->prov_row;
@@ -488,22 +489,22 @@ void far _loadds cmd_name(void)
                     rstrin();
                     strncpy(current_session->province->name, margv[2], 29);
                     current_session->province->name[29] = 0;
-                    prfmsg(80, current_session->province->name);
+                    prfmsg(NAMED2, current_session->province->name);
                     updbtv(current_session->province);
                 } else {
-                    prfmsg(253);
+                    prfmsg(BUILNOTU);
                 }
             }
         } else if (sameto(margv[1], word_nation)) {
             rstrin();
             strncpy(current_session->account->nation, margv[2], 29);
             current_session->account->nation[29] = 0;
-            prfmsg(81, current_session->account->nation);
+            prfmsg(NAMED3, current_session->account->nation);
         } else {
-            prfmsg(363);
+            prfmsg(HELPNAME);
         }
     } else {
-        prfmsg(363);
+        prfmsg(HELPNAME);
     }
     outprf(usrnum);
 }
@@ -516,35 +517,35 @@ void far _loadds cmd_give(void)
     Session far *recipient;
     long amount;
     if (margc != 3) {
-        prfmsg(338);
+        prfmsg(HELPGIVE);
     } else if (!strncmp(margv[2], usaptr->userid, 30)) {
-        prfmsg(208);
+        prfmsg(GIVENOTU);
     } else if isalpha((unsigned char)margv[1][0]) {
-        prfmsg(338);
+        prfmsg(HELPGIVE);
     } else {
         amount = atol(margv[1]);
         if (amount < 0L) {
-            prfmsg(338);
+            prfmsg(HELPGIVE);
         } else if (current_session->account->cash < amount) {
-            prfmsg(213);
+            prfmsg(GIVENEN);
         } else if (current_session->account->cash < min_balance_to_give) {
-            prfmsg(212, l2as(min_balance_to_give));
+            prfmsg(GIVEMINB, l2as(min_balance_to_give));
         } else {
             rstrin();
             if (!(found = find_online_user(margv[2]))) {
-                prfmsg(210, margv[2]);
+                prfmsg(GIVENTF, margv[2]);
             } else if (found != 1) {
-                prfmsg(211, margv[2]);
+                prfmsg(AMBIGUS, margv[2]);
             } else {
                 recipient = sessions + othusn;
                 if (recipient->flags & 1) {
                     current_session->account->cash -= amount;
                     recipient->account->cash += amount;
-                    prfmsg(215, l2as(amount), current_session->account);
+                    prfmsg(GAVE2, l2as(amount), current_session->account);
                     outprf(othusn);
-                    prfmsg(214, l2as(amount), recipient->account);
+                    prfmsg(GAVE1, l2as(amount), recipient->account);
                 } else {
-                    prfmsg(209, margv[2]);
+                    prfmsg(GIVENONL, margv[2]);
                 }
             }
         }
@@ -559,24 +560,24 @@ void far _loadds cmd_bank(void)
     long amount;
     if (margc != 1) {
         if (sameto(margv[1], word_account)) {
-            prfmsg(83, format_number(current_session->account->debt), loan_interest,
+            prfmsg(BANKACCT, format_number(current_session->account->debt), loan_interest,
                 format_number(current_session->account->total_borrowed), format_number(default_debt));
         } else if (sameto(margv[1], word_borrow)) {
             if (margc == 3 && isdigit((unsigned char)margv[2][0])) {
                 amount = atol(margv[2]);
                 bank_borrow(amount);
             } else {
-                prfmsg(339);
+                prfmsg(HELPBANK);
             }
         } else if (sameto(margv[1], word_repay) && margc == 3 &&
                    isdigit((unsigned char)margv[2][0])) {
             amount = atol(margv[2]);
             bank_repay(amount);
         } else {
-            prfmsg(339);
+            prfmsg(HELPBANK);
         }
     } else {
-        prfmsg(339);
+        prfmsg(HELPBANK);
     }
     outprf(usrnum);
 }
@@ -586,16 +587,16 @@ void far _loadds cmd_bank(void)
 void far _loadds bank_borrow(long amount)
 {
     if (amount <= 0L) {
-        prfmsg(339);
+        prfmsg(HELPBANK);
     } else if (amount > max_single_loan) {
-        prfmsg(84, format_number(max_single_loan));
+        prfmsg(BANKMXB, format_number(max_single_loan));
     } else if (current_session->account->total_borrowed >= max_total_loans) {
-        prfmsg(85, format_number(max_total_loans));
+        prfmsg(BANKTTB, format_number(max_total_loans));
     } else {
         current_session->account->cash += amount;
         current_session->account->debt += amount;
         current_session->account->total_borrowed += amount;
-        prfmsg(86, format_number(current_session->account->debt));
+        prfmsg(BANKBRWD, format_number(current_session->account->debt));
     }
 }
 
@@ -604,15 +605,15 @@ void far _loadds bank_borrow(long amount)
 void far _loadds bank_repay(long amount)
 {
     if (amount <= 0L) {
-        prfmsg(339);
+        prfmsg(HELPBANK);
     } else if (current_session->account->cash < amount) {
-        prfmsg(88);
+        prfmsg(BANKNOTE);
     } else {
         current_session->account->debt -= amount;
         current_session->account->cash -= amount;
         if (current_session->account->debt < 0L)
             current_session->account->debt = 0L;
-        prfmsg(87, format_number(amount), format_number(current_session->account->debt));
+        prfmsg(BANKPAID, format_number(amount), format_number(current_session->account->debt));
     }
 }
 
@@ -629,10 +630,10 @@ void far _loadds cmd_report(void)
                 format_number(current_session->account->cash), current_session->account->kills,
                 (current_session->account->flags & 1) ? superpower_text : minor_power_text);
         } else {
-            prfmsg(370);
+            prfmsg(HELPRPT);
         }
     } else {
-        prfmsg(370);
+        prfmsg(HELPRPT);
     }
     outprf(usrnum);
 }
@@ -646,20 +647,20 @@ void far _loadds list_provinces(char far *owner)
     Province record;
     setbtv(province_db);
     stzcpy(record.owner, owner, 30);
-    prfmsg(263, owner);
+    prfmsg(PVLHEAD, owner);
     if (qrybtv(record.owner, 1, 55)) {
         do {
             gabbtv(&record, absbtv(), 1);
             if (!sameas(owner, record.owner))
                 break;
-            prfmsg(264, record.row, record.col, format_number(record.population), format_number(record.troops),
+            prfmsg(PVLDTL, record.row, record.col, format_number(record.population), format_number(record.troops),
                 record.name, record.nukes);
             total_score += record.population;
             total_cash += record.troops;
         } while (qnpbtv(56));
-        prfmsg(266, format_number(total_score), format_number(total_cash));
+        prfmsg(PVLFOOT, format_number(total_score), format_number(total_cash));
     } else {
-        prfmsg(265);
+        prfmsg(PVLNONE);
     }
 }
 
@@ -676,22 +677,22 @@ void far _loadds cmd_self_destruct(void)
                 if (user->flags & 1) {
                     distance = tank_distance(current_session->tank, user->tank);
                     if (distance < 10 && i != usrnum) {
-                        prfmsg(91);
+                        prfmsg(SELFOST);
                         outprf(i);
                     }
                 }
             }
             clrprf();
             current_session->self_destruct = 10;
-            prfmsg(90, 10);
+            prfmsg(SELFUST, 10);
         } else if (sameas(margv[1], word_stop)) {
             current_session->self_destruct = 0;
-            prfmsg(94);
+            prfmsg(SELFSTOP);
         } else {
-            prfmsg(364);
+            prfmsg(HELPSELF);
         }
     } else {
-        prfmsg(364);
+        prfmsg(HELPSELF);
     }
     send_to_channel(usrnum);
 }
@@ -702,15 +703,15 @@ void far _loadds cmd_send(void)
 {
     int i;
     if (margc == 1) {
-        prfmsg(335);
+        prfmsg(HELPSEND);
     } else if (tolower((unsigned char)margv[1][0]) == 'x') {
         rstrin();
-        prfmsg(106, current_session->tank->name, margv[2]);
+        prfmsg(SENDX, current_session->tank->name, margv[2]);
         for (i = 0; i < nterms; ++i)
             if (i != p05_channel && (sessions[i].flags & 1) && sessions[i].encrypt_key == sessions[usrnum].encrypt_key)
                 outprf(i);
         clrprf();
-        prfmsg(107);
+        prfmsg(SENTX);
     } else {
         current_session->flags &= ~8;
         rstrin();
@@ -719,7 +720,7 @@ void far _loadds cmd_send(void)
             if (i != p05_channel && (sessions[i].flags & 1) && !(sessions[i].flags & 8))
                 outprf(i);
         clrprf();
-        prfmsg(105);
+        prfmsg(SENT);
     }
     send_to_channel(usrnum);
 }
@@ -729,12 +730,12 @@ void far _loadds cmd_send(void)
 void far _loadds cmd_encrypt(void)
 {
     if (margc == 1) {
-        prfmsg(108, current_session->encrypt_key);
+        prfmsg(ENCRCUR, current_session->encrypt_key);
     } else if (margc != 2 || isalpha((unsigned char)margv[1][0])) {
-        prfmsg(336);
+        prfmsg(HELPENCR);
     } else {
         current_session->encrypt_key = atol(margv[1]);
-        prfmsg(109, current_session->encrypt_key);
+        prfmsg(ENCRNEW, current_session->encrypt_key);
     }
     send_to_channel(usrnum);
 }
@@ -744,7 +745,7 @@ void far _loadds cmd_encrypt(void)
 void far _loadds cmd_silence(void)
 {
     current_session->flags |= 8;
-    prfmsg(110);
+    prfmsg(SILENT);
     send_to_channel(usrnum);
 }
 
@@ -754,12 +755,12 @@ void far _loadds cmd_who(void)
 {
     register int i;
     if (margc != 1) {
-        prfmsg(365);
+        prfmsg(HELPWHO);
     } else {
         for (i = 0; i < nterms; ++i) {
 
             if (sessions[i].flags & 1)
-                prfmsg(316, sessions[i].account,
+                prfmsg(WHO1, sessions[i].account,
                     sessions[i].account->nation[0] == 0 ? "" : sessions[i].account->nation);
         }
     }

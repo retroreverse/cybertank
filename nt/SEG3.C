@@ -7,6 +7,7 @@
 /* Recovered Borland C 3.1 source. Original NE addresses identify routines.
  * Compile each CODE subset with -DPART01_SEGMENT=2 or 3. */
 #include "common.h"
+#include "INFCTMSG.H"
 /* The larger routines retain global expression reuse in the original.
  * Keep this source pragma with the calibrated command-line flags. (sic). */
 
@@ -261,38 +262,38 @@ void   init__infct(void)
     ct_accounts = opnbtv(ct_account_file, 132);
     ct_maps = opnbtv(ct_map_file, 1028);
     ct_tanks = opnbtv(ct_tank_file, 592);
-    ct_module_key = stgopt(1);
-    ct_ads_enabled = ynopt(5);
-    ct_ad_frequency = numopt(6, 1, 32767);
-    ct_ranking_enabled = ynopt(7);
-    ct_world_size = numopt(8, 2, 50);
-    ct_credit_rate = numopt(2, 0, 32767);
-    ct_start_credits = lngopt(9, 0L, 100000000L);
-    ct_give_minimum_balance = lngopt(17, 0L, 1000000L);
-    ct_bank_loan_limit = lngopt(10, 0L, 100000000L);
-    ct_bank_total_limit = lngopt(11, 0L, 100000000L);
-    ct_interest = numopt(12, 0, 100);
-    ct_credit_limit = lngopt(13, 0L, 100000000L);
-    ct_max_tanks = numopt(14, 0, 10);
-    ct_top_player_count = numopt(15, 0, 32767);
-    ct_rank_threshold = lngopt(16, 0L, 100000000L);
-    ct_extra_sessions = numopt(18, 0, 26);
-    ct_hunt_range = numopt(19, 0, 32767);
-    ct_hunt_minimum_kills = numopt(20, 0, 500);
-    ct_hunt_in_packs = ynopt(21);
-    ct_hunt_gang_up = ynopt(22);
-    ct_max_factories = numopt(23, 0, 450);
-    ct_factory_cost = lngopt(24, 0L, 100000000L);
-    ct_capital_cost = lngopt(25, 0L, 100000000L);
-    ct_shield_absorption = numopt(26, 0, 32767);
-    ct_screen_absorption = numopt(27, 0, 32767);
-    ct_ams_intercept_chance = numopt(28, 0, 100);
-    ct_production_cost = numopt(29, 1, 32767);
-    ct_use_color = ynopt(30);
-    ct_spawn_enabled = ynopt(31);
-    ct_spawn_x = numopt(32, 0, 9999);
-    ct_spawn_y = numopt(33, 0, 9999);
-    ct_history_file = stgopt(34);
+    ct_module_key = stgopt(ACTVCODE);
+    ct_ads_enabled = ynopt(ADVERTIZ);
+    ct_ad_frequency = numopt(ADVERFRQ, 1, 32767);
+    ct_ranking_enabled = ynopt(EGOTRIP);
+    ct_world_size = numopt(WORLDSZ, 2, 50);
+    ct_credit_rate = numopt(GAMECCR, 0, 32767);
+    ct_start_credits = lngopt(INITCASH, 0L, 100000000L);
+    ct_give_minimum_balance = lngopt(GIVMBAL, 0L, 1000000L);
+    ct_bank_loan_limit = lngopt(BANKMAXB, 0L, 100000000L);
+    ct_bank_total_limit = lngopt(BANKTOTB, 0L, 100000000L);
+    ct_interest = numopt(BANKIRAT, 0, 100);
+    ct_credit_limit = lngopt(BANKARRS, 0L, 100000000L);
+    ct_max_tanks = numopt(MAXAFVS, 0, 10);
+    ct_top_player_count = numopt(NUMTOP, 0, 32767);
+    ct_rank_threshold = lngopt(SUPERNUM, 0L, 100000000L);
+    ct_extra_sessions = numopt(NUMCGO, 0, 26);
+    ct_hunt_range = numopt(HUNTRANG, 0, 32767);
+    ct_hunt_minimum_kills = numopt(MINKILLS, 0, 500);
+    ct_hunt_in_packs = ynopt(HUNTPACK);
+    ct_hunt_gang_up = ynopt(GANGUP);
+    ct_max_factories = numopt(MAXFACRY, 0, 450);
+    ct_factory_cost = lngopt(CASH4FAC, 0L, 100000000L);
+    ct_capital_cost = lngopt(CASH4CAP, 0L, 100000000L);
+    ct_shield_absorption = numopt(SHIDAM, 0, 32767);
+    ct_screen_absorption = numopt(SCRDAM, 0, 32767);
+    ct_ams_intercept_chance = numopt(SHOOTDWN, 0, 100);
+    ct_production_cost = numopt(MIN4NUKE, 1, 32767);
+    ct_use_color = ynopt(USECOLOR);
+    ct_spawn_enabled = ynopt(HAVENZ);
+    ct_spawn_x = numopt(NZROW, 0, 9999);
+    ct_spawn_y = numopt(NZCOL, 0, 9999);
+    ct_history_file = stgopt(WARRPT);
     ct_help_file = stgopt(35);
     ct_manual_file = stgopt(36);
     memory = (nterms + ct_extra_sessions) * (long)sizeof(CtSession);
@@ -386,14 +387,14 @@ short module_input(void)
                 create_account();
             ct_current->flags |= 2;
         }
-        prfmsg(43, ct_version);
-        prfmsg(44);
+        prfmsg(LONGMENU, ct_version);
+        prfmsg(SHRTMENU);
         outprf(usrnum);
         ct_usrptr->substt = 1;
         break;
     case 1:
         if (ct_margc == 0) {
-            prfmsg(45);
+            prfmsg(INTRO);
             outprf(usrnum);
             break;
         }
@@ -402,20 +403,20 @@ short module_input(void)
         switch (toupper((unsigned char)*ct_margv[0])) {
         case '1':
             if (!hasmkey(3)) {
-                prfmsg(305);
-                prfmsg(45);
+                prfmsg(NOTREG);
+                prfmsg(INTRO);
                 outprf(usrnum);
                 break;
             }
             if (ct_expired) {
-                prfmsg(306);
-                prfmsg(45);
+                prfmsg(GETASHIP);
+                prfmsg(INTRO);
                 outprf(usrnum);
                 break;
             }
             if (!list_user_tanks()) {
-                prfmsg(307);
-                prfmsg(45);
+                prfmsg(NEEDCRED);
+                prfmsg(INTRO);
                 outprf(usrnum);
                 break;
             }
@@ -423,24 +424,24 @@ short module_input(void)
             outprf(usrnum);
             break;
         case '2':
-            prfmsg(46);
-            prfmsg(45);
+            prfmsg(PICKHEAD);
+            prfmsg(INTRO);
             outprf(usrnum);
             break;
         case '3':
             if (count_user_tanks() < ct_max_tanks) {
                 prfmsg(ct_usrptr->substt = 268);
-                prfmsg(269, format_number(ct_current->account->cash));
+                prfmsg(INVNUM, format_number(ct_current->account->cash));
                 outprf(usrnum);
                 break;
             }
-            prfmsg(313, ct_max_tanks);
-            prfmsg(45);
+            prfmsg(YOUINNZ, ct_max_tanks);
+            prfmsg(INTRO);
             outprf(usrnum);
             break;
         case '5':
             cmd_top();
-            prfmsg(45);
+            prfmsg(INTRO);
             outprf(usrnum);
             break;
         case '4':
@@ -477,17 +478,17 @@ short module_input(void)
             outprf(usrnum);
             break;
         case '?':
-            prfmsg(44);
+            prfmsg(SHRTMENU);
             outprf(usrnum);
             break;
         case 'X':
         case 'x':
             btupmt(usrnum, 0);
-            prfmsg(310);
+            prfmsg(CANTX);
             outprf(usrnum);
             return 0;
         default:
-            prfmsg(45);
+            prfmsg(INTRO);
             outprf(usrnum);
             break;
         }
@@ -501,7 +502,7 @@ short module_input(void)
         if (sameas(ct_input, ct_exit_command)) {
             ct_usrptr->crdrat = ct_mmucrr;
             ct_usrptr->substt = 1;
-            prfmsg(45);
+            prfmsg(INTRO);
             outprf(usrnum);
             break;
         }
@@ -509,7 +510,7 @@ short module_input(void)
         stzcpy(ct_current->tank->userid, ct_usaptr->userid, 30);
         ct_current->tank->id = atol(ct_margv[0]);
         if (!obtbtv(ct_current->tank, ct_current->tank, 1, 5)) {
-            prfmsg(50);
+            prfmsg(TOPHEAD);
             list_user_tanks();
             outprf(usrnum);
             break;
@@ -518,10 +519,10 @@ short module_input(void)
         ct_current->flags |= 1;
         ct_usrptr->substt = 3;
         ct_usrptr->crdrat = ct_credit_rate;
-        prfmsg(54);
+        prfmsg(ENTRGAM2);
         cmd_map();
-        prfmsg(55, (unsigned char)ct_current->letter, ct_current->tank->name);
-        prfmsg(318);
+        prfmsg(VELOMAX, (unsigned char)ct_current->letter, ct_current->tank->name);
+        prfmsg(HELPCMDS);
         outprf(usrnum);
         btupmt(usrnum, 46);
         break;
@@ -533,12 +534,12 @@ short module_input(void)
     case 6:
         fclose(ct_downloads[usrnum]);
         ct_usrptr->substt = 1;
-        prfmsg(45);
+        prfmsg(INTRO);
         break;
     default:
         if (sameas(ct_input, ct_exit_command)) {
             ct_usrptr->crdrat = ct_mmucrr;
-            prfmsg(45);
+            prfmsg(INTRO);
             outprf(usrnum);
             ct_current->flags &= ~1;
             ct_usrptr->substt = 1;
@@ -598,14 +599,14 @@ int   list_user_tanks(void)
                 break;
             ++count;
             if (count == 1)
-                prfmsg(47);
-            prfmsg(48, ct_current->tank->id, ct_current->tank->name,
+                prfmsg(PICKLIST);
+            prfmsg(PICKFOOT, ct_current->tank->id, ct_current->tank->name,
                    ct_current->tank->prov_row == -1 ? 0 : ct_current->tank->prov_row,
                    ct_current->tank->prov_col == -1 ? 0 : ct_current->tank->prov_col,
                    ct_current->tank->model == -1 ? ct_unknown_type :
                        ct_tank_types[ct_current->tank->model].name);
         } while (qnpbtv(56));
-        prfmsg(49);
+        prfmsg(PICKWRNG);
     }
     return count;
 }
@@ -630,17 +631,17 @@ int   module_logon(void)
             outprf(usrnum);
         }
         if (ct_ranking_enabled) {
-            prfmsg(40);
+            prfmsg(LOGONTP2);
             setbtv(ct_accounts);
             if (qrybtv(NULL, 1, 63)) {
                 do {
                     gabbtv(&account, absbtv(), 1);
                     if (!account.score)
                         break;
-                    prfmsg(41, &account);
+                    prfmsg(LOGONTP3, &account);
                 } while (++count < 5 && qnpbtv(57));
             }
-            prfmsg(42);
+            prfmsg(MENUHEAD);
             outprf(usrnum);
         }
     }
@@ -1090,7 +1091,7 @@ void   module_status(void)
                 prf(ct_transfer_format, ct_transfer);
                 fclose(ct_downloads[usrnum]);
                 ct_usrptr->substt = 1;
-                prfmsg(45);
+                prfmsg(INTRO);
                 outprf(usrnum);
                 return;
             }
@@ -1193,7 +1194,7 @@ void   impact_not_a_missile(void);
 void   cmd_fire(void)
 {
     if (ct_margc == 1 || (ct_ctype[(unsigned char)*ct_margv[1] + 1] & 12)) {
-        prfmsg(374);
+        prfmsg(HELPHULL);
         send_to_channel(usrnum);
     }
     else {
@@ -1214,69 +1215,69 @@ void   fire_weapon(int slot)
 {
     ct_slot = slot;
     if (ct_slot < 0 || ct_slot >= 10) {
-        prfmsg(63, 10);
+        prfmsg(BANKEMTY, 10);
         send_to_channel(usrnum);
         return;
     }
     {
         if ((ct_weapon = ct_current->tank->weapons[ct_slot].type) < 0)
-            { prfmsg(64); send_to_channel(usrnum); return; }
+            { prfmsg(BANKRELO); send_to_channel(usrnum); return; }
         else if (!(ct_current->tank->weapons[ct_slot].flags & 1))
-            { prfmsg(64); send_to_channel(usrnum); return; }
+            { prfmsg(BANKRELO); send_to_channel(usrnum); return; }
         else if (ct_current->tank->weapons[ct_slot].load_timer > 0) {
             if (ct_weapons[ct_weapon].flags & 1)
-                prfmsg(65);
+                prfmsg(BANKRECH);
             else
-                prfmsg(66);
+                prfmsg(WPNREADY);
             send_to_channel(usrnum); return;
         }
         else if (ct_current->target_type == 1)
-            { prfmsg(71); send_to_channel(usrnum); return; }
+            { prfmsg(NOTARG2); send_to_channel(usrnum); return; }
         else if ((*(unsigned *)((char *)ct_current->tank + 0x1a0)) & 2)
-            { prfmsg(135); send_to_channel(usrnum); return; }
+            { prfmsg(TARGECMO); send_to_channel(usrnum); return; }
         else {
             if ((*(unsigned *)((char *)ct_current->tank + 0x158)) & 2) {
                 (*(unsigned *)((char *)ct_current->tank + 0x158)) &= ~2;
-                prfmsg(121, ct_cloak.name);
+                prfmsg(SYSCHARG, ct_cloak.name);
                 send_to_channel(usrnum);
             }
             if (rand() % 101 > ct_skills[ct_current->tank->fire_control].reliability) {
                 --ct_current->tank->weapons[ct_slot].ammo;
-                prfmsg(68); send_to_channel(usrnum); return;
+                prfmsg(NOAMMO); send_to_channel(usrnum); return;
             }
             else {
                 if (ct_current->target_type == 2) {
                     if (find_target() == -1) {
-                        prfmsg(134);
+                        prfmsg(TARGECMU);
                         send_to_channel(usrnum); return;
                     }
                     if ((*(unsigned *)((char *)ct_other->tank + 0x1a0)) & 2) {
-                        prfmsg(136, ct_other->tank->name);
+                        prfmsg(TARGEOSR, ct_other->tank->name);
                         send_to_channel(usrnum); return;
                     }
                     if (in_neutral_zone((CtActor  *)ct_current)) {
-                        prfmsg(314);
+                        prfmsg(HESINNZ);
                         send_to_channel(usrnum); return;
                     }
                     if (in_neutral_zone((CtActor  *)ct_other) && ct_othusn < nterms) {
-                        prfmsg(315);
+                        prfmsg(NOTINFAC);
                         send_to_channel(usrnum); return;
                     }
                     ct_distance = tank_distance(ct_current->tank, ct_other->tank);
                     if (ct_skills[ct_current->tank->fire_control].target_range < ct_distance) {
-                        prfmsg(137);
+                        prfmsg(TARGFAIL);
                         send_to_channel(usrnum); return;
                     }
                     if (ct_weapons[ct_weapon].range < ct_distance) {
-                        prfmsg(139);
+                        prfmsg(TARGNOTU);
                         send_to_channel(usrnum); return;
                     }
                 }
                 if (ct_current->tank->weapons[ct_slot].ammo <= 0) {
                     if (ct_weapons[ct_weapon].flags & 2)
-                        prfmsg(70);
+                        prfmsg(NOTARGET);
                     else
-                        prfmsg(69);
+                        prfmsg(NOMORLIF);
                     send_to_channel(usrnum); return;
                 }
                 else {
@@ -1343,28 +1344,28 @@ void   fire_direct(void)
     int i;
     if (ct_current->target_type == 2) {
         if (ct_armors[ct_other->tank->armor].immunity & ct_weapons[ct_weapon].flags) {
-            prfmsg(183, ct_weapons[ct_weapon].name, ct_other->tank->name);
+            prfmsg(YOURIMUN, ct_weapons[ct_weapon].name, ct_other->tank->name);
             send_to_channel(usrnum);
-            prfmsg(184, ct_current->tank->name, ct_weapons[ct_weapon].name);
+            prfmsg(TOOMUCH, ct_current->tank->name, ct_weapons[ct_weapon].name);
             send_to_channel(ct_othusn);
         }
         else if (ct_skills[ct_current->tank->fire_control].accuracy +
                  terrain_cover((CtActor  *)ct_other) >= rand() % 101) {
-            prfmsg(188, ct_other->tank->name, ct_weapons[ct_weapon].damage);
+            prfmsg(HITYOU, ct_other->tank->name, ct_weapons[ct_weapon].damage);
             send_to_channel(usrnum);
-            prfmsg(189, ct_current->tank->name, ct_weapons[ct_weapon].name);
+            prfmsg(WHODUNIT, ct_current->tank->name, ct_weapons[ct_weapon].name);
             send_to_channel(ct_othusn);
             damage_tank(ct_other, ct_weapons[ct_weapon].damage, usrnum);
         }
         else {
-            prfmsg(194);
+            prfmsg(MISSDYOU);
             send_to_channel(usrnum);
-            prfmsg(195, ct_current->tank->name, ct_weapons[ct_weapon].name);
+            prfmsg(MISLCLSR, ct_current->tank->name, ct_weapons[ct_weapon].name);
             send_to_channel(ct_othusn);
         }
     }
     else if (ct_current->target_type == 3) {
-        prfmsg(73, ct_weapons[ct_weapon].name, ct_current->target);
+        prfmsg(LAUNCH1, ct_weapons[ct_weapon].name, ct_current->target);
         send_to_channel(usrnum);
         target = ct_sessions;
         for (i = 0; i < nterms + ct_extra_sessions; ++target, ++i) {
@@ -1378,22 +1379,22 @@ void   fire_direct(void)
                 ct_current->target != ct_bearing)
                 continue;
             if (ct_armors[target->tank->armor].immunity & ct_weapons[ct_weapon].flags) {
-                prfmsg(183, ct_weapons[ct_weapon].name, target->tank->name);
+                prfmsg(YOURIMUN, ct_weapons[ct_weapon].name, target->tank->name);
                 send_to_channel(usrnum);
-                prfmsg(184, ct_current->tank->name, ct_weapons[ct_weapon].name);
+                prfmsg(TOOMUCH, ct_current->tank->name, ct_weapons[ct_weapon].name);
                 send_to_channel(i);
             }
             else {
-                prfmsg(188, target->tank->name, ct_weapons[ct_weapon].damage);
+                prfmsg(HITYOU, target->tank->name, ct_weapons[ct_weapon].damage);
                 send_to_channel(usrnum);
-                prfmsg(189, ct_current->tank->name, ct_weapons[ct_weapon].name);
+                prfmsg(WHODUNIT, ct_current->tank->name, ct_weapons[ct_weapon].name);
                 send_to_channel(i);
                 damage_tank(target, ct_weapons[ct_weapon].damage, usrnum);
             }
         }
     }
     else if (ct_current->target_type == 6) {
-        prfmsg(187);
+        prfmsg(HITHIM);
         send_to_channel(usrnum);
     }
 }
@@ -1415,24 +1416,24 @@ void   launch_missile(void)
                 ct_other->incoming[i].weapon = ct_weapon;
                 ct_other->incoming[i].attacker = usrnum;
                 ct_other->incoming[i].distance = tank_distance(ct_current->tank, ct_other->tank);
-                prfmsg(74, ct_weapons[ct_weapon].name);
+                prfmsg(LAUNCH2, ct_weapons[ct_weapon].name);
                 send_to_channel(usrnum);
                 if (ct_weapons[ct_weapon].flags & 16) {
-                    prfmsg(76, ct_weapons[ct_weapon].name, ct_current->tank->name);
+                    prfmsg(MAPHEAD, ct_weapons[ct_weapon].name, ct_current->tank->name);
                     send_to_others();
                     return;
                 }
                 else {
-                    prfmsg(75, ct_weapons[ct_weapon].name, ct_current->tank->name);
+                    prfmsg(LAUNCH3, ct_weapons[ct_weapon].name, ct_current->tank->name);
                     send_to_channel(ct_othusn);
                     return;
                 }
             }
-        prfmsg(185);
+        prfmsg(TOOMUC2);
         send_to_channel(usrnum);
     }
     else if (ct_current->target_type == 3) {
-        prfmsg(72);
+        prfmsg(FIRED1);
         send_to_channel(usrnum);
     }
     else if (ct_current->target_type == 6) {
@@ -1449,20 +1450,20 @@ void   launch_missile(void)
                         (ct_current->aim_prov_row * 15 + ct_current->aim_zone_row),
                     ct_current->tank->prov_col * 30 + ct_current->tank->zone_col,
                     (ct_world_size * 15) - (ct_current->tank->prov_row * 15 + ct_current->tank->zone_row));
-                prfmsg(74, ct_weapons[ct_weapon].name);
+                prfmsg(LAUNCH2, ct_weapons[ct_weapon].name);
                 send_to_channel(usrnum);
                 if (ct_weapons[ct_weapon].flags & 16) {
-                    prfmsg(76, ct_weapons[ct_weapon].name, ct_current->tank->name);
+                    prfmsg(MAPHEAD, ct_weapons[ct_weapon].name, ct_current->tank->name);
                     send_to_others();
                     return;
                 }
                 else {
-                    prfmsg(75, ct_weapons[ct_weapon].name, ct_current->tank->name);
+                    prfmsg(LAUNCH3, ct_weapons[ct_weapon].name, ct_current->tank->name);
                     send_to_channel(ct_othusn);
                     return;
                 }
             }
-        prfmsg(186);
+        prfmsg(NOBAL4Z);
         send_to_channel(usrnum);
     }
 }
@@ -1578,9 +1579,9 @@ extern char  help_word[], question_word[], mount_format[], empty_format[], newli
  */
 int   can_buy_hull(int item)
 {
-    if (item >= 6 || item < 0) { prfmsg(270, 6); return 0; }
+    if (item >= 6 || item < 0) { prfmsg(NOTENUF, 6); return 0; }
     if (hulls[item].price > current_player->account->cash) {
-        prfmsg(271); return 0;
+        prfmsg(BANKSFUL); return 0;
     }
     return 1;
 }
@@ -1607,9 +1608,9 @@ void   install_hull(int item);
  */
 int   can_buy_armor(int item)
 {
-    if (item >= 7 || item < 0) { prfmsg(270, 7); return 0; }
+    if (item >= 7 || item < 0) { prfmsg(NOTENUF, 7); return 0; }
     if (engines[item].price > current_player->account->cash) {
-        prfmsg(271); return 0;
+        prfmsg(BANKSFUL); return 0;
     }
     return 1;
 }
@@ -1635,12 +1636,12 @@ void   install_armor(int item);
  */
 int   can_buy_chassis(int item)
 {
-    if (item >= 5 || item < 0) { prfmsg(270, 5); return 0; }
+    if (item >= 5 || item < 0) { prfmsg(NOTENUF, 5); return 0; }
     if (armors[item].price > current_player->account->cash) {
-        prfmsg(271); return 0;
+        prfmsg(BANKSFUL); return 0;
     }
     if (hulls[current_player->tank->hull].min_chassis > item) {
-        prfmsg(284, armors[hulls[current_player->tank->hull].min_chassis].name,
+        prfmsg(WPNLIST, armors[hulls[current_player->tank->hull].min_chassis].name,
                hulls[current_player->tank->hull].name);
         return 0;
     }
@@ -1670,14 +1671,14 @@ void   install_chassis(int item);
 int   can_buy_weapon(int item)
 {
     int slot;
-    if (item >= weapon_count || item < 0) { prfmsg(270, weapon_count); return 0; }
+    if (item >= weapon_count || item < 0) { prfmsg(NOTENUF, weapon_count); return 0; }
     if (weapons[item].price > current_player->account->cash) {
-        prfmsg(271); return 0;
+        prfmsg(BANKSFUL); return 0;
     }
     for (slot = 0; slot < 10; ++slot)
         if (!(current_player->tank->mounts[slot].flags & 1)) break;
     if (slot >= 10 || slot >= hulls[current_player->tank->hull].weapon_banks) {
-        prfmsg(272); return 0;
+        prfmsg(BANKINST); return 0;
     }
     return 1;
 }
@@ -1697,7 +1698,7 @@ void   install_weapon(register int item, int slot)
     current_player->tank->mounts[slot].ammo = weapons[item].max_ammo;
     current_player->tank->mounts[slot].damage = 0;
     current_player->tank->mounts[slot].load_timer = 0;
-    prfmsg(273, weapons[item].name, slot + 1);
+    prfmsg(BANKSARE, weapons[item].name, slot + 1);
 }
 #else
 void   install_weapon(register int item, int slot);
@@ -1713,7 +1714,7 @@ extern char nt_pool_410334[];
 void   show_weapon_banks(void)
 {
     int slot;
-    prfmsg(274);
+    prfmsg(DEFNONE);
     for (slot = 0; slot < hulls[current_player->tank->hull].weapon_banks; ++slot) {
         if (current_player->tank->mounts[slot].flags & 1)
             prf(mount_format, current_player->tank->mounts[slot].type + 1);
@@ -1917,17 +1918,17 @@ void   shop_start(void)
         shop_prompt(); return;
     case '2':
         if (current_player->account->debt >= purchase_limit) {
-            prfmsg(90,format_number(purchase_limit)); shop_prompt(); return;
+            prfmsg(SELFUST,format_number(purchase_limit)); shop_prompt(); return;
         }
         else {
             setmem(current_player->tank,592,0);
             current_player->tank->model = -1;
             for(slot=0;slot<10;++slot) current_player->tank->mounts[slot].flags=0;
-            prfmsg(277);
+            prfmsg(HULL);
             prfmsg(usrptr->substt = 278);
         }
         shop_prompt(); return;
-    default: prfmsg(268); break;
+    default: prfmsg(CUSTPMT); break;
     }
     shop_prompt();
 }
@@ -1961,7 +1962,7 @@ void   shop_model(void)
         shop_message(271,-1); return;
     }
     if (current_player->account->debt >= purchase_limit && presets[item].price>0L) {
-        prfmsg(90,format_number(purchase_limit)); shop_prompt(); return;
+        prfmsg(SELFUST,format_number(purchase_limit)); shop_prompt(); return;
     }
     current_player->account->cash -= presets[item].price;
     current_player->tank->model=item;
@@ -1996,7 +1997,7 @@ void   shop_system(void)
                 prf(accessory_format,accessories[item].code,accessories[item].name);
                 ++count;
             }
-        if(!count) prfmsg(275);
+        if(!count) prfmsg(DEFALRDY);
         shop_prompt();
     } else if(isalpha((unsigned char)*margv[0])) shop_message(270,5);
     else {
@@ -2050,13 +2051,13 @@ void   missile_impact(int item,int owner,int sx,int sy,int row,int column)
             distance=zone_distance(x,y,p->tank->prov_col*30+p->tank->zone_col,
                                 (*(AliasType_world_height *)&ct_world_size)*15-(p->tank->prov_row*15+p->tank->zone_row));
             if(((AliasType_local_weapons *)&ct_weapons)[item].blast_radius >= distance) {
-                prfmsg(199,((AliasType_local_weapons *)&ct_weapons)[item].name,((AliasType_local_weapons *)&ct_weapons)[item].damage,
+                prfmsg(MISLIMP3,((AliasType_local_weapons *)&ct_weapons)[item].name,((AliasType_local_weapons *)&ct_weapons)[item].damage,
                        (char  *)p->tank+32);
                 send_to_channel(owner);
                 if(distance==0)
-                    prfmsg(200,((AliasType_local_weapons *)&ct_weapons)[item].name,(char  *)(*(AliasType_players *)&ct_sessions)[owner].tank+0x20,
+                    prfmsg(MISLIMP4,((AliasType_local_weapons *)&ct_weapons)[item].name,(char  *)(*(AliasType_players *)&ct_sessions)[owner].tank+0x20,
                            ((AliasType_local_weapons *)&ct_weapons)[item].damage);
-                else prfmsg(201,((AliasType_local_weapons *)&ct_weapons)[item].damage,((AliasType_local_weapons *)&ct_weapons)[item].name);
+                else prfmsg(NUKEIMP,((AliasType_local_weapons *)&ct_weapons)[item].damage,((AliasType_local_weapons *)&ct_weapons)[item].name);
                 send_to_channel(channel);
                 damage_tank(p,((AliasType_local_weapons *)&ct_weapons)[item].damage,owner);
             }
@@ -2083,20 +2084,20 @@ void   nuclear_impact(int item,int owner,int sx,int sy,int row,int column)
     Player  *p;
     x=sy*30+column;
     y=(*(AliasType_world_height *)&ct_world_size)*15-(sx*15+row);
-    prfmsg(202,sx,sy);
+    prfmsg(AMSHITIT,sx,sy);
     send_to_all();
     for(channel=0,p=(*(AliasType_players *)&ct_sessions);channel<nterms+(*(AliasType_extra_players *)&ct_extra_sessions);++channel,++p) {
         if(p->flags & 1) {
             distance=zone_distance(x,y,p->tank->prov_col*30+p->tank->zone_col,
                                 (*(AliasType_world_height *)&ct_world_size)*15-(p->tank->prov_row*15+p->tank->zone_row));
             if(((AliasType_local_weapons *)&ct_weapons)[item].blast_radius >= distance) {
-                prfmsg(199,((AliasType_local_weapons *)&ct_weapons)[item].name,((AliasType_local_weapons *)&ct_weapons)[item].damage,
+                prfmsg(MISLIMP3,((AliasType_local_weapons *)&ct_weapons)[item].name,((AliasType_local_weapons *)&ct_weapons)[item].damage,
                        (char  *)p->tank+32);
                 send_to_channel(owner);
                 if(distance==0)
-                    prfmsg(200,((AliasType_local_weapons *)&ct_weapons)[item].name,(char  *)(*(AliasType_players *)&ct_sessions)[owner].tank+0x20,
+                    prfmsg(MISLIMP4,((AliasType_local_weapons *)&ct_weapons)[item].name,(char  *)(*(AliasType_players *)&ct_sessions)[owner].tank+0x20,
                            ((AliasType_local_weapons *)&ct_weapons)[item].damage);
-                else prfmsg(201,((AliasType_local_weapons *)&ct_weapons)[item].damage,((AliasType_local_weapons *)&ct_weapons)[item].name);
+                else prfmsg(NUKEIMP,((AliasType_local_weapons *)&ct_weapons)[item].damage,((AliasType_local_weapons *)&ct_weapons)[item].name);
                 send_to_channel(channel);
                 damage_tank(p,((AliasType_local_weapons *)&ct_weapons)[item].damage,owner);
             }
@@ -2163,21 +2164,21 @@ void   launch_antiradar(void)
             slot=1; break;
         }
     }
-    if(!slot) { prfmsg(141); send_to_channel(usrnum); return; }
+    if(!slot) { prfmsg(FCR1A); send_to_channel(usrnum); return; }
     else {
         for(slot=0;slot<10;++slot) {
             if(p->incoming[slot].weapon==0) {
                 p->incoming[slot].weapon=(*(AliasType_selected_weapon *)&ct_weapon);
                 p->incoming[slot].owner=usrnum;
                 p->incoming[slot].distance=tank_distance((*(AliasType_current_player *)&ct_current)->tank,p->tank);
-                prfmsg(74,((AliasType_local_weapons *)&ct_weapons)[(*(AliasType_selected_weapon *)&ct_weapon)].name);
+                prfmsg(LAUNCH2,((AliasType_local_weapons *)&ct_weapons)[(*(AliasType_selected_weapon *)&ct_weapon)].name);
                 send_to_channel(usrnum);
-                prfmsg(75,((AliasType_local_weapons *)&ct_weapons)[(*(AliasType_selected_weapon *)&ct_weapon)].name,(char  *)(*(AliasType_current_player *)&ct_current)->tank+0x20);
+                prfmsg(LAUNCH3,((AliasType_local_weapons *)&ct_weapons)[(*(AliasType_selected_weapon *)&ct_weapon)].name,(char  *)(*(AliasType_current_player *)&ct_current)->tank+0x20);
                 send_to_channel(channel);
                 return;
             }
         }
-        prfmsg(185);
+        prfmsg(TOOMUC2);
     }
     send_to_channel(usrnum);
 }
@@ -2204,13 +2205,13 @@ void   attack_troops(void)
     if((*(AliasType_current_player *)&ct_current)->province->buildings[(*(AliasType_current_player *)&ct_current)->tank->zone_row*30+(*(AliasType_current_player *)&ct_current)->tank->zone_col] & 1) {
         damage=rand()%((AliasType_local_weapons *)&ct_weapons)[(*(AliasType_selected_weapon *)&ct_weapon)].damage*10+10;
         if((*(AliasType_current_player *)&ct_current)->province->army_troops>0L) {
-            prfmsg(240,l2as(damage));
+            prfmsg(ATKRMIS,l2as(damage));
             (*(AliasType_current_player *)&ct_current)->province->army_troops-=damage;
             if((*(AliasType_current_player *)&ct_current)->province->army_troops<=0L) (*(AliasType_current_player *)&ct_current)->province->army_troops=0L;
             (*(AliasType_current_player *)&ct_current)->province->troops=(*(AliasType_current_player *)&ct_current)->province->army_troops+(*(AliasType_current_player *)&ct_current)->province->guard_troops;
             send_to_channel(usrnum);
         } else {
-            prfmsg(240,l2as(damage));
+            prfmsg(ATKRMIS,l2as(damage));
             send_to_channel(usrnum);
             (*(AliasType_current_player *)&ct_current)->province->guard_troops-=damage;
             if((*(AliasType_current_player *)&ct_current)->province->guard_troops<=0L) (*(AliasType_current_player *)&ct_current)->province->guard_troops=0L;
@@ -2221,14 +2222,14 @@ void   attack_troops(void)
                 (*(AliasType_current_player *)&ct_current)->flags &= ~32;
                 (*(AliasType_current_player *)&ct_current)->target_type=1;
                 (*(AliasType_current_player *)&ct_current)->province->buildings[(*(AliasType_current_player *)&ct_current)->tank->zone_row*30+(*(AliasType_current_player *)&ct_current)->tank->zone_col] &= ~1;
-                prfmsg(246);
+                prfmsg(ATKLOST2);
                 send_to_channel(usrnum);
                 if((*(AliasType_current_player *)&ct_current)->province->name[0]==0)
                     sprintf(event_text,coordinate_format,(*(AliasType_current_player *)&ct_current)->province->row,(*(AliasType_current_player *)&ct_current)->province->col);
                 else sprintf(event_text,name_format,(*(AliasType_current_player *)&ct_current)->province->name);
                 fprintf((*(AliasType_event_log *)&ct_log),capture_log_format,event_text,
                         (*(AliasType_current_player *)&ct_current)->account->nation[0]==0 ? (*(AliasType_current_player *)&ct_current)->account->userid : (*(AliasType_current_player *)&ct_current)->account->nation);
-                prfmsg(247,(*(AliasType_current_player *)&ct_current)->province->name,(*(AliasType_current_player *)&ct_current)->tank->prov_row,(*(AliasType_current_player *)&ct_current)->tank->prov_col);
+                prfmsg(ATKHELP,(*(AliasType_current_player *)&ct_current)->province->name,(*(AliasType_current_player *)&ct_current)->tank->prov_row,(*(AliasType_current_player *)&ct_current)->tank->prov_col);
                 send_to_user((*(AliasType_current_player *)&ct_current)->province->owner);
                 setmem((*(AliasType_current_player *)&ct_current)->province->owner,30,0);
             }
@@ -2239,7 +2240,7 @@ void   attack_troops(void)
         (*(AliasType_current_player *)&ct_current)->province->army_troops-=damage;
         if((*(AliasType_current_player *)&ct_current)->province->army_troops<=0L) (*(AliasType_current_player *)&ct_current)->province->army_troops=0L;
         (*(AliasType_current_player *)&ct_current)->province->troops=(*(AliasType_current_player *)&ct_current)->province->army_troops+(*(AliasType_current_player *)&ct_current)->province->guard_troops;
-        prfmsg(240,l2as(damage));
+        prfmsg(ATKRMIS,l2as(damage));
         send_to_channel(usrnum);
         if((*(AliasType_current_player *)&ct_current)->province->army_troops<=0L) {
             (*(AliasType_current_player *)&ct_current)->province->army_troops=0L;
@@ -2247,18 +2248,18 @@ void   attack_troops(void)
             (*(AliasType_current_player *)&ct_current)->flags &= ~32;
             (*(AliasType_current_player *)&ct_current)->target_type=1;
             (*(AliasType_current_player *)&ct_current)->province->buildings[(*(AliasType_current_player *)&ct_current)->tank->zone_row*30+(*(AliasType_current_player *)&ct_current)->tank->zone_col] &= ~2;
-            prfmsg(244);
+            prfmsg(ATKLOST1);
             send_to_channel(usrnum);
             if((*(AliasType_current_player *)&ct_current)->province->name[0]==0)
                 sprintf(event_text,coordinate_format,(*(AliasType_current_player *)&ct_current)->province->row,(*(AliasType_current_player *)&ct_current)->province->col);
             else sprintf(event_text,name_format,(*(AliasType_current_player *)&ct_current)->province->name);
             fprintf((*(AliasType_event_log *)&ct_log),destroy_log_format,event_text,
                     (*(AliasType_current_player *)&ct_current)->account->nation[0]==0 ? (*(AliasType_current_player *)&ct_current)->account->userid : (*(AliasType_current_player *)&ct_current)->account->nation);
-            prfmsg(245,(*(AliasType_current_player *)&ct_current)->tank->prov_row,(*(AliasType_current_player *)&ct_current)->tank->prov_col);
+            prfmsg(ATKWON2,(*(AliasType_current_player *)&ct_current)->tank->prov_row,(*(AliasType_current_player *)&ct_current)->tank->prov_col);
             send_to_user((*(AliasType_current_player *)&ct_current)->province->owner);
         }
         updbtv((*(AliasType_current_player *)&ct_current)->province);
-    } else { prfmsg(219); send_to_channel(usrnum); }
+    } else { prfmsg(ATKTRG1); send_to_channel(usrnum); }
 }
 #else
 void   attack_troops(void);
@@ -2287,20 +2288,20 @@ void   attack_resources(void)
             selection=rand()%3+1;
             if(selection==1) {
                 if((*(AliasType_current_player *)&ct_current)->province->grain>0) {
-                    --(*(AliasType_current_player *)&ct_current)->province->grain; prfmsg(242,supply1_name);
-                } else prfmsg(243,supply1_name);
+                    --(*(AliasType_current_player *)&ct_current)->province->grain; prfmsg(ATKRKIL2,supply1_name);
+                } else prfmsg(ATKWON1,supply1_name);
             } else if(selection==2) {
                 if((*(AliasType_current_player *)&ct_current)->province->oil>0) {
-                    --(*(AliasType_current_player *)&ct_current)->province->oil; prfmsg(242,supply2_name);
-                } else prfmsg(243,supply2_name);
+                    --(*(AliasType_current_player *)&ct_current)->province->oil; prfmsg(ATKRKIL2,supply2_name);
+                } else prfmsg(ATKWON1,supply2_name);
             } else {
                 if((*(AliasType_current_player *)&ct_current)->province->minerals>0) {
-                    --(*(AliasType_current_player *)&ct_current)->province->minerals; prfmsg(242,supply3_name);
-                } else prfmsg(243,supply3_name);
+                    --(*(AliasType_current_player *)&ct_current)->province->minerals; prfmsg(ATKRKIL2,supply3_name);
+                } else prfmsg(ATKWON1,supply3_name);
             }
             updbtv((*(AliasType_current_player *)&ct_current)->province);
-        } else prfmsg(241);
-    } else prfmsg(219);
+        } else prfmsg(ATKRKIL1);
+    } else prfmsg(ATKTRG1);
     send_to_channel(usrnum);
 }
 #else

@@ -21,6 +21,7 @@
 #include <stdlib.h>
 #include <ctype.h>
 #include <math.h>
+#include "INFCTMSG.H"
 #undef extern
 #undef _ctype
 #undef margc
@@ -139,16 +140,16 @@ void far _loadds shop_start(void)
         break;
     case '2':
         if (current_session->account->debt >= default_debt)
-            prfmsg(89,format_number(default_debt));
+            prfmsg(BANKUOWE,format_number(default_debt));
         else {
             setmem(current_session->tank,350,0);
             current_session->tank->model = -1;
             for(slot=0;slot<10;++slot) current_session->tank->weapons[slot].flags=0;
-            prfmsg(276);
+            prfmsg(CUSTBLD);
             prfmsg(usrptr->substt = 277);
         }
         break;
-    default: prfmsg(267); break;
+    default: prfmsg(STKORCUS); break;
     }
     shop_prompt();
 }
@@ -181,7 +182,7 @@ void far _loadds shop_model(void)
         shop_message(270); return;
     }
     if (current_session->account->debt >= default_debt && tank_models[item].price>0L) {
-        prfmsg(89,format_number(default_debt)); shop_prompt(); return;
+        prfmsg(BANKUOWE,format_number(default_debt)); shop_prompt(); return;
     }
     current_session->account->cash -= tank_models[item].price;
     current_session->tank->model=item;
@@ -228,9 +229,9 @@ void far _loadds shop_hull(void)
  */
 int far _loadds can_buy_hull(int item)
 {
-    if (item >= 6 || item < 0) { prfmsg(269, 6); return 0; }
+    if (item >= 6 || item < 0) { prfmsg(INVNUM, 6); return 0; }
     if (hull_types[item].price > current_session->account->cash) {
-        prfmsg(270); return 0;
+        prfmsg(NOTENUF); return 0;
     }
     return 1;
 }
@@ -283,9 +284,9 @@ void far _loadds shop_armor(void)
  */
 int far _loadds can_buy_armor(int item)
 {
-    if (item >= 7 || item < 0) { prfmsg(269, 7); return 0; }
+    if (item >= 7 || item < 0) { prfmsg(INVNUM, 7); return 0; }
     if (armor_types[item].price > current_session->account->cash) {
-        prfmsg(270); return 0;
+        prfmsg(NOTENUF); return 0;
     }
     return 1;
 }
@@ -338,12 +339,12 @@ void far _loadds shop_chassis(void)
  */
 int far _loadds can_buy_chassis(int item)
 {
-    if (item >= 5 || item < 0) { prfmsg(269, 5); return 0; }
+    if (item >= 5 || item < 0) { prfmsg(INVNUM, 5); return 0; }
     if (chassis_types[item].price > current_session->account->cash) {
-        prfmsg(270); return 0;
+        prfmsg(NOTENUF); return 0;
     }
     if (hull_types[current_session->tank->hull].min_chassis > item) {
-        prfmsg(283, chassis_types[hull_types[current_session->tank->hull].min_chassis].name,
+        prfmsg(CHASREQ, chassis_types[hull_types[current_session->tank->hull].min_chassis].name,
                hull_types[current_session->tank->hull].name);
         return 0;
     }
@@ -403,14 +404,14 @@ void far _loadds shop_weapon(void)
 int far _loadds can_buy_weapon(int item)
 {
     int slot;
-    if (item >= weapon_type_count || item < 0) { prfmsg(269, weapon_type_count); return 0; }
+    if (item >= weapon_type_count || item < 0) { prfmsg(INVNUM, weapon_type_count); return 0; }
     if (weapon_types[item].price > current_session->account->cash) {
-        prfmsg(270); return 0;
+        prfmsg(NOTENUF); return 0;
     }
     for (slot = 0; slot < 10; ++slot)
         if (!(current_session->tank->weapons[slot].flags & 1)) break;
     if (slot >= 10 || slot >= hull_types[current_session->tank->hull].weapon_banks) {
-        prfmsg(271); return 0;
+        prfmsg(BANKSFUL); return 0;
     }
     return 1;
 }
@@ -429,7 +430,7 @@ void far _loadds install_weapon(register int item, int slot)
     current_session->tank->weapons[slot].ammo = weapon_types[item].max_ammo;
     current_session->tank->weapons[slot].damage = 0;
     current_session->tank->weapons[slot].load_timer = 0;
-    prfmsg(272, weapon_types[item].name, slot + 1);
+    prfmsg(BANKINST, weapon_types[item].name, slot + 1);
 }
 
 /* 4:0E06  (part02) */
@@ -440,7 +441,7 @@ void far _loadds install_weapon(register int item, int slot)
 void far _loadds show_weapon_banks(void)
 {
     int slot;
-    prfmsg(273);
+    prfmsg(BANKSARE);
     for (slot = 0; slot < hull_types[current_session->tank->hull].weapon_banks; ++slot) {
         if (current_session->tank->weapons[slot].flags & 1)
             prf(bank_format, current_session->tank->weapons[slot].type + 1);
@@ -471,7 +472,7 @@ void far _loadds shop_system(void)
                 prf(system_format,system_types[item].code,system_types[item].name);
                 ++count;
             }
-        if(!count) prfmsg(274);
+        if(!count) prfmsg(DEFNONE);
         shop_prompt();
     } else if(isalpha((unsigned char)*margv[0])) shop_message(269,5);
     else {
@@ -493,11 +494,11 @@ void far _loadds shop_system(void)
  */
 int far _loadds can_buy_system(int weapon)
 {
-    if (weapon>=5 || weapon<0) { prfmsg(269,5); return 0; }
+    if (weapon>=5 || weapon<0) { prfmsg(INVNUM,5); return 0; }
     if (system_types[weapon].price>current_session->account->cash) {
-        prfmsg(270); return 0;
+        prfmsg(NOTENUF); return 0;
     }
-    if (current_session->tank->systems[weapon].flags&1) { prfmsg(275); return 0; }
+    if (current_session->tank->systems[weapon].flags&1) { prfmsg(DEFALRDY); return 0; }
     return 1;
 }
 
@@ -545,9 +546,9 @@ void far _loadds shop_fire_control(void)
  */
 int far _loadds can_buy_fire_control(int armor)
 {
-    if (armor>=5 || armor<0) {prfmsg(269,5);return 0;}
+    if (armor>=5 || armor<0) {prfmsg(INVNUM,5);return 0;}
     if (fire_control_types[armor].price>current_session->account->cash) {
-        prfmsg(270);return 0;
+        prfmsg(NOTENUF);return 0;
     }
     return 1;
 }
@@ -573,9 +574,9 @@ void far _loadds shop_tank_name(void)
     rstrin();
     strncpy(current_session->tank->name,margv[0],29);
     save_new_tank();
-    prfmsg(303);
+    prfmsg(THANKYOU);
     usrptr->substt=1;
-    prfmsg(44);
+    prfmsg(SHRTMENU);
 }
 
 /* 4:1362  (part03) */
@@ -681,5 +682,5 @@ void far _loadds shop_prompt(void)
 {
     if (usrptr->substt>=0x115 && usrptr->substt<=0x120)
         prfmsg(usrptr->substt+1);
-    prfmsg(268,format_number(current_session->account->cash));
+    prfmsg(CUSTPMT,format_number(current_session->account->cash));
 }

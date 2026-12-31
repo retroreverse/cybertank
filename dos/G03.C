@@ -19,6 +19,7 @@
 #include "gcomm.h"
 #include "majorbbs.h"
 #include "cybtank.h"
+#include "INFCTMSG.H"
 #undef extern
 #undef _ctype
 #undef genbb
@@ -102,7 +103,7 @@ void far _loadds impact_not_a_missile(void)
 void far _loadds cmd_fire(void)
 {
     if (margc == 1 || isalpha((unsigned char)*margv[1])) {
-        prfmsg(373);
+        prfmsg(HELPFIRE);
         send_to_channel(usrnum);
     }
     else {
@@ -120,69 +121,69 @@ void far _loadds fire_weapon(int slot)
 {
     fire_bank = slot;
     if (slot < 0 || slot >= 10) {
-        prfmsg(62, 10);
+        prfmsg(BANKRNG, 10);
 failed:
         send_to_channel(usrnum);
         return;
     }
     {
         if ((fire_type = current_session->tank->weapons[fire_bank].type) < 0)
-            prfmsg(63);
+            prfmsg(BANKEMTY);
         else if (!(current_session->tank->weapons[fire_bank].flags & 1))
-            prfmsg(63);
+            prfmsg(BANKEMTY);
         else if (current_session->tank->weapons[fire_bank].load_timer > 0) {
             if (weapon_types[fire_type].flags & 1)
-                prfmsg(64);
+                prfmsg(BANKRELO);
             else
-                prfmsg(65);
+                prfmsg(BANKRECH);
         }
         else if (current_session->target_type == 1)
-            prfmsg(70);
+            prfmsg(NOTARGET);
         else if (current_session->tank->systems[3].flags & 2)
-            prfmsg(134);
+            prfmsg(TARGECMU);
         else {
             if (current_session->tank->systems[0].flags & 2) {
                 current_session->tank->systems[0].flags &= ~2;
-                prfmsg(120, system_types[0].name);
+                prfmsg(SYSOFF, system_types[0].name);
                 send_to_channel(usrnum);
             }
             if (rand() % 101 > fire_control_types[current_session->tank->fire_control].reliability) {
                 --current_session->tank->weapons[fire_bank].ammo;
-                prfmsg(67);
+                prfmsg(MISFIRE);
             }
             else {
                 if (current_session->target_type == 2) {
                     if (find_target() == -1) {
-                        prfmsg(133);
+                        prfmsg(NOTHERE);
                         goto failed; /* (sic) Shared branch target preserves Borland jump layout. */
                     }
                     if (other_session->tank->systems[3].flags & 2) {
-                        prfmsg(135, other_session->tank->name);
+                        prfmsg(TARGECMO, other_session->tank->name);
                         goto failed; /* (sic) Shared branch target preserves Borland jump layout. */
                     }
                     if (in_neutral_zone(current_session)) {
-                        prfmsg(313);
+                        prfmsg(YOUINNZ);
                         goto failed; /* (sic) Shared branch target preserves Borland jump layout. */
                     }
                     if (in_neutral_zone(other_session) && othusn < nterms) {
-                        prfmsg(314);
+                        prfmsg(HESINNZ);
                         goto failed; /* (sic) Shared branch target preserves Borland jump layout. */
                     }
                     fire_distance = tank_distance(current_session->tank, other_session->tank);
                     if (fire_control_types[current_session->tank->fire_control].target_range < fire_distance) {
-                        prfmsg(136);
+                        prfmsg(TARGEOSR);
                         goto failed; /* (sic) Shared branch target preserves Borland jump layout. */
                     }
                     if (weapon_types[fire_type].range < fire_distance) {
-                        prfmsg(138);
+                        prfmsg(TARGEOWR);
                         goto failed; /* (sic) Shared branch target preserves Borland jump layout. */
                     }
                 }
                 if (current_session->tank->weapons[fire_bank].ammo <= 0) {
                     if (weapon_types[fire_type].flags & 2)
-                        prfmsg(69);
+                        prfmsg(NOMORLIF);
                     else
-                        prfmsg(68);
+                        prfmsg(NOAMMO);
                 }
                 else {
                     --current_session->tank->weapons[fire_bank].ammo;
@@ -242,28 +243,28 @@ void far _loadds fire_direct(void)
     int i;
     if (current_session->target_type == 2) {
         if (armor_types[other_session->tank->armor].immunity & weapon_types[fire_type].flags) {
-            prfmsg(182, weapon_types[fire_type].name, other_session->tank->name);
+            prfmsg(HESIMUN, weapon_types[fire_type].name, other_session->tank->name);
             send_to_channel(usrnum);
-            prfmsg(183, current_session->tank->name, weapon_types[fire_type].name);
+            prfmsg(YOURIMUN, current_session->tank->name, weapon_types[fire_type].name);
             send_to_channel(othusn);
         }
         else if (fire_control_types[current_session->tank->fire_control].accuracy +
                  terrain_cover(other_session) >= rand() % 101) {
-            prfmsg(187, other_session->tank->name, weapon_types[fire_type].damage);
+            prfmsg(HITHIM, other_session->tank->name, weapon_types[fire_type].damage);
             send_to_channel(usrnum);
-            prfmsg(188, current_session->tank->name, weapon_types[fire_type].name);
+            prfmsg(HITYOU, current_session->tank->name, weapon_types[fire_type].name);
             send_to_channel(othusn);
             damage_tank(other_session, weapon_types[fire_type].damage, usrnum);
         }
         else {
-            prfmsg(193);
+            prfmsg(MISSDHIM);
             send_to_channel(usrnum);
-            prfmsg(194, current_session->tank->name, weapon_types[fire_type].name);
+            prfmsg(MISSDYOU, current_session->tank->name, weapon_types[fire_type].name);
             send_to_channel(othusn);
         }
     }
     else if (current_session->target_type == 3) {
-        prfmsg(72, weapon_types[fire_type].name, current_session->target);
+        prfmsg(FIRED1, weapon_types[fire_type].name, current_session->target);
         send_to_channel(usrnum);
         target = sessions;
         for (i = 0; i < nterms + mechanoid_count; ++target, ++i) {
@@ -277,22 +278,22 @@ void far _loadds fire_direct(void)
                 current_session->target != fire_bearing)
                 continue;
             if (armor_types[target->tank->armor].immunity & weapon_types[fire_type].flags) {
-                prfmsg(182, weapon_types[fire_type].name, target->tank->name);
+                prfmsg(HESIMUN, weapon_types[fire_type].name, target->tank->name);
                 send_to_channel(usrnum);
-                prfmsg(183, current_session->tank->name, weapon_types[fire_type].name);
+                prfmsg(YOURIMUN, current_session->tank->name, weapon_types[fire_type].name);
                 send_to_channel(i);
             }
             else {
-                prfmsg(187, target->tank->name, weapon_types[fire_type].damage);
+                prfmsg(HITHIM, target->tank->name, weapon_types[fire_type].damage);
                 send_to_channel(usrnum);
-                prfmsg(188, current_session->tank->name, weapon_types[fire_type].name);
+                prfmsg(HITYOU, current_session->tank->name, weapon_types[fire_type].name);
                 send_to_channel(i);
                 damage_tank(target, weapon_types[fire_type].damage, usrnum);
             }
         }
     }
     else if (current_session->target_type == 6) {
-        prfmsg(186);
+        prfmsg(NOBAL4Z);
         send_to_channel(usrnum);
     }
 }
@@ -311,24 +312,24 @@ void far _loadds launch_missile(void)
                 other_session->incoming[i].weapon = fire_type;
                 other_session->incoming[i].attacker = usrnum;
                 other_session->incoming[i].distance = tank_distance(current_session->tank, other_session->tank);
-                prfmsg(73, weapon_types[fire_type].name);
+                prfmsg(LAUNCH1, weapon_types[fire_type].name);
                 send_to_channel(usrnum);
                 if (weapon_types[fire_type].flags & 16) {
-                    prfmsg(75, weapon_types[fire_type].name, current_session->tank->name);
+                    prfmsg(LAUNCH3, weapon_types[fire_type].name, current_session->tank->name);
                     send_to_others();
                     return;
                 }
                 else {
-                    prfmsg(74, weapon_types[fire_type].name, current_session->tank->name);
+                    prfmsg(LAUNCH2, weapon_types[fire_type].name, current_session->tank->name);
                     send_to_channel(othusn);
                     return;
                 }
             }
-        prfmsg(184);
+        prfmsg(TOOMUCH);
         send_to_channel(usrnum);
     }
     else if (current_session->target_type == 3) {
-        prfmsg(71);
+        prfmsg(NOTARG2);
         send_to_channel(usrnum);
     }
     else if (current_session->target_type == 6) {
@@ -345,20 +346,20 @@ void far _loadds launch_missile(void)
                         (current_session->aim_prov_row * 15 + current_session->aim_zone_row),
                     current_session->tank->prov_col * 30 + current_session->tank->zone_col,
                     (map_height = map_size * 15) - (current_session->tank->prov_row * 15 + current_session->tank->zone_row));
-                prfmsg(73, weapon_types[fire_type].name);
+                prfmsg(LAUNCH1, weapon_types[fire_type].name);
                 send_to_channel(usrnum);
                 if (weapon_types[fire_type].flags & 16) {
-                    prfmsg(75, weapon_types[fire_type].name, current_session->tank->name);
+                    prfmsg(LAUNCH3, weapon_types[fire_type].name, current_session->tank->name);
                     send_to_others();
                     return;
                 }
                 else {
-                    prfmsg(74, weapon_types[fire_type].name, current_session->tank->name);
+                    prfmsg(LAUNCH2, weapon_types[fire_type].name, current_session->tank->name);
                     send_to_channel(othusn);
                     return;
                 }
             }
-        prfmsg(185);
+        prfmsg(TOOMUC2);
         send_to_channel(usrnum);
     }
 }
@@ -383,13 +384,13 @@ void far _loadds missile_impact(int item,int owner,int sx,int sy,int row,int col
             distance=zone_distance(x,y,p->tank->prov_col*30+p->tank->zone_col,
                                 map_size*15-(p->tank->prov_row*15+p->tank->zone_row));
             if(weapon_types[item].blast_radius >= distance) {
-                prfmsg(198,weapon_types[item].name,weapon_types[item].damage,
+                prfmsg(MISLIMP2,weapon_types[item].name,weapon_types[item].damage,
                        p->tank->name);
                 send_to_channel(owner);
                 if(distance==0)
-                    prfmsg(199,weapon_types[item].name,sessions[owner].tank->name,
+                    prfmsg(MISLIMP3,weapon_types[item].name,sessions[owner].tank->name,
                            weapon_types[item].damage);
-                else prfmsg(200,weapon_types[item].damage,weapon_types[item].name);
+                else prfmsg(MISLIMP4,weapon_types[item].damage,weapon_types[item].name);
                 send_to_channel(channel);
                 damage_tank(p,weapon_types[item].damage,owner);
             }
@@ -409,20 +410,20 @@ void far _loadds nuclear_impact(int item,int owner,int sx,int sy,int row,int col
     Session far *p;
     x=sy*30+column;
     y=map_size*15-(sx*15+row);
-    prfmsg(201,sx,sy);
+    prfmsg(NUKEIMP,sx,sy);
     send_to_all();
     for(channel=0,p=sessions;channel<nterms+mechanoid_count;++channel,++p) {
         if(p->flags & 1) {
             distance=zone_distance(x,y,p->tank->prov_col*30+p->tank->zone_col,
                                 map_size*15-(p->tank->prov_row*15+p->tank->zone_row));
             if(weapon_types[item].blast_radius >= distance) {
-                prfmsg(198,weapon_types[item].name,weapon_types[item].damage,
+                prfmsg(MISLIMP2,weapon_types[item].name,weapon_types[item].damage,
                        p->tank->name);
                 send_to_channel(owner);
                 if(distance==0)
-                    prfmsg(199,weapon_types[item].name,sessions[owner].tank->name,
+                    prfmsg(MISLIMP3,weapon_types[item].name,sessions[owner].tank->name,
                            weapon_types[item].damage);
-                else prfmsg(200,weapon_types[item].damage,weapon_types[item].name);
+                else prfmsg(MISLIMP4,weapon_types[item].damage,weapon_types[item].name);
                 send_to_channel(channel);
                 damage_tank(p,weapon_types[item].damage,owner);
             }
@@ -477,21 +478,21 @@ void far _loadds launch_antiradar(void)
             slot=1; break;
         }
     }
-    if(!slot) prfmsg(140);
+    if(!slot) prfmsg(HARMLOST);
     else {
         for(slot=0;slot<10;++slot) {
             if(p->incoming[slot].weapon==0) {
                 p->incoming[slot].weapon=fire_type;
                 p->incoming[slot].attacker=usrnum;
                 p->incoming[slot].distance=tank_distance(current_session->tank,p->tank);
-                prfmsg(73,weapon_types[fire_type].name);
+                prfmsg(LAUNCH1,weapon_types[fire_type].name);
                 send_to_channel(usrnum);
-                prfmsg(74,weapon_types[fire_type].name,current_session->tank->name);
+                prfmsg(LAUNCH2,weapon_types[fire_type].name,current_session->tank->name);
                 send_to_channel(channel);
                 return;
             }
         }
-        prfmsg(184);
+        prfmsg(TOOMUCH);
     }
     send_to_channel(usrnum);
 }
@@ -511,13 +512,13 @@ void far _loadds attack_troops(void)
     if(current_session->province->buildings[current_session->tank->zone_row*30+current_session->tank->zone_col] & 1) {
         damage=(rand()%weapon_types[fire_type].damage+1)*10;
         if(current_session->province->army_troops>0L) {
-            prfmsg(239,l2as(damage));
+            prfmsg(ATKKILLD,l2as(damage));
             current_session->province->army_troops-=damage;
             if(current_session->province->army_troops<=0L) current_session->province->army_troops=0L;
             current_session->province->troops=current_session->province->army_troops+current_session->province->guard_troops;
             send_to_channel(usrnum);
         } else {
-            prfmsg(239,l2as(damage));
+            prfmsg(ATKKILLD,l2as(damage));
             send_to_channel(usrnum);
             current_session->province->guard_troops-=damage;
             if(current_session->province->guard_troops<=0L) current_session->province->guard_troops=0L;
@@ -528,14 +529,14 @@ void far _loadds attack_troops(void)
                 current_session->flags &= ~32;
                 current_session->target_type=1;
                 current_session->province->buildings[current_session->tank->zone_row*30+current_session->tank->zone_col] &= ~1;
-                prfmsg(245);
+                prfmsg(ATKWON2);
                 send_to_channel(usrnum);
                 if(current_session->province->name[0]==0)
                     sprintf(scratch_text,coordinates_format,current_session->province->row,current_session->province->col);
                 else sprintf(scratch_text,province_name_format,current_session->province->name);
                 fprintf(daily_log,capture_log,scratch_text,
                         current_session->account->nation[0]==0 ? current_session->account->userid : current_session->account->nation);
-                prfmsg(246,current_session->province->name,current_session->tank->prov_row,current_session->tank->prov_col);
+                prfmsg(ATKLOST2,current_session->province->name,current_session->tank->prov_row,current_session->tank->prov_col);
                 send_to_user(current_session->province->owner);
                 setmem(current_session->province->owner,30,0);
             }
@@ -546,7 +547,7 @@ void far _loadds attack_troops(void)
         current_session->province->army_troops-=damage;
         if(current_session->province->army_troops<=0L) current_session->province->army_troops=0L;
         current_session->province->troops=current_session->province->army_troops+current_session->province->guard_troops;
-        prfmsg(239,l2as(damage));
+        prfmsg(ATKKILLD,l2as(damage));
         send_to_channel(usrnum);
         if(current_session->province->army_troops<=0L) {
             current_session->province->army_troops=0L;
@@ -554,18 +555,18 @@ void far _loadds attack_troops(void)
             current_session->flags &= ~32;
             current_session->target_type=1;
             current_session->province->buildings[current_session->tank->zone_row*30+current_session->tank->zone_col] &= ~2;
-            prfmsg(243);
+            prfmsg(ATKWON1);
             send_to_channel(usrnum);
             if(current_session->province->name[0]==0)
                 sprintf(scratch_text,coordinates_format,current_session->province->row,current_session->province->col);
             else sprintf(scratch_text,province_name_format,current_session->province->name);
             fprintf(daily_log,factory_destroyed_log,scratch_text,
                     current_session->account->nation[0]==0 ? current_session->account->userid : current_session->account->nation);
-            prfmsg(244,current_session->tank->prov_row,current_session->tank->prov_col);
+            prfmsg(ATKLOST1,current_session->tank->prov_row,current_session->tank->prov_col);
             send_to_user(current_session->province->owner);
         }
         updbtv(current_session->province);
-    } else { prfmsg(218); send_to_channel(usrnum); }
+    } else { prfmsg(ATKNTNOW); send_to_channel(usrnum); }
 }
 
 /* 3:1BD5  (part02) */
@@ -587,19 +588,19 @@ void far _loadds attack_resources(void)
             kind=rand()%3+1;
             if(kind==1) {
                 if(current_session->province->grain>0) {
-                    --current_session->province->grain; prfmsg(241,grain_text);
-                } else prfmsg(242,grain_text);
+                    --current_session->province->grain; prfmsg(ATKRKIL1,grain_text);
+                } else prfmsg(ATKRKIL2,grain_text);
             } else if(kind==2) {
                 if(current_session->province->oil>0) {
-                    --current_session->province->oil; prfmsg(241,oil_text);
-                } else prfmsg(242,oil_text);
+                    --current_session->province->oil; prfmsg(ATKRKIL1,oil_text);
+                } else prfmsg(ATKRKIL2,oil_text);
             } else {
                 if(current_session->province->minerals>0) {
-                    --current_session->province->minerals; prfmsg(241,minerals_text);
-                } else prfmsg(242,minerals_text);
+                    --current_session->province->minerals; prfmsg(ATKRKIL1,minerals_text);
+                } else prfmsg(ATKRKIL2,minerals_text);
             }
             updbtv(current_session->province);
-        } else prfmsg(240);
-    } else prfmsg(218);
+        } else prfmsg(ATKRMIS);
+    } else prfmsg(ATKNTNOW);
     send_to_channel(usrnum);
 }

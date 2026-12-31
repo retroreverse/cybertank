@@ -38,6 +38,7 @@ extern unsigned char event_text[];
 #define user p3_header_user
 #define _ctype p3_header__ctype
 #include "common.h"
+#include "INFCTMSG.H"
 
 #undef margv
 #undef usrptr
@@ -398,11 +399,11 @@ int   zone_distance(int x1,int y1,int x2,int y2);
  */
 int   can_buy_system(int weapon)
 {
-    if (weapon>=5 || weapon<0) { prfmsg(270,5); return 0; }
+    if (weapon>=5 || weapon<0) { prfmsg(NOTENUF,5); return 0; }
     if (p3_weapon_types[weapon].price>p3_current->account->cash) {
-        prfmsg(271); return 0;
+        prfmsg(BANKSFUL); return 0;
     }
-    if (p3_current->tank->systems[weapon].flags&1) { prfmsg(276); return 0; }
+    if (p3_current->tank->systems[weapon].flags&1) { prfmsg(CUSTBLD); return 0; }
     return 1;
 }
 #else
@@ -456,9 +457,9 @@ void   shop_fire_control(void);
  */
 int   can_buy_fire_control(int armor)
 {
-    if (armor>=5 || armor<0) {prfmsg(270,5);return 0;}
+    if (armor>=5 || armor<0) {prfmsg(NOTENUF,5);return 0;}
     if (p3_armor[armor].price>p3_current->account->cash) {
-        prfmsg(271);return 0;
+        prfmsg(BANKSFUL);return 0;
     }
     return 1;
 }
@@ -488,9 +489,9 @@ void   shop_tank_name(void)
     rstrin();
     strncpy(p3_current->tank->name,margv[0],29);
     save_new_tank();
-    prfmsg(304);
+    prfmsg(GETALIFE);
     usrptr->substt=1;
-    prfmsg(45);
+    prfmsg(INTRO);
 }
 #else
 void   shop_tank_name(void);
@@ -607,7 +608,7 @@ void   shop_prompt(void)
 {
     if (usrptr->substt>=0x116 && usrptr->substt<=0x121)
         prfmsg(usrptr->substt+1);
-    prfmsg(269,format_number(p3_current->account->cash));
+    prfmsg(INVNUM,format_number(p3_current->account->cash));
 }
 #else
 void   shop_prompt(void);
@@ -945,14 +946,14 @@ void   damage_tank(P4Actor  *actor,int damage,int attacker)
         actor->target_type=2;
     }
     if(actor->tank->systems[0].flags&2) {
-        if(damage<=(*(AliasType_p4_shield_absorption *)&ct_shield_absorption)) { prfmsg(180); send_to_channel(actor->channel); return; }
-        prfmsg(179);
+        if(damage<=(*(AliasType_p4_shield_absorption *)&ct_shield_absorption)) { prfmsg(SCRSOME); send_to_channel(actor->channel); return; }
+        prfmsg(SHIALL);
         send_to_channel(actor->channel);
         damage-=(*(AliasType_p4_shield_absorption *)&ct_shield_absorption);
     }
     if(actor->tank->systems[1].flags&2) {
-        if(damage<=(*(AliasType_p4_armor_absorption *)&ct_screen_absorption)) { prfmsg(182); send_to_channel(actor->channel); return; }
-        prfmsg(181);
+        if(damage<=(*(AliasType_p4_armor_absorption *)&ct_screen_absorption)) { prfmsg(HESIMUN); send_to_channel(actor->channel); return; }
+        prfmsg(SCRALL);
         send_to_channel(actor->channel);
         damage-=(*(AliasType_p4_armor_absorption *)&ct_screen_absorption);
     }
@@ -987,35 +988,35 @@ void   damage_component(P4Actor  *actor,int damage)
             actor->tank->weapons[slot].damage+=damage;
             if(actor->tank->weapons[slot].damage>30) {
                 actor->tank->weapons[slot].flags=4;
-                prfmsg(163,((AliasType_p4_weapons *)&ct_weapons)[actor->tank->weapons[slot].type].name);
+                prfmsg(ADDNOPE,((AliasType_p4_weapons *)&ct_weapons)[actor->tank->weapons[slot].type].name);
             } else {
-                prfmsg(162,((AliasType_p4_weapons *)&ct_weapons)[actor->tank->weapons[slot].type].name);
+                prfmsg(DCRDEST,((AliasType_p4_weapons *)&ct_weapons)[actor->tank->weapons[slot].type].name);
                 actor->tank->weapons[slot].flags &= ~2;
             }
-        } else prfmsg(161);
+        } else prfmsg(DCRDAMG);
     } else if(roll<60) {
         slot=rand()%10;
         if(actor->tank->systems[slot].flags&1) {
             actor->tank->systems[slot].damage+=damage;
             if(actor->tank->systems[slot].damage>30) {
                 actor->tank->systems[slot].flags=4;
-                prfmsg(163,((AliasType_p4_systems *)&ct_cloak)[actor->tank->systems[slot].type].name);
+                prfmsg(ADDNOPE,((AliasType_p4_systems *)&ct_cloak)[actor->tank->systems[slot].type].name);
             } else {
-                prfmsg(162,((AliasType_p4_systems *)&ct_cloak)[actor->tank->systems[slot].type].name);
+                prfmsg(DCRDEST,((AliasType_p4_systems *)&ct_cloak)[actor->tank->systems[slot].type].name);
                 actor->tank->systems[slot].flags &= ~2;
             }
-        } else prfmsg(161);
+        } else prfmsg(DCRDAMG);
     } else if(roll<80) {
-        prfmsg(162,((AliasType_p4_engines *)&armors)[actor->tank->chassis].name);
+        prfmsg(DCRDEST,((AliasType_p4_engines *)&armors)[actor->tank->chassis].name);
         actor->tank->chassis_damage=damage;
         actor->tank->speed=0;
         actor->tank->new_speed=0;
         actor->tank->heading=actor->tank->new_heading;
     } else if(roll<90) {
-        prfmsg(162,((AliasType_p4_drives *)&ct_skills)[actor->tank->fire_control].name);
+        prfmsg(DCRDEST,((AliasType_p4_drives *)&ct_skills)[actor->tank->fire_control].name);
         actor->tank->fire_control_damage=damage;
         actor->target_type=1;
-    } else prfmsg(161);
+    } else prfmsg(DCRDAMG);
 }
 #else
 void   damage_component(P4Actor  *actor,int damage);
@@ -1058,11 +1059,11 @@ void   destroy_tank(P4Actor  *actor)
         if(nterms>victim && nterms>killer)
             fprintf((*(AliasType_p4_log *)&ct_log),p4_combat_line,attacker->tank,
                 victory_text(attacker->tank->damage,attacker->tank->max_damage),actor->tank);
-        prfmsg(190,(char  *)attacker->tank+32,
+        prfmsg(WHODIED,(char  *)attacker->tank+32,
             victory_text(attacker->tank->damage,attacker->tank->max_damage),
             (char  *)actor->tank+32);
         send_to_all();
-        prfmsg(192,(char  *)actor->tank+32,l2as(points),l2as(cash));
+        prfmsg(WASHIT,(char  *)actor->tank+32,l2as(points),l2as(cash));
         send_to_channel(killer);
     } else {
         if(killer==-99) {
@@ -1075,9 +1076,9 @@ void   destroy_tank(P4Actor  *actor)
                     actor->account->nation[0]==0?actor->account->userid:actor->account->nation);
             else fprintf((*(AliasType_p4_log *)&ct_log),p4_army_line,((AliasType_p4_province_buffer *)&event_text),
                     actor->account->nation[0]==0?actor->account->userid:actor->account->nation);
-            prfmsg(191,(char *)actor->tank+32); send_to_all();
+            prfmsg(SALVAGE,(char *)actor->tank+32); send_to_all();
         } else {
-            prfmsg(191,(char *)actor->tank+32); send_to_all();
+            prfmsg(SALVAGE,(char *)actor->tank+32); send_to_all();
         }
     }
     if(actor->channel>=nterms) create_mechanoid(actor->channel);
@@ -1087,7 +1088,7 @@ void   destroy_tank(P4Actor  *actor)
         (*(AliasType_p4_actors *)&ct_sessions)[victim].flags &= ~1;
         usroff(victim)->substt=1;
         btupmt(victim,0);
-        prfmsg(45);
+        prfmsg(INTRO);
         outprf(victim);
     }
 }
@@ -1198,7 +1199,7 @@ void   move_tank(void)
     }
     terrain=p4_current->province->terrain[row][column];
     if(p4_current->tank->terrain_limit<terrain) {
-        prfmsg(59,p4_terrains[terrain].name);
+        prfmsg(MAPERROR,p4_terrains[terrain].name);
         p4_current->tank->speed=0;
         p4_current->tank->new_speed=0;
         /* The original only sets changed on a map crossing. */
@@ -1206,14 +1207,14 @@ void   move_tank(void)
         send_to_channel(usrnum);
     } else {
         if(p4_current->tank->prov_col!=y || p4_current->tank->prov_row!=x) {
-            prfmsg(61,x,y);
+            prfmsg(ENTPROVO,x,y);
             p4_current->flags &= ~32;
             p4_current->flags &= ~16;
             if(p4_current->target_type==4) p4_current->target_type=1;
             if(p4_current->target_type==5) p4_current->target_type=1;
             send_to_channel(usrnum);
             clrprf();
-            prfmsg(62,(char  *)p4_current->tank+32);
+            prfmsg(BANKRNG,(char  *)p4_current->tank+32);
             send_to_others_in_province(x,y);
         }
         p4_current->tank->zone_row=row;
@@ -1260,7 +1261,7 @@ void   reload_weapons(void)
         if((p4_current->tank->weapons[i].flags&1) &&
            p4_current->tank->weapons[i].load_timer>0 &&
            --p4_current->tank->weapons[i].load_timer==0) {
-            prfmsg(67,p4_weapons[p4_current->tank->weapons[i].type].name,i+1);
+            prfmsg(MISFIRE,p4_weapons[p4_current->tank->weapons[i].type].name,i+1);
             send_to_channel(usrnum);
         }
         clrprf();
@@ -1277,7 +1278,7 @@ void   reload_weapons(void);
 void   turn_tank(void)
 {
     p4_current->tank->heading=p4_current->tank->new_heading;
-    prfmsg(58,heading_name(p4_current->tank->heading));
+    prfmsg(NOTTHERE,heading_name(p4_current->tank->heading));
     send_to_channel(usrnum);
 }
 #else
@@ -1318,9 +1319,9 @@ void   advance_incoming(void)
             p4_current->incoming[slot].countdown-=p4_weapons[type].speed;
             if(p4_current->incoming[slot].countdown<=0) {
                 if((p4_current->tank->systems[2].flags&2) && rand()%101<p4_deflection) {
-                    prfmsg(203,p4_weapons[type].name);
+                    prfmsg(AMSGOTIT,p4_weapons[type].name);
                     send_to_channel(usrnum);
-                    prfmsg(204,p4_weapons[type].name);
+                    prfmsg(AMSEMPTY,p4_weapons[type].name);
                     send_to_channel(p4_current->incoming[slot].target);
                 } else {
                     p4_weapons[type].impact(type,p4_current->incoming[slot].target,
@@ -1330,7 +1331,7 @@ void   advance_incoming(void)
                 clrprf();
                 p4_current->incoming[slot].type=0;
             } else {
-                prfmsg(196,p4_weapons[type].name,p4_current->incoming[slot].countdown);
+                prfmsg(MISLCLS,p4_weapons[type].name,p4_current->incoming[slot].countdown);
                 send_to_channel(usrnum);
             }
         }
@@ -1367,7 +1368,7 @@ void   advance_outgoing(void)
                 clrprf();
                 p4_current->outgoing[slot].type=0;
             } else if(p4_current->outgoing[slot].countdown<=5) {
-                prfmsg(197,p4_weapons[type].name);
+                prfmsg(MISLIMP1,p4_weapons[type].name);
                 send_to_others_in_province(p4_current->outgoing[slot].prov_row,p4_current->outgoing[slot].prov_col);
             }
             clrprf();
@@ -1416,7 +1417,7 @@ void   repair_tank(void)
             p4_current->tank->systems[i].damage-=rate;
             if(p4_current->tank->systems[i].damage<=0) {
                 p4_current->tank->systems[i].damage=0;
-                prfmsg(160,p4_systems[p4_current->tank->systems[i].type].name);
+                prfmsg(DCRMINOR,p4_systems[p4_current->tank->systems[i].type].name);
                 send_to_channel(usrnum);
             }
         }
@@ -1426,7 +1427,7 @@ void   repair_tank(void)
             p4_current->tank->weapons[i].damage-=rate;
             if(p4_current->tank->weapons[i].damage<=0) {
                 p4_current->tank->weapons[i].damage=0;
-                prfmsg(160,p4_weapons[p4_current->tank->weapons[i].type].name);
+                prfmsg(DCRMINOR,p4_weapons[p4_current->tank->weapons[i].type].name);
                 send_to_channel(usrnum);
             }
         }
@@ -1435,7 +1436,7 @@ void   repair_tank(void)
         p4_current->tank->chassis_damage-=rate;
         if(p4_current->tank->chassis_damage<=0) {
             p4_current->tank->chassis_damage=0;
-            prfmsg(160,p4_engines[p4_current->tank->chassis].name);
+            prfmsg(DCRMINOR,p4_engines[p4_current->tank->chassis].name);
             send_to_channel(usrnum);
         }
     }
@@ -1443,7 +1444,7 @@ void   repair_tank(void)
         p4_current->tank->fire_control_damage-=rate;
         if(p4_current->tank->fire_control_damage<=0) {
             p4_current->tank->fire_control_damage=0;
-            prfmsg(160,p4_drives[p4_current->tank->fire_control].name);
+            prfmsg(DCRMINOR,p4_drives[p4_current->tank->fire_control].name);
             send_to_channel(usrnum);
         }
     }
@@ -1451,7 +1452,7 @@ void   repair_tank(void)
         p4_current->tank->damage-=rate;
         if(p4_current->tank->damage<=0) {
             p4_current->tank->damage=0;
-            prfmsg(160,p4_armor_name);
+            prfmsg(DCRMINOR,p4_armor_name);
             send_to_channel(usrnum);
         }
     }
@@ -1464,8 +1465,8 @@ void   repair_tank(void)
                     if(p4_current->tank->weapons[i].ammo>=p4_weapons[equipment_type].max_ammo) {
                         p4_current->tank->weapons[i].ammo=p4_weapons[equipment_type].max_ammo;
                         if(p4_weapons[equipment_type].flags&2)
-                        prfmsg(170,p4_weapons[equipment_type].name);
-                        else prfmsg(171,p4_weapons[equipment_type].name);
+                        prfmsg(REPLOADA,p4_weapons[equipment_type].name);
+                        else prfmsg(LOADNOTN,p4_weapons[equipment_type].name);
                     }
                 }
             }
@@ -1496,19 +1497,19 @@ void   run_antimissile(void)
 {
     if((p4_current->tank->systems[2].flags&2) &&
        --p4_current->tank->systems[2].load_timer<=0) {
-        prfmsg(205);
+        prfmsg(AMSCRITL);
         send_to_channel(usrnum);
         p4_current->tank->systems[2].flags &= ~2;
         p4_current->tank->systems[2].load_timer=0;
     }
     if(p4_current->tank->systems[2].flags&2) {
         if(++p4_current->tank->systems[2].ammo>=30) {
-            prfmsg(207);
+            prfmsg(AMS2HOT);
             send_to_channel(usrnum);
             p4_current->tank->systems[2].flags &= ~2;
             p4_current->tank->systems[2].ammo+=10;
         } else if(p4_current->tank->systems[2].ammo==28) {
-            prfmsg(206);
+            prfmsg(AMSOVHET);
             send_to_channel(usrnum);
         }
     } else if(p4_current->tank->systems[2].ammo>0)

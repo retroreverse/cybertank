@@ -19,6 +19,7 @@
 #include "gcomm.h"
 #include "majorbbs.h"
 #include "cybtank.h"
+#include "INFCTMSG.H"
 #undef extern
 #undef _ctype
 #undef genbb
@@ -176,38 +177,38 @@ void far _loadds init__infct(void)
     account_db = opnbtv(account_file, 125);
     province_db = opnbtv(province_file, 1026);
     tank_db = opnbtv(tank_file, 350);
-    activation_code = stgopt(1);
-    logon_ads = ynopt(5);
-    logon_ad_frequency = numopt(6, 1, 32767);
-    logon_top_players = ynopt(7);
-    map_size = numopt(8, 2, 50);
-    game_credit_rate = numopt(2, 0, 32767);
-    starting_cash = lngopt(9, 0L, 100000000L);
-    min_balance_to_give = lngopt(17, 0L, 1000000L);
-    max_single_loan = lngopt(10, 0L, 100000000L);
-    max_total_loans = lngopt(11, 0L, 100000000L);
-    loan_interest = numopt(12, 0, 100);
-    default_debt = lngopt(13, 0L, 100000000L);
-    max_user_tanks = numopt(14, 0, 10);
-    top_player_count = numopt(15, 0, 32767);
-    superpower_population = lngopt(16, 0L, 100000000L);
-    mechanoid_count = numopt(18, 0, 26);
-    hunting_range = numopt(19, 0, 32767);
-    min_kills_hunted = numopt(20, 0, 500);
-    allow_hunting_packs = ynopt(21);
-    allow_gang_up = ynopt(22);
-    max_factories = numopt(23, 0, 450);
-    factory_cost = lngopt(24, 0L, 100000000L);
-    capital_cost = lngopt(25, 0L, 100000000L);
-    shield_absorption = numopt(26, 0, 32767);
-    screen_absorption = numopt(27, 0, 32767);
-    antimissile_percent = numopt(28, 0, 100);
-    minerals_per_nuke = numopt(29, 1, 32767);
-    color_maps = ynopt(30);
-    neutral_zone_enabled = ynopt(31);
-    neutral_zone_row = numopt(32, 0, 9999);
-    neutral_zone_col = numopt(33, 0, 9999);
-    nation_report_name = stgopt(34);
+    activation_code = stgopt(ACTVCODE);
+    logon_ads = ynopt(ADVERTIZ);
+    logon_ad_frequency = numopt(ADVERFRQ, 1, 32767);
+    logon_top_players = ynopt(EGOTRIP);
+    map_size = numopt(WORLDSZ, 2, 50);
+    game_credit_rate = numopt(GAMECCR, 0, 32767);
+    starting_cash = lngopt(INITCASH, 0L, 100000000L);
+    min_balance_to_give = lngopt(GIVMBAL, 0L, 1000000L);
+    max_single_loan = lngopt(BANKMAXB, 0L, 100000000L);
+    max_total_loans = lngopt(BANKTOTB, 0L, 100000000L);
+    loan_interest = numopt(BANKIRAT, 0, 100);
+    default_debt = lngopt(BANKARRS, 0L, 100000000L);
+    max_user_tanks = numopt(MAXAFVS, 0, 10);
+    top_player_count = numopt(NUMTOP, 0, 32767);
+    superpower_population = lngopt(SUPERNUM, 0L, 100000000L);
+    mechanoid_count = numopt(NUMCGO, 0, 26);
+    hunting_range = numopt(HUNTRANG, 0, 32767);
+    min_kills_hunted = numopt(MINKILLS, 0, 500);
+    allow_hunting_packs = ynopt(HUNTPACK);
+    allow_gang_up = ynopt(GANGUP);
+    max_factories = numopt(MAXFACRY, 0, 450);
+    factory_cost = lngopt(CASH4FAC, 0L, 100000000L);
+    capital_cost = lngopt(CASH4CAP, 0L, 100000000L);
+    shield_absorption = numopt(SHIDAM, 0, 32767);
+    screen_absorption = numopt(SCRDAM, 0, 32767);
+    antimissile_percent = numopt(SHOOTDWN, 0, 100);
+    minerals_per_nuke = numopt(MIN4NUKE, 1, 32767);
+    color_maps = ynopt(USECOLOR);
+    neutral_zone_enabled = ynopt(HAVENZ);
+    neutral_zone_row = numopt(NZROW, 0, 9999);
+    neutral_zone_col = numopt(NZCOL, 0, 9999);
+    nation_report_name = stgopt(WARRPT);
     heroes_file_name = stgopt(35);
     memory = (nterms + mechanoid_count) * (long)sizeof(Session);
     if (memory >= 65000L)
@@ -278,14 +279,14 @@ int far _loadds module_input(void)
                 create_account();
             current_session->flags |= 2;
         }
-        prfmsg(42, module_version);
-        prfmsg(43);
+        prfmsg(MENUHEAD, module_version);
+        prfmsg(LONGMENU);
         outprf(usrnum);
         usrptr->substt = 1;
         break;
     case 1:
         if (margc == 0) {
-            prfmsg(44);
+            prfmsg(SHRTMENU);
             outprf(usrnum);
             break;
         }
@@ -294,20 +295,20 @@ int far _loadds module_input(void)
         switch (toupper((unsigned char)*margv[0])) {
         case '1':
             if (!hasmkey(3)) {
-                prfmsg(304);
-                prfmsg(44);
+                prfmsg(GETALIFE);
+                prfmsg(SHRTMENU);
                 outprf(usrnum);
                 break;
             }
             if (demo_expired) {
-                prfmsg(305);
-                prfmsg(44);
+                prfmsg(NOTREG);
+                prfmsg(SHRTMENU);
                 outprf(usrnum);
                 break;
             }
             if (!list_user_tanks()) {
-                prfmsg(306);
-                prfmsg(44);
+                prfmsg(GETASHIP);
+                prfmsg(SHRTMENU);
                 outprf(usrnum);
                 break;
             }
@@ -315,24 +316,24 @@ int far _loadds module_input(void)
             outprf(usrnum);
             break;
         case '2':
-            prfmsg(45);
-            prfmsg(44);
+            prfmsg(INTRO);
+            prfmsg(SHRTMENU);
             outprf(usrnum);
             break;
         case '3':
             if (count_user_tanks() < max_user_tanks) {
                 prfmsg(usrptr->substt = 267);
-                prfmsg(268, format_number(current_session->account->cash));
+                prfmsg(CUSTPMT, format_number(current_session->account->cash));
                 outprf(usrnum);
                 break;
             }
-            prfmsg(312, max_user_tanks);
-            prfmsg(44);
+            prfmsg(UMAXAFV, max_user_tanks);
+            prfmsg(SHRTMENU);
             outprf(usrnum);
             break;
         case '5':
             cmd_top();
-            prfmsg(44);
+            prfmsg(SHRTMENU);
             outprf(usrnum);
             break;
         case '4':
@@ -358,17 +359,17 @@ int far _loadds module_input(void)
             outprf(usrnum);
             break;
         case '?':
-            prfmsg(43);
+            prfmsg(LONGMENU);
             outprf(usrnum);
             break;
         case 'X':
         case 'x':
             btupmt(usrnum, 0);
-            prfmsg(309);
+            prfmsg(GAMEEXIT);
             outprf(usrnum);
             return 0;
         default:
-            prfmsg(44);
+            prfmsg(SHRTMENU);
             outprf(usrnum);
             break;
         }
@@ -382,7 +383,7 @@ int far _loadds module_input(void)
         if (sameas(input, exit_word)) {
             usrptr->crdrat = mmucrr;
             usrptr->substt = 1;
-            prfmsg(44);
+            prfmsg(SHRTMENU);
             outprf(usrnum);
             break;
         }
@@ -390,7 +391,7 @@ int far _loadds module_input(void)
         stzcpy(current_session->tank->userid, usaptr->userid, 30);
         current_session->tank->id = atol(margv[0]);
         if (!obtbtv(current_session->tank, current_session->tank, 1, 5)) {
-            prfmsg(49);
+            prfmsg(PICKWRNG);
             list_user_tanks();
             outprf(usrnum);
             break;
@@ -399,10 +400,10 @@ int far _loadds module_input(void)
         current_session->flags |= 1;
         usrptr->substt = 3;
         usrptr->crdrat = game_credit_rate;
-        prfmsg(53);
+        prfmsg(ENTRGAME);
         cmd_map();
-        prfmsg(54, current_session->letter, current_session->tank->name);
-        prfmsg(317);
+        prfmsg(ENTRGAM2, current_session->letter, current_session->tank->name);
+        prfmsg(FORHELP);
         outprf(usrnum);
         btupmt(usrnum, 46);
         break;
@@ -413,12 +414,12 @@ int far _loadds module_input(void)
     case 5:
         fclose(transfer_files[usrnum]);
         usrptr->substt = 1;
-        prfmsg(44);
+        prfmsg(SHRTMENU);
         break;
     default:
         if (sameas(input, exit_word)) {
             usrptr->crdrat = mmucrr;
-            prfmsg(44);
+            prfmsg(SHRTMENU);
             outprf(usrnum);
             current_session->flags &= ~1;
             usrptr->substt = 1;
@@ -472,14 +473,14 @@ int far _loadds list_user_tanks(void)
                 break;
             ++count;
             if (count == 1)
-                prfmsg(46);
-            prfmsg(47, current_session->tank->id, current_session->tank->name,
+                prfmsg(PICKHEAD);
+            prfmsg(PICKLIST, current_session->tank->id, current_session->tank->name,
                    current_session->tank->prov_row == -1 ? 0 : current_session->tank->prov_row,
                    current_session->tank->prov_col == -1 ? 0 : current_session->tank->prov_col,
                    current_session->tank->model == -1 ? custom_model_text :
                        tank_models[current_session->tank->model].name);
         } while (qnpbtv(56));
-        prfmsg(48);
+        prfmsg(PICKFOOT);
     }
     return count;
 }
@@ -501,17 +502,17 @@ int far _loadds module_logon(void)
             outprf(usrnum);
         }
         if (logon_top_players) {
-            prfmsg(39);
+            prfmsg(LOGONTP1);
             setbtv(account_db);
             if (qrybtv(NULL, 1, 63)) {
                 do {
                     gabbtv(&account, absbtv(), 1);
                     if (!account.score)
                         break;
-                    prfmsg(40, &account);
+                    prfmsg(LOGONTP2, &account);
                 } while (++count < 5 && qnpbtv(57));
             }
-            prfmsg(41);
+            prfmsg(LOGONTP3);
             outprf(usrnum);
         }
     }
@@ -900,7 +901,7 @@ void far _loadds module_status(void)
                 prf(transfer_format, transfer_block);
                 fclose(transfer_files[usrnum]);
                 usrptr->substt = 1;
-                prfmsg(44);
+                prfmsg(SHRTMENU);
                 outprf(usrnum);
             }
         }

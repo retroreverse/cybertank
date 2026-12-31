@@ -25,6 +25,7 @@ extern unsigned char ct_world_size[];
 #define margv ct_sdk_margv
 #define usrptr ct_sdk_usrptr
 #include "common.h"
+#include "INFCTMSG.H"
 #undef margc
 #undef margv
 #undef usrptr
@@ -201,13 +202,13 @@ void   missile_impact(int item,int owner,int sx,int sy,int row,int column)
             distance=zone_distance(x,y,p->tank->prov_col*30+p->tank->zone_col,
                                 world_height*15-(p->tank->prov_row*15+p->tank->zone_row));
             if(local_weapons[item].blast_radius >= distance) {
-                prfmsg(199,local_weapons[item].name,local_weapons[item].damage,
+                prfmsg(MISLIMP3,local_weapons[item].name,local_weapons[item].damage,
                        (char  *)p->tank+32);
                 send_to_channel(owner);
                 if(distance==0)
-                    prfmsg(200,local_weapons[item].name,(char  *)players[owner].tank+32,
+                    prfmsg(MISLIMP4,local_weapons[item].name,(char  *)players[owner].tank+32,
                            local_weapons[item].damage);
-                else prfmsg(201,local_weapons[item].damage,local_weapons[item].name);
+                else prfmsg(NUKEIMP,local_weapons[item].damage,local_weapons[item].name);
                 send_to_channel(channel);
                 damage_tank(p,local_weapons[item].damage,owner);
             }
@@ -229,20 +230,20 @@ void   nuclear_impact(int item,int owner,int sx,int sy,int row,int column)
     Player  *p;
     x=sy*30+column;
     y=world_height*15-(sx*15+row);
-    prfmsg(202,sx,sy);
+    prfmsg(AMSHITIT,sx,sy);
     send_to_all();
     for(channel=0,p=players;channel<nterms+extra_players;++channel,++p) {
         if(p->flags & 1) {
             distance=zone_distance(x,y,p->tank->prov_col*30+p->tank->zone_col,
                                 world_height*15-(p->tank->prov_row*15+p->tank->zone_row));
             if(local_weapons[item].blast_radius >= distance) {
-                prfmsg(199,local_weapons[item].name,local_weapons[item].damage,
+                prfmsg(MISLIMP3,local_weapons[item].name,local_weapons[item].damage,
                        (char  *)p->tank+32);
                 send_to_channel(owner);
                 if(distance==0)
-                    prfmsg(200,local_weapons[item].name,(char  *)players[owner].tank+32,
+                    prfmsg(MISLIMP4,local_weapons[item].name,(char  *)players[owner].tank+32,
                            local_weapons[item].damage);
-                else prfmsg(201,local_weapons[item].damage,local_weapons[item].name);
+                else prfmsg(NUKEIMP,local_weapons[item].damage,local_weapons[item].name);
                 send_to_channel(channel);
                 damage_tank(p,local_weapons[item].damage,owner);
             }
@@ -300,21 +301,21 @@ void   launch_antiradar(void)
             slot=1; break;
         }
     }
-    if(!slot) { prfmsg(141); send_to_channel(usrnum); return; }
+    if(!slot) { prfmsg(FCR1A); send_to_channel(usrnum); return; }
     else {
         for(slot=0;slot<10;++slot) {
             if(p->incoming[slot].weapon==0) {
                 p->incoming[slot].weapon=selected_weapon;
                 p->incoming[slot].owner=usrnum;
                 p->incoming[slot].distance=tank_distance(current_player->tank,p->tank);
-                prfmsg(74,local_weapons[selected_weapon].name);
+                prfmsg(LAUNCH2,local_weapons[selected_weapon].name);
                 send_to_channel(usrnum);
-                prfmsg(75,local_weapons[selected_weapon].name,(char  *)current_player->tank+32);
+                prfmsg(LAUNCH3,local_weapons[selected_weapon].name,(char  *)current_player->tank+32);
                 send_to_channel(channel);
                 return;
             }
         }
-        prfmsg(185);
+        prfmsg(TOOMUC2);
     }
     send_to_channel(usrnum);
 }
@@ -340,20 +341,20 @@ void   attack_resources(void)
             selection=rand()%3+1;
             if(selection==1) {
                 if(current_player->province->grain>0) {
-                    --current_player->province->grain; prfmsg(242,supply1_name);
-                } else prfmsg(243,supply1_name);
+                    --current_player->province->grain; prfmsg(ATKRKIL2,supply1_name);
+                } else prfmsg(ATKWON1,supply1_name);
             } else if(selection==2) {
                 if(current_player->province->oil>0) {
-                    --current_player->province->oil; prfmsg(242,supply2_name);
-                } else prfmsg(243,supply2_name);
+                    --current_player->province->oil; prfmsg(ATKRKIL2,supply2_name);
+                } else prfmsg(ATKWON1,supply2_name);
             } else {
                 if(current_player->province->minerals>0) {
-                    --current_player->province->minerals; prfmsg(242,supply3_name);
-                } else prfmsg(243,supply3_name);
+                    --current_player->province->minerals; prfmsg(ATKRKIL2,supply3_name);
+                } else prfmsg(ATKWON1,supply3_name);
             }
             updbtv(current_player->province);
-        } else prfmsg(241);
-    } else prfmsg(219);
+        } else prfmsg(ATKRKIL1);
+    } else prfmsg(ATKTRG1);
     send_to_channel(usrnum);
 }
 #else
@@ -373,13 +374,13 @@ void   attack_troops(void)
     if(current_player->province->buildings[current_player->tank->zone_row*30+current_player->tank->zone_col] & 1) {
         damage=rand()%local_weapons[selected_weapon].damage*10+10;
         if(current_player->province->army_troops>0L) {
-            prfmsg(240,l2as(damage));
+            prfmsg(ATKRMIS,l2as(damage));
             current_player->province->army_troops-=damage;
             if(current_player->province->army_troops<=0L) current_player->province->army_troops=0L;
             current_player->province->troops=current_player->province->army_troops+current_player->province->guard_troops;
             send_to_channel(usrnum);
         } else {
-            prfmsg(240,l2as(damage));
+            prfmsg(ATKRMIS,l2as(damage));
             send_to_channel(usrnum);
             current_player->province->guard_troops-=damage;
             if(current_player->province->guard_troops<=0L) current_player->province->guard_troops=0L;
@@ -390,14 +391,14 @@ void   attack_troops(void)
                 current_player->flags &= ~32;
                 current_player->target_type=1;
                 current_player->province->buildings[current_player->tank->zone_row*30+current_player->tank->zone_col] &= ~1;
-                prfmsg(246);
+                prfmsg(ATKLOST2);
                 send_to_channel(usrnum);
                 if(current_player->province->name[0]==0)
                     sprintf(event_text,coordinate_format,current_player->province->row,current_player->province->col);
                 else sprintf(event_text,name_format,current_player->province->name);
                 fprintf(event_log,capture_log_format,event_text,
                         current_player->account->nation[0]==0 ? current_player->account->userid : current_player->account->nation);
-                prfmsg(247,current_player->province->name,current_player->tank->prov_row,current_player->tank->prov_col);
+                prfmsg(ATKHELP,current_player->province->name,current_player->tank->prov_row,current_player->tank->prov_col);
                 send_to_user(current_player->province->owner);
                 setmem(current_player->province->owner,30,0);
             }
@@ -408,7 +409,7 @@ void   attack_troops(void)
         current_player->province->army_troops-=damage;
         if(current_player->province->army_troops<=0L) current_player->province->army_troops=0L;
         current_player->province->troops=current_player->province->army_troops+current_player->province->guard_troops;
-        prfmsg(240,l2as(damage));
+        prfmsg(ATKRMIS,l2as(damage));
         send_to_channel(usrnum);
         if(current_player->province->army_troops<=0L) {
             current_player->province->army_troops=0L;
@@ -416,18 +417,18 @@ void   attack_troops(void)
             current_player->flags &= ~32;
             current_player->target_type=1;
             current_player->province->buildings[current_player->tank->zone_row*30+current_player->tank->zone_col] &= ~2;
-            prfmsg(244);
+            prfmsg(ATKLOST1);
             send_to_channel(usrnum);
             if(current_player->province->name[0]==0)
                 sprintf(event_text,coordinate_format,current_player->province->row,current_player->province->col);
             else sprintf(event_text,name_format,current_player->province->name);
             fprintf(event_log,destroy_log_format,event_text,
                     current_player->account->nation[0]==0 ? current_player->account->userid : current_player->account->nation);
-            prfmsg(245,current_player->tank->prov_row,current_player->tank->prov_col);
+            prfmsg(ATKWON2,current_player->tank->prov_row,current_player->tank->prov_col);
             send_to_user(current_player->province->owner);
         }
         updbtv(current_player->province);
-    } else { prfmsg(219); send_to_channel(usrnum); }
+    } else { prfmsg(ATKTRG1); send_to_channel(usrnum); }
 }
 #else
 void   attack_troops(void);
@@ -889,17 +890,17 @@ void   shop_start(void)
         shop_prompt(); return;
     case '2':
         if ((*(AliasType_current_player *)&ct_current)->account->debt >= (*(AliasType_purchase_limit *)&ct_credit_limit)) {
-            prfmsg(90,format_number((*(AliasType_purchase_limit *)&ct_credit_limit))); shop_prompt(); return;
+            prfmsg(SELFUST,format_number((*(AliasType_purchase_limit *)&ct_credit_limit))); shop_prompt(); return;
         }
         else {
             setmem((*(AliasType_current_player *)&ct_current)->tank,592,0);
             (*(AliasType_current_player *)&ct_current)->tank->model = -1;
             for(slot=0;slot<10;++slot) (*(AliasType_current_player *)&ct_current)->tank->mounts[slot].flags=0;
-            prfmsg(277);
+            prfmsg(HULL);
             prfmsg(usrptr->substt = 278);
         }
         shop_prompt(); return;
-    default: prfmsg(268); break;
+    default: prfmsg(CUSTPMT); break;
     }
     shop_prompt();
 }
@@ -947,7 +948,7 @@ void   shop_model(void)
         shop_message(271,-1); return;
     }
     if ((*(AliasType_current_player *)&ct_current)->account->debt >= (*(AliasType_purchase_limit *)&ct_credit_limit) && ((AliasType_presets *)&ct_tank_types)[item].price>0L) {
-        prfmsg(90,format_number((*(AliasType_purchase_limit *)&ct_credit_limit))); shop_prompt(); return;
+        prfmsg(SELFUST,format_number((*(AliasType_purchase_limit *)&ct_credit_limit))); shop_prompt(); return;
     }
     (*(AliasType_current_player *)&ct_current)->account->cash -= ((AliasType_presets *)&ct_tank_types)[item].price;
     (*(AliasType_current_player *)&ct_current)->tank->model=item;
@@ -1018,9 +1019,9 @@ int   can_buy_hull(int item)
 {
     typedef Player  * AliasType_current_player;
 
-    if (item >= 6 || item < 0) { prfmsg(270, 6); return 0; }
+    if (item >= 6 || item < 0) { prfmsg(NOTENUF, 6); return 0; }
     if (hulls[item].price > (*(AliasType_current_player *)&ct_current)->account->cash) {
-        prfmsg(271); return 0;
+        prfmsg(BANKSFUL); return 0;
     }
     return 1;
 }
@@ -1108,9 +1109,9 @@ int   can_buy_armor(int item)
     typedef Player  * AliasType_current_player;
     typedef Engine AliasType_engines;
 
-    if (item >= 7 || item < 0) { prfmsg(270, 7); return 0; }
+    if (item >= 7 || item < 0) { prfmsg(NOTENUF, 7); return 0; }
     if (((AliasType_engines *)&ct_armors)[item].price > (*(AliasType_current_player *)&ct_current)->account->cash) {
-        prfmsg(271); return 0;
+        prfmsg(BANKSFUL); return 0;
     }
     return 1;
 }
@@ -1197,12 +1198,12 @@ int   can_buy_chassis(int item)
 {
     typedef Player  * AliasType_current_player;
 
-    if (item >= 5 || item < 0) { prfmsg(270, 5); return 0; }
+    if (item >= 5 || item < 0) { prfmsg(NOTENUF, 5); return 0; }
     if (armors[item].price > (*(AliasType_current_player *)&ct_current)->account->cash) {
-        prfmsg(271); return 0;
+        prfmsg(BANKSFUL); return 0;
     }
     if (hulls[(*(AliasType_current_player *)&ct_current)->tank->hull].min_chassis > item) {
-        prfmsg(284, armors[hulls[(*(AliasType_current_player *)&ct_current)->tank->hull].min_chassis].name,
+        prfmsg(WPNLIST, armors[hulls[(*(AliasType_current_player *)&ct_current)->tank->hull].min_chassis].name,
                hulls[(*(AliasType_current_player *)&ct_current)->tank->hull].name);
         return 0;
     }
@@ -1297,14 +1298,14 @@ int   can_buy_weapon(int item)
     typedef Weapon AliasType_weapons;
 
     int slot;
-    if (item >= weapon_count || item < 0) { prfmsg(270, weapon_count); return 0; }
+    if (item >= weapon_count || item < 0) { prfmsg(NOTENUF, weapon_count); return 0; }
     if (((AliasType_weapons *)&ct_weapons)[item].price > (*(AliasType_current_player *)&ct_current)->account->cash) {
-        prfmsg(271); return 0;
+        prfmsg(BANKSFUL); return 0;
     }
     for (slot = 0; slot < 10; ++slot)
         if (!((*(AliasType_current_player *)&ct_current)->tank->mounts[slot].flags & 1)) break;
     if (slot >= 10 || slot >= hulls[(*(AliasType_current_player *)&ct_current)->tank->hull].weapon_banks) {
-        prfmsg(272); return 0;
+        prfmsg(BANKINST); return 0;
     }
     return 1;
 }
@@ -1337,7 +1338,7 @@ void   install_weapon(register int item, int slot)
     (*(AliasType_current_player *)&ct_current)->tank->mounts[slot].ammo = ((AliasType_weapons *)&ct_weapons)[item].max_ammo;
     (*(AliasType_current_player *)&ct_current)->tank->mounts[slot].damage = 0;
     (*(AliasType_current_player *)&ct_current)->tank->mounts[slot].load_timer = 0;
-    prfmsg(273, ((AliasType_weapons *)&ct_weapons)[item].name, slot + 1);
+    prfmsg(BANKSARE, ((AliasType_weapons *)&ct_weapons)[item].name, slot + 1);
 }
 
 #undef P3_USER_AT
@@ -1365,7 +1366,7 @@ void   show_weapon_banks(void)
     typedef Player  * AliasType_current_player;
 
     int slot;
-    prfmsg(274);
+    prfmsg(DEFNONE);
     for (slot = 0; slot < hulls[(*(AliasType_current_player *)&ct_current)->tank->hull].weapon_banks; ++slot) {
         if ((*(AliasType_current_player *)&ct_current)->tank->mounts[slot].flags & 1)
             prf(mount_format, (*(AliasType_current_player *)&ct_current)->tank->mounts[slot].type + 1);
@@ -1410,7 +1411,7 @@ void   shop_system(void)
                 prf(accessory_format,((AliasType_accessories *)&ct_cloak)[item].code,((AliasType_accessories *)&ct_cloak)[item].name);
                 ++count;
             }
-        if(!count) prfmsg(275);
+        if(!count) prfmsg(DEFALRDY);
         shop_prompt();
     } else if(isalpha((unsigned char)*margv[0])) shop_message(270,5);
     else {
@@ -1445,11 +1446,11 @@ int   can_buy_system(int weapon)
 {
     typedef P3User  * AliasType_p3_current;
 
-    if (weapon>=5 || weapon<0) { prfmsg(270,5); return 0; }
+    if (weapon>=5 || weapon<0) { prfmsg(NOTENUF,5); return 0; }
     if (p3_weapon_types[weapon].price>(*(AliasType_p3_current *)&ct_current)->account->cash) {
-        prfmsg(271); return 0;
+        prfmsg(BANKSFUL); return 0;
     }
-    if ((*(AliasType_p3_current *)&ct_current)->tank->systems[weapon].flags&1) { prfmsg(276); return 0; }
+    if ((*(AliasType_p3_current *)&ct_current)->tank->systems[weapon].flags&1) { prfmsg(CUSTBLD); return 0; }
     return 1;
 }
 
@@ -1544,9 +1545,9 @@ int   can_buy_fire_control(int armor)
 {
     typedef P3User  * AliasType_p3_current;
 
-    if (armor>=5 || armor<0) {prfmsg(270,5);return 0;}
+    if (armor>=5 || armor<0) {prfmsg(NOTENUF,5);return 0;}
     if (p3_armor[armor].price>(*(AliasType_p3_current *)&ct_current)->account->cash) {
-        prfmsg(271);return 0;
+        prfmsg(BANKSFUL);return 0;
     }
     return 1;
 }
@@ -1602,9 +1603,9 @@ void   shop_tank_name(void)
     rstrin();
     strncpy((*(AliasType_p3_current *)&ct_current)->tank->name,margv[0],29);
     save_new_tank();
-    prfmsg(304);
+    prfmsg(GETALIFE);
     p3_usrptr->substt=1;
-    prfmsg(45);
+    prfmsg(INTRO);
 }
 
 #undef P3_USER_AT
@@ -1775,6 +1776,6 @@ void   shop_prompt(void)
 
     if (p3_usrptr->substt>=0x116 && p3_usrptr->substt<=0x121)
         prfmsg(p3_usrptr->substt+1);
-    prfmsg(269,format_number((*(AliasType_p3_current *)&ct_current)->account->cash));
+    prfmsg(INVNUM,format_number((*(AliasType_p3_current *)&ct_current)->account->cash));
 }
 

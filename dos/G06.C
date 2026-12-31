@@ -18,6 +18,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include "INFCTMSG.H"
 #undef extern
 #undef _ctype
 #undef margv
@@ -104,7 +105,7 @@ void far _loadds movement_tick(void)
 void far _loadds turn_tank(void)
 {
     current_session->tank->heading=current_session->tank->new_heading;
-    prfmsg(57,heading_name(current_session->tank->heading));
+    prfmsg(HEADSET,heading_name(current_session->tank->heading));
     send_to_channel(usrnum);
 }
 
@@ -153,7 +154,7 @@ void far _loadds move_tank(void)
     }
     terrain=current_session->province->terrain[row * 30 + column];
     if(current_session->tank->terrain_limit<terrain) {
-        prfmsg(58,terrain_types[terrain].name);
+        prfmsg(NOTTHERE,terrain_types[terrain].name);
         current_session->tank->speed=0;
         current_session->tank->new_speed=0;
         /* The original only sets changed on a map crossing. */
@@ -161,14 +162,14 @@ void far _loadds move_tank(void)
         send_to_channel(usrnum);
     } else {
         if(current_session->tank->prov_col!=y || current_session->tank->prov_row!=x) {
-            prfmsg(60,x,y);
+            prfmsg(ENTPROV,x,y);
             current_session->flags &= ~32;
             current_session->flags &= ~16;
             if(current_session->target_type==4) current_session->target_type=1;
             if(current_session->target_type==5) current_session->target_type=1;
             send_to_channel(usrnum);
             clrprf();
-            prfmsg(61,current_session->tank->name);
+            prfmsg(ENTPROVO,current_session->tank->name);
             send_to_others_in_province(x,y);
         }
         current_session->tank->zone_row=row;
@@ -211,7 +212,7 @@ void far _loadds reload_weapons(void)
         if((current_session->tank->weapons[i].flags&1) &&
            current_session->tank->weapons[i].load_timer>0 &&
            --current_session->tank->weapons[i].load_timer==0) {
-            prfmsg(66,weapon_types[current_session->tank->weapons[i].type].name,i+1);
+            prfmsg(WPNREADY,weapon_types[current_session->tank->weapons[i].type].name,i+1);
             send_to_channel(usrnum);
         }
         clrprf();
@@ -239,9 +240,9 @@ void far _loadds advance_incoming(void)
             current_session->incoming[slot].distance-=weapon_types[type].speed;
             if(current_session->incoming[slot].distance<=0) {
                 if((current_session->tank->systems[2].flags&2) && rand()%101<antimissile_percent) {
-                    prfmsg(202,weapon_types[type].name);
+                    prfmsg(AMSHITIT,weapon_types[type].name);
                     send_to_channel(usrnum);
-                    prfmsg(203,weapon_types[type].name);
+                    prfmsg(AMSGOTIT,weapon_types[type].name);
                     send_to_channel(current_session->incoming[slot].attacker);
                 } else {
                     weapon_types[type].impact(type,current_session->incoming[slot].attacker,
@@ -251,7 +252,7 @@ void far _loadds advance_incoming(void)
                 clrprf();
                 current_session->incoming[slot].weapon=0;
             } else {
-                prfmsg(195,weapon_types[type].name,current_session->incoming[slot].distance);
+                prfmsg(MISLCLSR,weapon_types[type].name,current_session->incoming[slot].distance);
                 send_to_channel(usrnum);
             }
             clrprf();
@@ -287,7 +288,7 @@ void far _loadds advance_outgoing(void)
                 clrprf();
                 current_session->outgoing[slot].weapon=0;
             } else if(current_session->outgoing[slot].distance<=5) {
-                prfmsg(196,weapon_types[type].name);
+                prfmsg(MISLCLS,weapon_types[type].name);
                 send_to_others_in_province(current_session->outgoing[slot].prov_row,current_session->outgoing[slot].prov_col);
             }
             clrprf();
@@ -332,7 +333,7 @@ void far _loadds repair_tank(void)
             current_session->tank->systems[i].damage-=rate;
             if(current_session->tank->systems[i].damage<=0) {
                 current_session->tank->systems[i].damage=0;
-                prfmsg(159,system_types[current_session->tank->systems[i].type].name);
+                prfmsg(DCRDONE,system_types[current_session->tank->systems[i].type].name);
                 send_to_channel(usrnum);
             }
         }
@@ -342,7 +343,7 @@ void far _loadds repair_tank(void)
             current_session->tank->weapons[i].damage-=rate;
             if(current_session->tank->weapons[i].damage<=0) {
                 current_session->tank->weapons[i].damage=0;
-                prfmsg(159,weapon_types[current_session->tank->weapons[i].type].name);
+                prfmsg(DCRDONE,weapon_types[current_session->tank->weapons[i].type].name);
                 send_to_channel(usrnum);
             }
         }
@@ -351,7 +352,7 @@ void far _loadds repair_tank(void)
         current_session->tank->chassis_damage-=rate;
         if(current_session->tank->chassis_damage<=0) {
             current_session->tank->chassis_damage=0;
-            prfmsg(159,chassis_types[current_session->tank->chassis].name);
+            prfmsg(DCRDONE,chassis_types[current_session->tank->chassis].name);
             send_to_channel(usrnum);
         }
     }
@@ -359,7 +360,7 @@ void far _loadds repair_tank(void)
         current_session->tank->fire_control_damage-=rate;
         if(current_session->tank->fire_control_damage<=0) {
             current_session->tank->fire_control_damage=0;
-            prfmsg(159,fire_control_types[current_session->tank->fire_control].name);
+            prfmsg(DCRDONE,fire_control_types[current_session->tank->fire_control].name);
             send_to_channel(usrnum);
         }
     }
@@ -367,7 +368,7 @@ void far _loadds repair_tank(void)
         current_session->tank->damage-=rate;
         if(current_session->tank->damage<=0) {
             current_session->tank->damage=0;
-            prfmsg(159,hull_text);
+            prfmsg(DCRDONE,hull_text);
             send_to_channel(usrnum);
         }
     }
@@ -380,8 +381,8 @@ void far _loadds repair_tank(void)
                     if(current_session->tank->weapons[i].ammo>=weapon_types[equipment_type].max_ammo) {
                         current_session->tank->weapons[i].ammo=weapon_types[equipment_type].max_ammo;
                         if(weapon_types[equipment_type].flags&2)
-                        prfmsg(169,weapon_types[equipment_type].name);
-                        else prfmsg(170,weapon_types[equipment_type].name);
+                        prfmsg(REPLOADE,weapon_types[equipment_type].name);
+                        else prfmsg(REPLOADA,weapon_types[equipment_type].name);
                     }
                 }
             }
@@ -409,19 +410,19 @@ void far _loadds run_antimissile(void)
 {
     if((current_session->tank->systems[2].flags&2) &&
        --current_session->tank->systems[2].counter<=0) {
-        prfmsg(204);
+        prfmsg(AMSEMPTY);
         send_to_channel(usrnum);
         current_session->tank->systems[2].flags &= ~2;
         current_session->tank->systems[2].counter=0;
     }
     if(current_session->tank->systems[2].flags&2) {
         if(++current_session->tank->systems[2].value>=30) {
-            prfmsg(206);
+            prfmsg(AMSOVHET);
             send_to_channel(usrnum);
             current_session->tank->systems[2].flags &= ~2;
             current_session->tank->systems[2].value+=10;
         } else if(current_session->tank->systems[2].value==28) {
-            prfmsg(205);
+            prfmsg(AMSCRITL);
             send_to_channel(usrnum);
         }
     } else if(current_session->tank->systems[2].value>0)
@@ -442,15 +443,15 @@ void far _loadds run_hologram(void)
             current_session->tank->systems[4].flags &= ~2;
             current_session->tank->systems[4].flags |= 8;
             current_session->tank->systems[4].counter = system_types[4].counter;
-            prfmsg(127);
-            prfmsg(126);
+            prfmsg(HOLOSPNT);
+            prfmsg(HOLOGONE);
             send_to_channel(usrnum);
         }
     } else if (current_session->tank->systems[4].flags & 8) {
         if (--current_session->tank->systems[4].counter <= 0) {
             current_session->tank->systems[4].flags &= ~8;
             current_session->tank->systems[4].timer = system_types[4].timer;
-            prfmsg(128);
+            prfmsg(HOLORDY);
             send_to_channel(usrnum);
         }
     }
@@ -464,11 +465,11 @@ void far _loadds run_hologram(void)
 void far _loadds count_down_self_destruct(void)
 {
     if (--current_session->self_destruct == 0) {
-        prfmsg(93);
+        prfmsg(SELFNOW);
         send_to_channel(usrnum);
         destroy_tank(current_session);
     } else {
-        prfmsg(92, current_session->self_destruct);
+        prfmsg(SELFTICK, current_session->self_destruct);
         send_to_channel(usrnum);
     }
 }
@@ -627,9 +628,9 @@ void far _loadds ground_forces_fire(void)
     damage = rand() % damage + 1;
     if (current_session->province->orders & 2) {
         damage /= 2;
-        prfmsg(238, damage);
+        prfmsg(ATKDMG2, damage);
     } else {
-        prfmsg(237, damage);
+        prfmsg(ATKDMG1, damage);
     }
     outprf(usrnum);
     current_session->tank->damage = current_session->tank->damage + damage;

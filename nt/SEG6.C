@@ -28,6 +28,7 @@ extern unsigned char weapon_count[];
  * required by the observed register and switch-selector code generation.
  */
 #include "common.h"
+#include "INFCTMSG.H"
 #ifndef PART04_SEG
 #define PART04_SEG 5
 #endif
@@ -332,14 +333,14 @@ void   damage_tank(P4Actor  *actor,int damage,int attacker)
         actor->target_type=2;
     }
     if(actor->tank->systems[0].flags&2) {
-        if(damage<=p4_shield_absorption) { prfmsg(180); send_to_channel(actor->channel); return; }
-        prfmsg(179);
+        if(damage<=p4_shield_absorption) { prfmsg(SCRSOME); send_to_channel(actor->channel); return; }
+        prfmsg(SHIALL);
         send_to_channel(actor->channel);
         damage-=p4_shield_absorption;
     }
     if(actor->tank->systems[1].flags&2) {
-        if(damage<=p4_armor_absorption) { prfmsg(182); send_to_channel(actor->channel); return; }
-        prfmsg(181);
+        if(damage<=p4_armor_absorption) { prfmsg(HESIMUN); send_to_channel(actor->channel); return; }
+        prfmsg(SCRALL);
         send_to_channel(actor->channel);
         damage-=p4_armor_absorption;
     }
@@ -369,35 +370,35 @@ void   damage_component(P4Actor  *actor,int damage)
             actor->tank->weapons[slot].damage+=damage;
             if(actor->tank->weapons[slot].damage>30) {
                 actor->tank->weapons[slot].flags=4;
-                prfmsg(163,p4_weapons[actor->tank->weapons[slot].type].name);
+                prfmsg(ADDNOPE,p4_weapons[actor->tank->weapons[slot].type].name);
             } else {
-                prfmsg(162,p4_weapons[actor->tank->weapons[slot].type].name);
+                prfmsg(DCRDEST,p4_weapons[actor->tank->weapons[slot].type].name);
                 actor->tank->weapons[slot].flags &= ~2;
             }
-        } else prfmsg(161);
+        } else prfmsg(DCRDAMG);
     } else if(roll<60) {
         slot=rand()%10;
         if(actor->tank->systems[slot].flags&1) {
             actor->tank->systems[slot].damage+=damage;
             if(actor->tank->systems[slot].damage>30) {
                 actor->tank->systems[slot].flags=4;
-                prfmsg(163,p4_systems[actor->tank->systems[slot].type].name);
+                prfmsg(ADDNOPE,p4_systems[actor->tank->systems[slot].type].name);
             } else {
-                prfmsg(162,p4_systems[actor->tank->systems[slot].type].name);
+                prfmsg(DCRDEST,p4_systems[actor->tank->systems[slot].type].name);
                 actor->tank->systems[slot].flags &= ~2;
             }
-        } else prfmsg(161);
+        } else prfmsg(DCRDAMG);
     } else if(roll<80) {
-        prfmsg(162,p4_engines[actor->tank->chassis].name);
+        prfmsg(DCRDEST,p4_engines[actor->tank->chassis].name);
         actor->tank->chassis_damage=damage;
         actor->tank->speed=0;
         actor->tank->new_speed=0;
         actor->tank->heading=actor->tank->new_heading;
     } else if(roll<90) {
-        prfmsg(162,p4_drives[actor->tank->fire_control].name);
+        prfmsg(DCRDEST,p4_drives[actor->tank->fire_control].name);
         actor->tank->fire_control_damage=damage;
         actor->target_type=1;
-    } else prfmsg(161);
+    } else prfmsg(DCRDAMG);
 }
 #else
 void   damage_component(P4Actor  *actor,int damage);
@@ -433,11 +434,11 @@ void   destroy_tank(P4Actor  *actor)
         if(nterms>victim && nterms>killer)
             fprintf(p4_log,p4_combat_line,attacker->tank,
                 victory_text(attacker->tank->damage,attacker->tank->max_damage),actor->tank);
-        prfmsg(190,(char  *)attacker->tank+32,
+        prfmsg(WHODIED,(char  *)attacker->tank+32,
             victory_text(attacker->tank->damage,attacker->tank->max_damage),
             (char  *)actor->tank+32);
         send_to_all();
-        prfmsg(192,(char  *)actor->tank+32,l2as(points),l2as(cash));
+        prfmsg(WASHIT,(char  *)actor->tank+32,l2as(points),l2as(cash));
         send_to_channel(killer);
     } else {
         if(killer==-99) {
@@ -450,9 +451,9 @@ void   destroy_tank(P4Actor  *actor)
                     actor->account->nation[0]==0?actor->account->userid:actor->account->nation);
             else fprintf(p4_log,p4_army_line,p4_province_buffer,
                     actor->account->nation[0]==0?actor->account->userid:actor->account->nation);
-            prfmsg(191,(char *)actor->tank+32); send_to_all();
+            prfmsg(SALVAGE,(char *)actor->tank+32); send_to_all();
         } else {
-            prfmsg(191,(char *)actor->tank+32); send_to_all();
+            prfmsg(SALVAGE,(char *)actor->tank+32); send_to_all();
         }
     }
     if(actor->channel>=nterms) create_mechanoid(actor->channel);
@@ -462,7 +463,7 @@ void   destroy_tank(P4Actor  *actor)
         p4_actors[victim].flags &= ~1;
         usroff(victim)->substt=1;
         btupmt(victim,0);
-        prfmsg(45);
+        prfmsg(INTRO);
         outprf(victim);
     }
 }
@@ -552,7 +553,7 @@ void   turn_tank(void)
     typedef P4Actor  * AliasType_p4_current;
 
     (*(AliasType_p4_current *)&ct_current)->tank->heading=(*(AliasType_p4_current *)&ct_current)->tank->new_heading;
-    prfmsg(58,heading_name((*(AliasType_p4_current *)&ct_current)->tank->heading));
+    prfmsg(NOTTHERE,heading_name((*(AliasType_p4_current *)&ct_current)->tank->heading));
     send_to_channel(usrnum);
 }
 #else
@@ -611,7 +612,7 @@ void   move_tank(void)
     }
     terrain=(*(AliasType_p4_current *)&ct_current)->province->terrain[row][column];
     if((*(AliasType_p4_current *)&ct_current)->tank->terrain_limit<terrain) {
-        prfmsg(59,((AliasType_p4_terrains *)&ct_terrain)[terrain].name);
+        prfmsg(MAPERROR,((AliasType_p4_terrains *)&ct_terrain)[terrain].name);
         (*(AliasType_p4_current *)&ct_current)->tank->speed=0;
         (*(AliasType_p4_current *)&ct_current)->tank->new_speed=0;
         /* The original only sets changed on a map crossing. */
@@ -619,14 +620,14 @@ void   move_tank(void)
         send_to_channel(usrnum);
     } else {
         if((*(AliasType_p4_current *)&ct_current)->tank->prov_col!=y || (*(AliasType_p4_current *)&ct_current)->tank->prov_row!=x) {
-            prfmsg(61,x,y);
+            prfmsg(ENTPROVO,x,y);
             (*(AliasType_p4_current *)&ct_current)->flags &= ~32;
             (*(AliasType_p4_current *)&ct_current)->flags &= ~16;
             if((*(AliasType_p4_current *)&ct_current)->target_type==4) (*(AliasType_p4_current *)&ct_current)->target_type=1;
             if((*(AliasType_p4_current *)&ct_current)->target_type==5) (*(AliasType_p4_current *)&ct_current)->target_type=1;
             send_to_channel(usrnum);
             clrprf();
-            prfmsg(62,(char  *)(*(AliasType_p4_current *)&ct_current)->tank+0x20);
+            prfmsg(BANKRNG,(char  *)(*(AliasType_p4_current *)&ct_current)->tank+0x20);
             send_to_others_in_province(x,y);
         }
         (*(AliasType_p4_current *)&ct_current)->tank->zone_row=row;
@@ -681,7 +682,7 @@ void   reload_weapons(void)
         if(((*(AliasType_p4_current *)&ct_current)->tank->weapons[i].flags&1) &&
            (*(AliasType_p4_current *)&ct_current)->tank->weapons[i].load_timer>0 &&
            --(*(AliasType_p4_current *)&ct_current)->tank->weapons[i].load_timer==0) {
-            prfmsg(67,((AliasType_p4_weapons *)&ct_weapons)[(*(AliasType_p4_current *)&ct_current)->tank->weapons[i].type].name,i+1);
+            prfmsg(MISFIRE,((AliasType_p4_weapons *)&ct_weapons)[(*(AliasType_p4_current *)&ct_current)->tank->weapons[i].type].name,i+1);
             send_to_channel(usrnum);
         }
         clrprf();
@@ -717,9 +718,9 @@ void   advance_incoming(void)
             (*(AliasType_p4_current *)&ct_current)->incoming[slot].countdown-=((AliasType_p4_weapons *)&ct_weapons)[type].speed;
             if((*(AliasType_p4_current *)&ct_current)->incoming[slot].countdown<=0) {
                 if(((*(AliasType_p4_current *)&ct_current)->tank->systems[2].flags&2) && rand()%101<(*(AliasType_p4_deflection *)&ct_ams_intercept_chance)) {
-                    prfmsg(203,((AliasType_p4_weapons *)&ct_weapons)[type].name);
+                    prfmsg(AMSGOTIT,((AliasType_p4_weapons *)&ct_weapons)[type].name);
                     send_to_channel(usrnum);
-                    prfmsg(204,((AliasType_p4_weapons *)&ct_weapons)[type].name);
+                    prfmsg(AMSEMPTY,((AliasType_p4_weapons *)&ct_weapons)[type].name);
                     send_to_channel((*(AliasType_p4_current *)&ct_current)->incoming[slot].target);
                 } else {
                     ((AliasType_p4_weapons *)&ct_weapons)[type].impact(type,(*(AliasType_p4_current *)&ct_current)->incoming[slot].target,
@@ -729,7 +730,7 @@ void   advance_incoming(void)
                 clrprf();
                 (*(AliasType_p4_current *)&ct_current)->incoming[slot].type=0;
             } else {
-                prfmsg(196,((AliasType_p4_weapons *)&ct_weapons)[type].name,(*(AliasType_p4_current *)&ct_current)->incoming[slot].countdown);
+                prfmsg(MISLCLS,((AliasType_p4_weapons *)&ct_weapons)[type].name,(*(AliasType_p4_current *)&ct_current)->incoming[slot].countdown);
                 send_to_channel(usrnum);
             }
         }
@@ -771,7 +772,7 @@ void   advance_outgoing(void)
                 clrprf();
                 (*(AliasType_p4_current *)&ct_current)->outgoing[slot].type=0;
             } else if((*(AliasType_p4_current *)&ct_current)->outgoing[slot].countdown<=5) {
-                prfmsg(197,((AliasType_p4_weapons *)&ct_weapons)[type].name);
+                prfmsg(MISLIMP1,((AliasType_p4_weapons *)&ct_weapons)[type].name);
                 send_to_others_in_province((*(AliasType_p4_current *)&ct_current)->outgoing[slot].prov_row,(*(AliasType_p4_current *)&ct_current)->outgoing[slot].prov_col);
             }
             clrprf();
@@ -831,7 +832,7 @@ void   repair_tank(void)
             (*(AliasType_p4_current *)&ct_current)->tank->systems[i].damage-=rate;
             if((*(AliasType_p4_current *)&ct_current)->tank->systems[i].damage<=0) {
                 (*(AliasType_p4_current *)&ct_current)->tank->systems[i].damage=0;
-                prfmsg(160,((AliasType_p4_systems *)&ct_cloak)[(*(AliasType_p4_current *)&ct_current)->tank->systems[i].type].name);
+                prfmsg(DCRMINOR,((AliasType_p4_systems *)&ct_cloak)[(*(AliasType_p4_current *)&ct_current)->tank->systems[i].type].name);
                 send_to_channel(usrnum);
             }
         }
@@ -841,7 +842,7 @@ void   repair_tank(void)
             (*(AliasType_p4_current *)&ct_current)->tank->weapons[i].damage-=rate;
             if((*(AliasType_p4_current *)&ct_current)->tank->weapons[i].damage<=0) {
                 (*(AliasType_p4_current *)&ct_current)->tank->weapons[i].damage=0;
-                prfmsg(160,((AliasType_p4_weapons *)&ct_weapons)[(*(AliasType_p4_current *)&ct_current)->tank->weapons[i].type].name);
+                prfmsg(DCRMINOR,((AliasType_p4_weapons *)&ct_weapons)[(*(AliasType_p4_current *)&ct_current)->tank->weapons[i].type].name);
                 send_to_channel(usrnum);
             }
         }
@@ -850,7 +851,7 @@ void   repair_tank(void)
         (*(AliasType_p4_current *)&ct_current)->tank->chassis_damage-=rate;
         if((*(AliasType_p4_current *)&ct_current)->tank->chassis_damage<=0) {
             (*(AliasType_p4_current *)&ct_current)->tank->chassis_damage=0;
-            prfmsg(160,((AliasType_p4_engines *)&armors)[(*(AliasType_p4_current *)&ct_current)->tank->chassis].name);
+            prfmsg(DCRMINOR,((AliasType_p4_engines *)&armors)[(*(AliasType_p4_current *)&ct_current)->tank->chassis].name);
             send_to_channel(usrnum);
         }
     }
@@ -858,7 +859,7 @@ void   repair_tank(void)
         (*(AliasType_p4_current *)&ct_current)->tank->fire_control_damage-=rate;
         if((*(AliasType_p4_current *)&ct_current)->tank->fire_control_damage<=0) {
             (*(AliasType_p4_current *)&ct_current)->tank->fire_control_damage=0;
-            prfmsg(160,((AliasType_p4_drives *)&ct_skills)[(*(AliasType_p4_current *)&ct_current)->tank->fire_control].name);
+            prfmsg(DCRMINOR,((AliasType_p4_drives *)&ct_skills)[(*(AliasType_p4_current *)&ct_current)->tank->fire_control].name);
             send_to_channel(usrnum);
         }
     }
@@ -866,7 +867,7 @@ void   repair_tank(void)
         (*(AliasType_p4_current *)&ct_current)->tank->damage-=rate;
         if((*(AliasType_p4_current *)&ct_current)->tank->damage<=0) {
             (*(AliasType_p4_current *)&ct_current)->tank->damage=0;
-            prfmsg(160,p4_armor_name);
+            prfmsg(DCRMINOR,p4_armor_name);
             send_to_channel(usrnum);
         }
     }
@@ -879,8 +880,8 @@ void   repair_tank(void)
                     if((*(AliasType_p4_current *)&ct_current)->tank->weapons[i].ammo>=((AliasType_p4_weapons *)&ct_weapons)[equipment_type].max_ammo) {
                         (*(AliasType_p4_current *)&ct_current)->tank->weapons[i].ammo=((AliasType_p4_weapons *)&ct_weapons)[equipment_type].max_ammo;
                         if(((AliasType_p4_weapons *)&ct_weapons)[equipment_type].flags&2)
-                        prfmsg(170,((AliasType_p4_weapons *)&ct_weapons)[equipment_type].name);
-                        else prfmsg(171,((AliasType_p4_weapons *)&ct_weapons)[equipment_type].name);
+                        prfmsg(REPLOADA,((AliasType_p4_weapons *)&ct_weapons)[equipment_type].name);
+                        else prfmsg(LOADNOTN,((AliasType_p4_weapons *)&ct_weapons)[equipment_type].name);
                     }
                 }
             }
@@ -913,19 +914,19 @@ void   run_antimissile(void)
 
     if(((*(AliasType_p4_current *)&ct_current)->tank->systems[2].flags&2) &&
        --(*(AliasType_p4_current *)&ct_current)->tank->systems[2].load_timer<=0) {
-        prfmsg(205);
+        prfmsg(AMSCRITL);
         send_to_channel(usrnum);
         (*(AliasType_p4_current *)&ct_current)->tank->systems[2].flags &= ~2;
         (*(AliasType_p4_current *)&ct_current)->tank->systems[2].load_timer=0;
     }
     if((*(AliasType_p4_current *)&ct_current)->tank->systems[2].flags&2) {
         if(++(*(AliasType_p4_current *)&ct_current)->tank->systems[2].ammo>=30) {
-            prfmsg(207);
+            prfmsg(AMS2HOT);
             send_to_channel(usrnum);
             (*(AliasType_p4_current *)&ct_current)->tank->systems[2].flags &= ~2;
             (*(AliasType_p4_current *)&ct_current)->tank->systems[2].ammo+=10;
         } else if((*(AliasType_p4_current *)&ct_current)->tank->systems[2].ammo==28) {
-            prfmsg(206);
+            prfmsg(AMSOVHET);
             send_to_channel(usrnum);
         }
     } else if((*(AliasType_p4_current *)&ct_current)->tank->systems[2].ammo>0)
@@ -1163,15 +1164,15 @@ void   run_hologram(void)
             (*(AliasType_p05_current *)&ct_current)->tank->systems.phase.flags &= ~2;
             (*(AliasType_p05_current *)&ct_current)->tank->systems.phase.flags |= 8;
             (*(AliasType_p05_current *)&ct_current)->tank->systems.phase.recovery_ticks = (*(AliasType_p05_timing *)&ct_cloak).recovery_ticks;
-            prfmsg(128);
-            prfmsg(127);
+            prfmsg(HOLORDY);
+            prfmsg(HOLOSPNT);
             send_to_channel(usrnum);
         }
     } else if ((*(AliasType_p05_current *)&ct_current)->tank->systems.phase.flags & 8) {
         if (--(*(AliasType_p05_current *)&ct_current)->tank->systems.phase.recovery_ticks <= 0) {
             (*(AliasType_p05_current *)&ct_current)->tank->systems.phase.flags &= ~8;
             (*(AliasType_p05_current *)&ct_current)->tank->systems.phase.phase_ticks = (*(AliasType_p05_timing *)&ct_cloak).phase_ticks;
-            prfmsg(129);
+            prfmsg(TARGIDIR);
             send_to_channel(usrnum);
         }
     }
@@ -1190,11 +1191,11 @@ void   count_down_self_destruct(void)
     typedef P05User  * AliasType_p05_current;
 
     if (--(*(AliasType_p05_current *)&ct_current)->self_destruct == 0) {
-        prfmsg(94);
+        prfmsg(SELFSTOP);
         send_to_channel(usrnum);
         destroy_tank((*(AliasType_p05_current *)&ct_current));
     } else {
-        prfmsg(93, (*(AliasType_p05_current *)&ct_current)->self_destruct);
+        prfmsg(SELFNOW, (*(AliasType_p05_current *)&ct_current)->self_destruct);
         send_to_channel(usrnum);
     }
 }
@@ -1382,9 +1383,9 @@ void   ground_forces_fire(void)
     damage = rand() % damage + 1;
     if ((*(AliasType_p05_current *)&ct_current)->province->orders & 2) {
         damage = damage / 2;
-        prfmsg(239, damage);
+        prfmsg(ATKKILLD, damage);
     } else {
-        prfmsg(238, damage);
+        prfmsg(ATKDMG2, damage);
     }
     outprf(usrnum);
     (*(AliasType_p05_current *)&ct_current)->tank->damage = (*(AliasType_p05_current *)&ct_current)->tank->damage + damage;
@@ -1466,7 +1467,7 @@ P05Command  *   find_command(char  *text, P05Command  *table, int count);
 void   game_input(void)
 {
     char  *text;
-    if (margc == 0) { prfmsg(318); outprf(usrnum); return; }
+    if (margc == 0) { prfmsg(HELPCMDS); outprf(usrnum); return; }
     {
         text = p05_argv[0];
         while (*text) {
@@ -1475,19 +1476,19 @@ void   game_input(void)
         }
         if ((p05_command = find_command(p05_argv[0], p05_commands, 52)) != 0) {
             if (p05_command->key_required && !hasmkey(3)) {
-                prfmsg(308);
+                prfmsg(SYSONLY);
                 outprf(usrnum);
             } else if (p05_command->privilege_required && !(p05_session->flags & 0x48L)) {
-                prfmsg(309);
+                prfmsg(GAMEEXIT);
                 outprf(usrnum);
             } else if ((p05_users[usrnum].tank->flags & 1) && !p05_command->allowed_status) {
-                prfmsg(316);
+                prfmsg(WHO1);
                 outprf(usrnum);
             } else {
                 p05_command->handler();
             }
         } else {
-            prfmsg(318);
+            prfmsg(HELPCMDS);
             outprf(usrnum);
         }
     }
@@ -1504,7 +1505,7 @@ void   game_input(void);
 void   cmd_help(void)
 {
     int i;
-    if (margc != 2) prfmsg(319);
+    if (margc != 2) prfmsg(HELPTOPS);
     else {
         for (i = 0; i < 113; ++i) {
             if (has_prefix(p05_argv[1], p05_help[i].name)) {
@@ -1516,7 +1517,7 @@ void   cmd_help(void)
             }
         }
         if (i > 113)
-            prfmsg(319);
+            prfmsg(HELPTOPS);
     }
     outprf(usrnum);
 }
@@ -1532,7 +1533,7 @@ void   cmd_help(void);
 void   cmd_quit(void)
 {
     if (p05_current->combat_timer > 0) {
-        prfmsg(311);
+        prfmsg(INFCTHUP);
     } else {
         p05_session->crdrat = p05_module;
         setbtv(p05_tank_db);
@@ -1542,7 +1543,7 @@ void   cmd_quit(void)
         p05_current->flags &= ~16;
         p05_current->flags &= ~32;
         p05_session->substt = 1;
-        prfmsg(45);
+        prfmsg(INTRO);
         btupmt(usrnum, 0);
     }
     outprf(usrnum);
@@ -1561,16 +1562,16 @@ void   cmd_top(void)
     P05Account account;
     int count = 0;
     setbtv(p05_account_db);
-    prfmsg(51);
+    prfmsg(TOP1);
     if (qrybtv(0, 1, 63)) {
         do {
             gabbtv(&account, absbtv(), 1);
             if (account.score == 0L)
                 break;
             if (account.flags & 1)
-                prfmsg(53, &account, account.kills, format_number(account.score), account.nation);
+                prfmsg(ENTRGAME, &account, account.kills, format_number(account.score), account.nation);
             else
-                prfmsg(52, &account, account.kills, format_number(account.score), account.nation);
+                prfmsg(TOP2, &account, account.kills, format_number(account.score), account.nation);
             if (++count >= p05_list_limit)
                 break;
         } while (qnpbtv(57));
@@ -1589,13 +1590,13 @@ void   cmd_top(void);
 void   cmd_name(void)
 {
     register P05User **current = &p05_current;
-    if (margc < 3) { prfmsg(364); }
+    if (margc < 3) { prfmsg(HELPSELF); }
     else {
         if (sameto(p05_argv[1], p05_word_tank)) {
             rstrin();
             strncpy((*current)->tank->name, p05_argv[2], 29);
             (*current)->tank->name[29] = 0;
-            prfmsg(80, (*current)->tank->name);
+            prfmsg(NAMED2, (*current)->tank->name);
         } else if (sameto(p05_argv[1], p05_word_map)) {
             setbtv(p05_map_db);
             p05_key[0] = (*current)->tank->prov_row;
@@ -1605,10 +1606,10 @@ void   cmd_name(void)
                     rstrin();
                     strncpy((char  *)(*current)->province + 34, p05_argv[2], 29);
                     *((char  *)(*current)->province + 63) = 0;
-                    prfmsg(81, (char  *)(*current)->province + 34);
+                    prfmsg(NAMED3, (char  *)(*current)->province + 34);
                     updbtv((*current)->province);
                 } else {
-                    prfmsg(254);
+                    prfmsg(BUILALR1);
                 }
             }
         } else if (sameto(p05_argv[1], p05_word_account)) {
@@ -1617,7 +1618,7 @@ void   cmd_name(void)
             (*current)->account->nation[29] = 0;
             prfmsg(82, (*current)->account->nation);
         } else {
-            prfmsg(364);
+            prfmsg(HELPSELF);
         }
     }
     outprf(usrnum);
@@ -1637,35 +1638,35 @@ void   cmd_give(void)
     P05User  *recipient;
     long amount;
     if (margc != 3) {
-        prfmsg(339); outprf(usrnum); return;
+        prfmsg(HELPBANK); outprf(usrnum); return;
     } else if (!strncmp(p05_argv[2], p05_owner, 30)) {
-        prfmsg(209); outprf(usrnum); return;
+        prfmsg(GIVENONL); outprf(usrnum); return;
     } else if (_ctype[(unsigned char)p05_argv[1][0] + 1] & 12) {
-        prfmsg(339); outprf(usrnum); return;
+        prfmsg(HELPBANK); outprf(usrnum); return;
     } else {
         amount = atol(p05_argv[1]);
         if (amount < 0L) {
-            prfmsg(339); outprf(usrnum); return;
+            prfmsg(HELPBANK); outprf(usrnum); return;
         } else if (p05_current->account->cash < amount) {
-            prfmsg(214); outprf(usrnum); return;
+            prfmsg(GAVE1); outprf(usrnum); return;
         } else if (p05_current->account->cash < p05_transfer_minimum) {
-            prfmsg(213, l2as(p05_transfer_minimum)); outprf(usrnum); return;
+            prfmsg(GIVENEN, l2as(p05_transfer_minimum)); outprf(usrnum); return;
         } else {
             rstrin();
             if (!(found = find_online_user(p05_argv[2]))) {
-                prfmsg(211, p05_argv[2]); outprf(usrnum); return;
+                prfmsg(AMBIGUS, p05_argv[2]); outprf(usrnum); return;
             } else if (found != 1) {
-                prfmsg(212, p05_argv[2]); outprf(usrnum); return;
+                prfmsg(GIVEMINB, p05_argv[2]); outprf(usrnum); return;
             } else {
                 recipient = p05_users + p05_other;
                 if (recipient->flags & 1) {
                     p05_current->account->cash -= amount;
                     recipient->account->cash += amount;
-                    prfmsg(216, l2as(amount), p05_current->account);
+                    prfmsg(ATKNOTU, l2as(amount), p05_current->account);
                     outprf(p05_other);
-                    prfmsg(215, l2as(amount), recipient->account);
+                    prfmsg(GAVE2, l2as(amount), recipient->account);
                 } else {
-                    prfmsg(210, p05_argv[2]);
+                    prfmsg(GIVENTF, p05_argv[2]);
                 }
             }
         }
@@ -1684,24 +1685,24 @@ void   cmd_give(void);
 void   cmd_bank(void)
 {
     long amount;
-    if (margc == 1) { prfmsg(340); }
+    if (margc == 1) { prfmsg(HELPVELO); }
     else {
         if (sameto(p05_argv[1], p05_word_balance)) {
-            prfmsg(84, format_number(p05_current->account->debt), p05_rate,
+            prfmsg(BANKMXB, format_number(p05_current->account->debt), p05_rate,
                 format_number(p05_current->account->total_borrowed), format_number(p05_deposit_rate));
         } else if (sameto(p05_argv[1], p05_word_deposit)) {
             if (margc == 3 && (_ctype[(unsigned char)p05_argv[2][0] + 1] & 2)) {
                 amount = atol(p05_argv[2]);
                 bank_borrow(amount);
             } else {
-                prfmsg(340);
+                prfmsg(HELPVELO);
             }
         } else if (sameto(p05_argv[1], p05_word_withdraw)) {
             if (margc == 3 && (_ctype[(unsigned char)p05_argv[2][0] + 1] & 2)) {
                 amount = atol(p05_argv[2]); bank_repay(amount);
-            } else prfmsg(340);
+            } else prfmsg(HELPVELO);
         } else {
-            prfmsg(340);
+            prfmsg(HELPVELO);
         }
     }
     outprf(usrnum);
@@ -1718,16 +1719,16 @@ void   cmd_bank(void);
 void   bank_borrow(long amount)
 {
     if (amount <= 0L) {
-        prfmsg(340);
+        prfmsg(HELPVELO);
     } else if (amount > p05_deposit_limit) {
-        prfmsg(85, format_number(p05_deposit_limit));
+        prfmsg(BANKTTB, format_number(p05_deposit_limit));
     } else if (p05_current->account->total_borrowed >= p05_bank_limit) {
-        prfmsg(86, format_number(p05_bank_limit));
+        prfmsg(BANKBRWD, format_number(p05_bank_limit));
     } else {
         p05_current->account->cash += amount;
         p05_current->account->debt += amount;
         p05_current->account->total_borrowed += amount;
-        prfmsg(87, format_number(p05_current->account->debt));
+        prfmsg(BANKPAID, format_number(p05_current->account->debt));
     }
 }
 #else
@@ -1742,15 +1743,15 @@ void   bank_borrow(long amount);
 void   bank_repay(long amount)
 {
     if (amount <= 0L) {
-        prfmsg(340);
+        prfmsg(HELPVELO);
     } else if (p05_current->account->cash < amount) {
-        prfmsg(89);
+        prfmsg(BANKUOWE);
     } else {
         p05_current->account->debt -= amount;
         p05_current->account->cash -= amount;
         if (p05_current->account->debt < 0L)
             p05_current->account->debt = 0L;
-        prfmsg(88, format_number(amount), format_number(p05_current->account->debt));
+        prfmsg(BANKNOTE, format_number(amount), format_number(p05_current->account->debt));
     }
 }
 #else
@@ -1768,15 +1769,15 @@ void   cmd_report(void)
         if (sameto(p05_argv[1], p05_word_list)) {
             list_provinces(p05_owner);
         } else if (sameto(p05_argv[1], p05_word_account)) {
-            prfmsg(83, p05_current->account->nation,
+            prfmsg(BANKACCT, p05_current->account->nation,
                 format_number(p05_current->account->score),
                 format_number(p05_current->account->cash), p05_current->account->kills,
                 (p05_current->account->flags & 1) ? p05_word_active : p05_word_inactive);
         } else {
-            prfmsg(371);
+            prfmsg(HELPBUIL);
         }
     } else {
-        prfmsg(371);
+        prfmsg(HELPBUIL);
     }
     outprf(usrnum);
 }
@@ -1796,20 +1797,20 @@ void   list_provinces(char  *owner)
     P05Record record;
     setbtv(p05_map_db);
     stzcpy(record.owner, owner, 30);
-    prfmsg(264, owner);
+    prfmsg(PVLDTL, owner);
     if (qrybtv(record.owner, 1, 55)) {
         do {
             gabbtv(&record, absbtv(), 1);
             if (!sameas(owner, record.owner))
                 break;
-            prfmsg(265, record.row, record.col, format_number(record.population), format_number(record.troops),
+            prfmsg(PVLNONE, record.row, record.col, format_number(record.population), format_number(record.troops),
                 record.name, record.nukes);
             total_score += record.population;
             total_cash += record.troops;
         } while (qnpbtv(56));
-        prfmsg(267, format_number(total_score), format_number(total_cash));
+        prfmsg(STKORCUS, format_number(total_score), format_number(total_cash));
     } else {
-        prfmsg(266);
+        prfmsg(PVLFOOT);
     }
 }
 #else
@@ -1826,26 +1827,26 @@ void   cmd_self_destruct(void)
     int distance;
     P05User  *user;
     int i;
-    if (margc != 2) { prfmsg(365); send_to_channel(usrnum); return; }
+    if (margc != 2) { prfmsg(HELPWHO); send_to_channel(usrnum); return; }
     {
         if (sameas(p05_argv[1], p05_word_enable)) {
             for (i = 0, user = p05_users; i < nterms; ++i, ++user) {
                 if (user->flags & 1) {
                     distance = tank_distance(p05_current->tank, user->tank);
                     if (distance < 10 && i != usrnum) {
-                        prfmsg(92);
+                        prfmsg(SELFTICK);
                         outprf(i);
                     }
                 }
             }
             clrprf();
             p05_current->self_destruct = 10;
-            prfmsg(91, p05_current->self_destruct);
+            prfmsg(SELFOST, p05_current->self_destruct);
         } else if (sameas(p05_argv[1], p05_word_disable)) {
             p05_current->self_destruct = 0;
-            prfmsg(95);
+            prfmsg(SCANECMU);
         } else {
-            prfmsg(365);
+            prfmsg(HELPWHO);
         }
     
         send_to_channel(usrnum);
@@ -1866,24 +1867,24 @@ void   cmd_send(void)
 {
     int i;
     if (margc == 1) {
-        prfmsg(336); send_to_channel(usrnum); return;
+        prfmsg(HELPENCR); send_to_channel(usrnum); return;
     } else if (tolower((unsigned char)p05_argv[1][0]) == 'x') {
         rstrin();
-        prfmsg(107, p05_current->tank->name, p05_argv[2]);
+        prfmsg(SENTX, p05_current->tank->name, p05_argv[2]);
         for (i = 0; i < nterms; ++i)
             if (i != p05_channel && (p05_users[i].flags & 1) && p05_users[i].encrypt_key == p05_users[usrnum].encrypt_key)
                 outprf(i);
         clrprf();
-        prfmsg(108);
+        prfmsg(ENCRCUR);
     } else {
         p05_current->flags &= ~8;
         rstrin();
-        prfmsg(105, p05_current->tank->name, p05_argv[1]);
+        prfmsg(SENT, p05_current->tank->name, p05_argv[1]);
         for (i = 0; i < nterms; ++i)
             if (i != p05_channel && (p05_users[i].flags & 1) && !(p05_users[i].flags & 8))
                 outprf(i);
         clrprf();
-        prfmsg(106);
+        prfmsg(SENDX);
     }
     send_to_channel(usrnum);
 }
@@ -1899,18 +1900,18 @@ void   cmd_send(void);
 void   cmd_encrypt(void)
 {
     if (margc == 1) {
-        prfmsg(109, p05_current->encrypt_key);
+        prfmsg(ENCRNEW, p05_current->encrypt_key);
     
         send_to_channel(usrnum);
         return;
     } else if (margc != 2 || (_ctype[(unsigned char)p05_argv[1][0] + 1] & 12)) {
-        prfmsg(337);
+        prfmsg(HELPSILE);
     
         send_to_channel(usrnum);
         return;
     } else {
         p05_current->encrypt_key = atol(p05_argv[1]);
-        prfmsg(110, p05_current->encrypt_key);
+        prfmsg(SILENT, p05_current->encrypt_key);
     
         send_to_channel(usrnum);
         return;
@@ -1929,7 +1930,7 @@ void   cmd_encrypt(void);
 void   cmd_silence(void)
 {
     p05_current->flags |= 8;
-    prfmsg(111);
+    prfmsg(DISPAFV);
     send_to_channel(usrnum);
 }
 #else
@@ -1945,7 +1946,7 @@ void   cmd_who(void)
 {
     register int i;
     if (margc != 1) {
-        prfmsg(366);
+        prfmsg(HELPREPA);
     
         send_to_channel(usrnum);
         return;
@@ -1953,7 +1954,7 @@ void   cmd_who(void)
         for (i = 0; i < nterms; ++i) {
 
             if (p05_users[i].flags & 1)
-                prfmsg(317, p05_users[i].account,
+                prfmsg(FORHELP, p05_users[i].account,
                     p05_users[i].account->nation[0] == 0 ? "unknown allegiance" : p05_users[i].account->nation);
         }
     

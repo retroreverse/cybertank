@@ -1,5 +1,6 @@
 /* NT-only local message record, recovered from 0x4032c4. */
 #include "common.h"
+#include "INFCTMSG.H"
 typedef struct {
     char /* +0x00 */ header[16]; short /* +0x10 */ kind;
     char /* +0x12 */ recipient[256], /* +0x112 */ sender[256], /* +0x212 */ subject[51], /* +0x245 */ body[91];
@@ -14,7 +15,7 @@ void send_nation_report(void)
 {
     NtMessage message;
     clrprf();
-    prfmsg(306);
+    prfmsg(GETASHIP);
     memset(&message,0,0x2a0);
     message.kind=0;
     strcpy(message.sender,nt_sender);

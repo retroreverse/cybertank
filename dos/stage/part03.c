@@ -47,6 +47,7 @@ extern int far usrnum;
 #include <stdlib.h>
 #include <ctype.h>
 #include <math.h>
+#include "../INFCTMSG.H"
 
 extern char far *far margv[];
 
@@ -260,11 +261,11 @@ int far _loadds zone_distance(int x1,int y1,int x2,int y2)
 /* NE 0004:1031, 133 bytes. */
 int far _loadds can_buy_system(int weapon)
 {
-    if (weapon>=5 || weapon<0) { prfmsg(269,5); return 0; }
+    if (weapon>=5 || weapon<0) { prfmsg(INVNUM,5); return 0; }
     if (system_types[weapon].price>current_session->account->cash) {
-        prfmsg(270); return 0;
+        prfmsg(NOTENUF); return 0;
     }
-    if (current_session->tank->systems[weapon].flags&1) { prfmsg(275); return 0; }
+    if (current_session->tank->systems[weapon].flags&1) { prfmsg(DEFALRDY); return 0; }
     return 1;
 }
 /* NE 0004:10b6, 193 bytes. */
@@ -297,9 +298,9 @@ void far _loadds shop_fire_control(void)
 /* NE 0004:1267, 97 bytes. */
 int far _loadds can_buy_fire_control(int armor)
 {
-    if (armor>=5 || armor<0) {prfmsg(269,5);return 0;}
+    if (armor>=5 || armor<0) {prfmsg(INVNUM,5);return 0;}
     if (fire_control_types[armor].price>current_session->account->cash) {
-        prfmsg(270);return 0;
+        prfmsg(NOTENUF);return 0;
     }
     return 1;
 }
@@ -315,9 +316,9 @@ void far _loadds shop_tank_name(void)
     rstrin();
     strncpy(current_session->tank->name,margv[0],29);
     save_new_tank();
-    prfmsg(303);
+    prfmsg(THANKYOU);
     usrptr->substt=1;
-    prfmsg(44);
+    prfmsg(SHRTMENU);
 }
 /* NE 0004:1362, 346 bytes. */
 void far _loadds save_new_tank(void)
@@ -405,6 +406,6 @@ void far _loadds shop_prompt(void)
 {
     if (usrptr->substt>=0x115 && usrptr->substt<=0x120)
         prfmsg(usrptr->substt+1);
-    prfmsg(268,format_number(current_session->account->cash));
+    prfmsg(CUSTPMT,format_number(current_session->account->cash));
 }
 #endif
