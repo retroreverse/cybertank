@@ -189,7 +189,6 @@ void   devastate_zone(int sx,int sy,int row,int column);
 
 #ifdef CT_BUILD_missile_impact
 /* Missile impact.
- * Original address: 0x00403F62.
  */
 void   missile_impact(int item,int owner,int sx,int sy,int row,int column)
 {
@@ -222,7 +221,6 @@ void   missile_impact(int item,int owner,int sx,int sy,int row,int column);
 
 #ifdef CT_BUILD_nuclear_impact
 /* Nuclear impact.
- * Original address: 0x004040F1.
  */
 void   nuclear_impact(int item,int owner,int sx,int sy,int row,int column)
 {
@@ -258,7 +256,6 @@ void   nuclear_impact(int item,int owner,int sx,int sy,int row,int column);
 
 #ifdef CT_BUILD_devastate_zone
 /* Devastate zone.
- * Original address: 0x004042AC.
  */
 void   devastate_zone(int sx,int sy,int row,int column)
 {
@@ -288,7 +285,6 @@ void   devastate_zone(int sx,int sy,int row,int column);
 #endif
 #ifdef CT_BUILD_launch_antiradar
 /* Launch antiradar.
- * Original address: 0x00404414.
  */
 void   launch_antiradar(void)
 {
@@ -324,7 +320,6 @@ void   launch_antiradar(void);
 #endif
 #ifdef CT_BUILD_attack_resources
 /* Attack resources.
- * Original address: 0x00404B06.
  */
 void   attack_resources(void)
 {
@@ -362,7 +357,6 @@ void   attack_resources(void);
 #endif
 #ifdef CT_BUILD_attack_troops
 /* Attack troops.
- * Original address: 0x0040456F.
  */
 void   attack_troops(void)
 {
@@ -579,7 +573,6 @@ void   install_weapon(int,int);
 /* NE 0005:0000, 52 bytes. */
 #ifdef CT_BUILD_has_prefix
 /* Has prefix.
- * Original address: 0x00406260.
  */
 int   has_prefix(char  *prefix, char  *text)
 {
@@ -591,7 +584,6 @@ int   has_prefix(char  *prefix, char  *text);
 /* NE 0005:0034, 65 bytes. */
 #ifdef CT_BUILD_send_to_all
 /* Send the buffered output to everyone in the game.
- * Original address: 0x00406285.
  */
 void   send_to_all(void)
 {
@@ -606,7 +598,6 @@ void   send_to_all(void);
 /* NE 0005:0075, 77 bytes. */
 #ifdef CT_BUILD_send_to_others
 /* Send the buffered output to the other players.
- * Original address: 0x004062B3.
  */
 void   send_to_others(void)
 {
@@ -621,7 +612,6 @@ void   send_to_others(void);
 /* NE 0005:00c2, 69 bytes. */
 #ifdef CT_BUILD_send_to_channel
 /* Send to channel.
- * Original address: 0x004062E9.
  */
 void   send_to_channel(int channel)
 {
@@ -635,7 +625,6 @@ void   send_to_channel(int channel);
 /* NE 0005:0107, 114 bytes. */
 #ifdef CT_BUILD_send_to_user
 /* Send to user.
- * Original address: 0x0040631B.
  */
 void   send_to_user(char  *name)
 {
@@ -651,7 +640,6 @@ void   send_to_user(char  *name);
 #endif
 /* NE 0005:0179, 149 bytes. */
 /* Send to province.
- * Original address: 0x0040636F.
  */
 void send_to_province(int x, int y)
 {
@@ -665,7 +653,6 @@ void send_to_province(int x, int y)
 }
 /* NE 0005:020e, 161 bytes. */
 /* Send to others in province.
- * Original address: 0x004063E4.
  */
 void send_to_others_in_province(int x, int y)
 {
@@ -679,7 +666,6 @@ void send_to_others_in_province(int x, int y)
 }
 /* NE 0005:02af, 370 bytes. */
 /* Find online user.
- * Original address: 0x00406463.
  */
 int find_online_user(char *name)
 {
@@ -702,7 +688,6 @@ int find_online_user(char *name)
 }
 /* NE 0005:0421, 231 bytes. */
 /* Format number.
- * Original address: 0x00406551.
  */
 char *format_number(long value)
 {
@@ -727,7 +712,6 @@ char *format_number(long value)
 }
 /* NE 0005:0508, 191 bytes. */
 /* Find session by letter.
- * Original address: 0x00406606.
  */
 int find_session_by_letter(char *letter)
 {
@@ -745,7 +729,6 @@ int find_session_by_letter(char *letter)
 /* NE 0005:05c7, 103 bytes. */
 #ifdef CT_BUILD_count_hunters
 /* Count hunters.
- * Original address: 0x00406677.
  */
 int   count_hunters(int team)
 {
@@ -761,7 +744,6 @@ int   count_hunters(int team);
 /* NE 0005:062e, 122 bytes. */
 #ifdef CT_BUILD_tank_distance
 /* Tank distance.
- * Original address: 0x004066C2.
  */
 int   tank_distance(P3Tank  *a, P3Tank  *b)
 {
@@ -776,7 +758,6 @@ int   tank_distance(P3Tank  *a, P3Tank  *b);
 /* NE 0005:06a8, 134 bytes. */
 #ifdef CT_BUILD_zone_distance
 /* Zone distance.
- * Original address: 0x00406737.
  */
 int   zone_distance(int x1,int y1,int x2,int y2)
 {
@@ -827,7 +808,6 @@ void   shop_prompt(void);
 #undef usrptr
 #define p3_usrptr usrptr
 /* Dispatch the current tank outfitting prompt.
- * Original address: 0x00404D1C.
  */
 void   shop_input(void)
 {
@@ -874,7 +854,6 @@ void   shop_input(void)
 #undef usrptr
 #define p3_usrptr usrptr
 /* Start outfitting a tank.
- * Original address: 0x00404E3A.
  */
 void   shop_start(void)
 {
@@ -919,7 +898,6 @@ void   shop_start(void)
 #undef usrptr
 #define p3_usrptr usrptr
 /* Choose a stock tank model or a custom build.
- * Original address: 0x00404F66.
  */
 void   shop_model(void)
 {
@@ -978,7 +956,6 @@ void   shop_model(void)
 #undef usrptr
 #define p3_usrptr usrptr
 /* Choose the hull for this tank.
- * Original address: 0x004051C9.
  */
 void   shop_hull(void)
 {
@@ -1013,7 +990,6 @@ void   shop_hull(void)
 #undef usrptr
 #define p3_usrptr usrptr
 /* Can buy hull.
- * Original address: 0x00405292.
  */
 int   can_buy_hull(int item)
 {
@@ -1040,7 +1016,6 @@ int   can_buy_hull(int item)
 #undef usrptr
 #define p3_usrptr usrptr
 /* Install hull.
- * Original address: 0x004052E4.
  */
 void   install_hull(int item)
 {
@@ -1066,7 +1041,6 @@ void   install_hull(int item)
 #undef usrptr
 #define p3_usrptr usrptr
 /* Choose the armor for this hull.
- * Original address: 0x0040533B.
  */
 void   shop_armor(void)
 {
@@ -1102,7 +1076,6 @@ void   shop_armor(void)
 #undef usrptr
 #define p3_usrptr usrptr
 /* Can buy armor.
- * Original address: 0x00405404.
  */
 int   can_buy_armor(int item)
 {
@@ -1130,7 +1103,6 @@ int   can_buy_armor(int item)
 #undef usrptr
 #define p3_usrptr usrptr
 /* Install armor.
- * Original address: 0x00405456.
  */
 void   install_armor(int item)
 {
@@ -1156,7 +1128,6 @@ void   install_armor(int item)
 #undef usrptr
 #define p3_usrptr usrptr
 /* Choose the chassis for this tank.
- * Original address: 0x0040549B.
  */
 void   shop_chassis(void)
 {
@@ -1192,7 +1163,6 @@ void   shop_chassis(void)
 #undef usrptr
 #define p3_usrptr usrptr
 /* Can buy chassis.
- * Original address: 0x00405569.
  */
 int   can_buy_chassis(int item)
 {
@@ -1224,7 +1194,6 @@ int   can_buy_chassis(int item)
 #undef usrptr
 #define p3_usrptr usrptr
 /* Install chassis.
- * Original address: 0x00405623.
  */
 void   install_chassis(int item)
 {
@@ -1250,7 +1219,6 @@ void   install_chassis(int item)
 #undef usrptr
 #define p3_usrptr usrptr
 /* Choose a weapon and its bank.
- * Original address: 0x00405685.
  */
 void   shop_weapon(void)
 {
@@ -1290,7 +1258,6 @@ void   shop_weapon(void)
 #undef usrptr
 #define p3_usrptr usrptr
 /* Can buy weapon.
- * Original address: 0x004057BD.
  */
 int   can_buy_weapon(int item)
 {
@@ -1324,7 +1291,6 @@ int   can_buy_weapon(int item)
 #undef usrptr
 #define p3_usrptr usrptr
 /* Install weapon.
- * Original address: 0x00405862.
  */
 void   install_weapon(register int item, int slot)
 {
@@ -1359,7 +1325,6 @@ extern char nt_pool_410334[];
 #define empty_format (nt_pool_410334 + 718)
 #define newline (nt_pool_410334 + 541)
 /* List the weapons fitted to this hull.
- * Original address: 0x0040591A.
  */
 void   show_weapon_banks(void)
 {
@@ -1393,7 +1358,6 @@ void   show_weapon_banks(void)
 #undef usrptr
 #define p3_usrptr usrptr
 /* Choose a defense system.
- * Original address: 0x004059A0.
  */
 void   shop_system(void)
 {
@@ -1440,7 +1404,6 @@ void   shop_system(void)
 #define PART03_SEGMENT 5
 #define p3_usrptr usrptr
 /* Can buy system.
- * Original address: 0x00405AEE.
  */
 int   can_buy_system(int weapon)
 {
@@ -1470,7 +1433,6 @@ int   can_buy_system(int weapon)
 #define PART03_SEGMENT 5
 #define p3_usrptr usrptr
 /* Install system.
- * Original address: 0x00405B68.
  */
 void   install_system(int weapon)
 {
@@ -1501,7 +1463,6 @@ void   install_system(int weapon)
 #define PART03_SEGMENT 5
 #define p3_usrptr usrptr
 /* Choose the fire control equipment.
- * Original address: 0x00405C24.
  */
 void   shop_fire_control(void)
 {
@@ -1539,7 +1500,6 @@ void   shop_fire_control(void)
 #define PART03_SEGMENT 5
 #define p3_usrptr usrptr
 /* Can buy fire control.
- * Original address: 0x00405CEE.
  */
 int   can_buy_fire_control(int armor)
 {
@@ -1568,7 +1528,6 @@ int   can_buy_fire_control(int armor)
 #define PART03_SEGMENT 5
 #define p3_usrptr usrptr
 /* Install fire control.
- * Original address: 0x00405D40.
  */
 void   install_fire_control(int armor)
 {
@@ -1594,7 +1553,6 @@ void   install_fire_control(int armor)
 #define PART03_SEGMENT 5
 #define p3_usrptr usrptr
 /* Read the new tank name.
- * Original address: 0x00405D6C.
  */
 void   shop_tank_name(void)
 {
@@ -1624,7 +1582,6 @@ void   shop_tank_name(void)
 #define PART03_SEGMENT 5
 #define p3_usrptr usrptr
 /* Save the finished tank and charge the account.
- * Original address: 0x00405DB9.
  */
 void   save_new_tank(void)
 {
@@ -1661,7 +1618,6 @@ void   save_new_tank(void)
 #define PART03_SEGMENT 5
 #define p3_usrptr usrptr
 /* Fit out a mechanoid from its model.
- * Original address: 0x00405E8E.
  */
 void   create_mechanoid(int channel)
 {
@@ -1743,7 +1699,6 @@ void   create_mechanoid(int channel)
 #define PART03_SEGMENT 5
 #define p3_usrptr usrptr
 /* Print the current outfitting message.
- * Original address: 0x004061DF.
  */
 void   shop_message(int message,int argument)
 {
@@ -1768,7 +1723,6 @@ void   shop_message(int message,int argument)
 #define PART03_SEGMENT 5
 #define p3_usrptr usrptr
 /* Print the next outfitting prompt.
- * Original address: 0x00406206.
  */
 void   shop_prompt(void)
 {

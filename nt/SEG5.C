@@ -162,7 +162,6 @@ void   install_weapon(int,int);
 /* NE 0005:0000, 52 bytes. */
 #ifdef CT_BUILD_has_prefix
 /* Has prefix.
- * Original address: 0x00406260.
  */
 int   has_prefix(char  *prefix, char  *text)
 {
@@ -174,7 +173,6 @@ int   has_prefix(char  *prefix, char  *text);
 /* NE 0005:0034, 65 bytes. */
 #ifdef CT_BUILD_send_to_all
 /* Send the buffered output to everyone in the game.
- * Original address: 0x00406285.
  */
 void   send_to_all(void)
 {
@@ -191,7 +189,6 @@ void   send_to_all(void);
 /* NE 0005:0075, 77 bytes. */
 #ifdef CT_BUILD_send_to_others
 /* Send the buffered output to the other players.
- * Original address: 0x004062B3.
  */
 void   send_to_others(void)
 {
@@ -208,7 +205,6 @@ void   send_to_others(void);
 /* NE 0005:00c2, 69 bytes. */
 #ifdef CT_BUILD_send_to_channel
 /* Send to channel.
- * Original address: 0x004062E9.
  */
 void   send_to_channel(int channel)
 {
@@ -224,7 +220,6 @@ void   send_to_channel(int channel);
 /* NE 0005:0107, 114 bytes. */
 #ifdef CT_BUILD_send_to_user
 /* Send to user.
- * Original address: 0x0040631B.
  */
 void   send_to_user(char  *name)
 {
@@ -242,7 +237,6 @@ void   send_to_user(char  *name);
 #endif
 /* NE 0005:0179, 149 bytes. */
 /* Send to province.
- * Original address: 0x0040636F.
  */
 void send_to_province(int x, int y)
 {
@@ -258,7 +252,6 @@ void send_to_province(int x, int y)
 }
 /* NE 0005:020e, 161 bytes. */
 /* Send to others in province.
- * Original address: 0x004063E4.
  */
 void send_to_others_in_province(int x, int y)
 {
@@ -274,7 +267,6 @@ void send_to_others_in_province(int x, int y)
 }
 /* NE 0005:02af, 370 bytes. */
 /* Find online user.
- * Original address: 0x00406463.
  */
 int find_online_user(char *name)
 {
@@ -299,7 +291,6 @@ int find_online_user(char *name)
 }
 /* NE 0005:0421, 231 bytes. */
 /* Format number.
- * Original address: 0x00406551.
  */
 char *format_number(long value)
 {
@@ -324,7 +315,6 @@ char *format_number(long value)
 }
 /* NE 0005:0508, 191 bytes. */
 /* Find session by letter.
- * Original address: 0x00406606.
  */
 int find_session_by_letter(char *letter)
 {
@@ -346,7 +336,6 @@ int find_session_by_letter(char *letter)
 /* NE 0005:05c7, 103 bytes. */
 #ifdef CT_BUILD_count_hunters
 /* Count hunters.
- * Original address: 0x00406677.
  */
 int   count_hunters(int team)
 {
@@ -365,7 +354,6 @@ int   count_hunters(int team);
 /* NE 0005:062e, 122 bytes. */
 #ifdef CT_BUILD_tank_distance
 /* Tank distance.
- * Original address: 0x004066C2.
  */
 int   tank_distance(P3Tank  *a, P3Tank  *b)
 {
@@ -382,7 +370,6 @@ int   tank_distance(P3Tank  *a, P3Tank  *b);
 /* NE 0005:06a8, 134 bytes. */
 #ifdef CT_BUILD_zone_distance
 /* Zone distance.
- * Original address: 0x00406737.
  */
 int   zone_distance(int x1,int y1,int x2,int y2)
 {
@@ -395,7 +382,6 @@ int   zone_distance(int x1,int y1,int x2,int y2);
 /* NE 0004:1031, 133 bytes. */
 #ifdef CT_BUILD_can_buy_system
 /* Can buy system.
- * Original address: 0x00405AEE.
  */
 int   can_buy_system(int weapon)
 {
@@ -412,7 +398,6 @@ int   can_buy_system(int weapon);
 /* NE 0004:10b6, 193 bytes. */
 #ifdef CT_BUILD_install_system
 /* Install system.
- * Original address: 0x00405B68.
  */
 void   install_system(int weapon)
 {
@@ -430,7 +415,6 @@ void   install_system(int weapon);
 /* NE 0004:1177, 240 bytes. */
 #ifdef CT_BUILD_shop_fire_control
 /* Choose the fire control equipment.
- * Original address: 0x00405C24.
  */
 void   shop_fire_control(void)
 {
@@ -453,7 +437,6 @@ void   shop_fire_control(void);
 /* NE 0004:1267, 97 bytes. */
 #ifdef CT_BUILD_can_buy_fire_control
 /* Can buy fire control.
- * Original address: 0x00405CEE.
  */
 int   can_buy_fire_control(int armor)
 {
@@ -469,7 +452,6 @@ int   can_buy_fire_control(int armor);
 /* NE 0004:12c8, 54 bytes. */
 #ifdef CT_BUILD_install_fire_control
 /* Install fire control.
- * Original address: 0x00405D40.
  */
 void   install_fire_control(int armor)
 {
@@ -482,7 +464,6 @@ void   install_fire_control(int armor);
 /* NE 0004:12fe, 100 bytes. */
 #ifdef CT_BUILD_shop_tank_name
 /* Read the new tank name.
- * Original address: 0x00405D6C.
  */
 void   shop_tank_name(void)
 {
@@ -499,7 +480,6 @@ void   shop_tank_name(void);
 /* NE 0004:1362, 346 bytes. */
 #ifdef CT_BUILD_save_new_tank
 /* Save the finished tank and charge the account.
- * Original address: 0x00405DB9.
  */
 void   save_new_tank(void)
 {
@@ -521,7 +501,6 @@ void   save_new_tank(void);
 /* NE 0004:14bc, 1278 bytes. */
 #ifdef CT_BUILD_create_mechanoid
 /* Fit out a mechanoid from its model.
- * Original address: 0x00405E8E.
  */
 void   create_mechanoid(int channel)
 {
@@ -588,7 +567,6 @@ void   create_mechanoid(int channel);
 /* NE 0004:19ba, 31 bytes. */
 #ifdef CT_BUILD_shop_message
 /* Print the current outfitting message.
- * Original address: 0x004061DF.
  */
 void   shop_message(int message,int argument)
 {
@@ -602,7 +580,6 @@ void   shop_message(int message,int argument);
 /* NE 0004:19d9, 110 bytes. */
 #ifdef CT_BUILD_shop_prompt
 /* Print the next outfitting prompt.
- * Original address: 0x00406206.
  */
 void   shop_prompt(void)
 {
@@ -787,7 +764,6 @@ void   send_to_channel(int channel);
 /* 0005:072e */
 #ifdef CT_BUILD_tank_bearing
 /* Tank bearing.
- * Original address: 0x0040679C.
  */
 int   tank_bearing(CtPosition  *a,CtPosition  *b)
 {
@@ -806,7 +782,6 @@ int   tank_bearing(CtPosition  *a,CtPosition  *b);
 /* 0005:07a8: signed bearing from the positive vertical axis. */
 #ifdef CT_BUILD_zone_bearing
 /* Signed bearing from the positive vertical axis.
- * Original address: 0x00406811.
  */
 int   zone_bearing(int x1,int y1,int x2,int y2)
 {
@@ -833,7 +808,6 @@ int   zone_bearing(int x1,int y1,int x2,int y2);
 /* 0005:08d2 */
 #ifdef CT_BUILD_heading_name
 /* Heading name.
- * Original address: 0x0040692D.
  */
 char  *   heading_name(int heading)
 {
@@ -859,7 +833,6 @@ char  *   heading_name(int heading);
 /* 0005:0976: round signed degrees to the eight compass headings. */
 #ifdef CT_BUILD_nearest_heading
 /* Round signed degrees to the eight compass headings.
- * Original address: 0x004069A4.
  */
 int   nearest_heading(int angle)
 {
@@ -883,7 +856,6 @@ int   nearest_heading(int angle);
 /* 0005:09d8 */
 #ifdef CT_BUILD_count_buildings
 /* Count buildings.
- * Original address: 0x00406A1A.
  */
 int   count_buildings(int mask)
 {
@@ -901,7 +873,6 @@ int   count_buildings(int mask);
 /* 0005:0a1f */
 #ifdef CT_BUILD_terrain_cover
 /* Look up the cover provided by this terrain.
- * Original address: 0x00406A5F.
  */
 int terrain_cover(CtActor  *actor)
 {
@@ -916,7 +887,6 @@ int terrain_cover(CtActor  *actor);
 /* 0005:0a74 */
 #ifdef CT_BUILD_in_neutral_zone
 /* Test whether this province is the neutral zone.
- * Original address: 0x00406A9A.
  */
 int in_neutral_zone(CtActor  *actor)
 {
@@ -934,7 +904,6 @@ int in_neutral_zone(CtActor  *actor);
 /* 0005:0ac4 */
 #ifdef CT_BUILD_damage_tank
 /* Damage tank.
- * Original address: 0x00406AD8.
  */
 void   damage_tank(P4Actor  *actor,int damage,int attacker)
 {
@@ -971,7 +940,6 @@ void   damage_tank(P4Actor  *actor,int damage,int attacker);
 /* 0005:0c0f */
 #ifdef CT_BUILD_damage_component
 /* Damage component.
- * Original address: 0x00406BFE.
  */
 void   damage_component(P4Actor  *actor,int damage)
 {
@@ -1024,7 +992,6 @@ void   damage_component(P4Actor  *actor,int damage);
 /* 0005:0e8f: award the attacker and retire the destroyed tank. */
 #ifdef CT_BUILD_destroy_tank
 /* Award the attacker and retire the destroyed tank.
- * Original address: 0x00406E6D.
  */
 void   destroy_tank(P4Actor  *actor)
 {
@@ -1098,7 +1065,6 @@ void   destroy_tank(P4Actor  *actor);
 /* 0005:1392 */
 #ifdef CT_BUILD_victory_text
 /* Victory text.
- * Original address: 0x00407269.
  */
 char  *   victory_text(int strength,int resistance)
 {
@@ -1120,7 +1086,6 @@ char  *   victory_text(int strength,int resistance);
 /* 0005:142f */
 #ifdef CT_BUILD_load_province
 /* Load province.
- * Original address: 0x004072E1.
  */
 int   load_province(int x,int y)
 {
@@ -1146,7 +1111,6 @@ int   load_province(int x,int y);
 /* 0006:0000 */
 #ifdef CT_BUILD_movement_tick
 /* Movement tick.
- * Original address: 0x0040734C.
  */
 void   movement_tick(void)
 {
@@ -1169,7 +1133,6 @@ void   movement_tick(void);
 /* 0006:01e0 */
 #ifdef CT_BUILD_move_tank
 /* Move tank.
- * Original address: 0x004074A0.
  */
 void   move_tank(void)
 {
@@ -1229,7 +1192,6 @@ void   move_tank(void);
 /* 0006:056b */
 #ifdef CT_BUILD_weapons_tick
 /* Weapons tick.
- * Original address: 0x00407753.
  */
 void   weapons_tick(void)
 {
@@ -1252,7 +1214,6 @@ void   weapons_tick(void);
 /* 0006:063f */
 #ifdef CT_BUILD_reload_weapons
 /* Reload weapons.
- * Original address: 0x004077D4.
  */
 void   reload_weapons(void)
 {
@@ -1273,7 +1234,6 @@ void   reload_weapons(void);
 /* 0006:0125 */
 #ifdef CT_BUILD_turn_tank
 /* Turn tank.
- * Original address: 0x0040740F.
  */
 void   turn_tank(void)
 {
@@ -1287,7 +1247,6 @@ void   turn_tank(void);
 /* 0006:0188 */
 #ifdef CT_BUILD_change_speed
 /* Change speed.
- * Original address: 0x0040745E.
  */
 void   change_speed(void)
 {
@@ -1301,7 +1260,6 @@ void   change_speed(void);
 /* 0006:06ed */
 #ifdef CT_BUILD_advance_incoming
 /* Advance incoming.
- * Original address: 0x00407853.
  */
 void   advance_incoming(void)
 {
@@ -1344,7 +1302,6 @@ void   advance_incoming(void);
 /* 0006:095f */
 #ifdef CT_BUILD_advance_outgoing
 /* Advance outgoing.
- * Original address: 0x00407A1F.
  */
 void   advance_outgoing(void)
 {
@@ -1381,7 +1338,6 @@ void   advance_outgoing(void);
 /* 0006:0b5b */
 #ifdef CT_BUILD_repair_tick
 /* Repair tick.
- * Original address: 0x00407BAA.
  */
 void   repair_tick(void)
 {
@@ -1404,7 +1360,6 @@ void   repair_tick(void);
 /* 0006:0c5a: repair and recharge active equipment. */
 #ifdef CT_BUILD_repair_tank
 /* Repair and recharge active equipment.
- * Original address: 0x00407C4D.
  */
 void   repair_tank(void)
 {
@@ -1491,7 +1446,6 @@ void   repair_tank(void);
 /* 0006:1201 */
 #ifdef CT_BUILD_run_antimissile
 /* Run antimissile.
- * Original address: 0x0040808A.
  */
 void   run_antimissile(void)
 {

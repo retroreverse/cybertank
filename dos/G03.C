@@ -88,7 +88,6 @@ extern SystemType far system_types[5];
 #pragma option -Og
 /*
  * Reject an impact callback for a weapon without missiles.
- * Original address: 03:0000.
  */
 void far _loadds impact_not_a_missile(void)
 {
@@ -98,7 +97,6 @@ void far _loadds impact_not_a_missile(void)
 /* 3:0014  (part01) */
 /*
  * Handle the FIRE command.
- * Original address: 03:0014.
  */
 void far _loadds cmd_fire(void)
 {
@@ -115,7 +113,6 @@ void far _loadds cmd_fire(void)
 /* 3:0090  (part01) */
 /*
  * Fire weapon.
- * Original address: 03:0090.
  */
 void far _loadds fire_weapon(int slot)
 {
@@ -211,7 +208,6 @@ failed:
 /* 3:0473  (part01) */
 /*
  * Find target.
- * Original address: 03:0473.
  */
 int far _loadds find_target(void)
 {
@@ -235,7 +231,6 @@ int far _loadds find_target(void)
 /* 3:0533  (part01) */
 /*
  * Fire direct.
- * Original address: 03:0533.
  */
 void far _loadds fire_direct(void)
 {
@@ -301,7 +296,6 @@ void far _loadds fire_direct(void)
 /* 3:0A05  (part01) */
 /*
  * Launch missile.
- * Original address: 03:0A05.
  */
 void far _loadds launch_missile(void)
 {
@@ -371,7 +365,6 @@ void far _loadds launch_missile(void)
 #pragma option -O1 -Og -Z-
 /*
  * Apply a missile hit to its target.
- * Original address: 03:0D71.
  */
 void far _loadds missile_impact(int item,int owner,int sx,int sy,int row,int column)
 {
@@ -402,7 +395,6 @@ void far _loadds missile_impact(int item,int owner,int sx,int sy,int row,int col
 /* 3:0F21  (part02) */
 /*
  * Apply the nuclear blast to the target area.
- * Original address: 03:0F21.
  */
 void far _loadds nuclear_impact(int item,int owner,int sx,int sy,int row,int column)
 {
@@ -436,7 +428,6 @@ void far _loadds nuclear_impact(int item,int owner,int sx,int sy,int row,int col
 /* 3:10FB  (part02) */
 /*
  * Destroy the buildings and forces in a zone.
- * Original address: 03:10FB.
  */
 void far _loadds devastate_zone(int sx,int sy,int row,int column)
 {
@@ -465,7 +456,6 @@ void far _loadds devastate_zone(int sx,int sy,int row,int column)
 /* 3:11F6  (part02) */
 /*
  * Launch antiradar.
- * Original address: 03:11F6.
  */
 void far _loadds launch_antiradar(void)
 {
@@ -500,7 +490,6 @@ void far _loadds launch_antiradar(void)
 /* 3:1394  (part02) */
 /*
  * Attack troops.
- * Original address: 03:1394.
  */
 void far _loadds attack_troops(void)
 {
@@ -572,7 +561,6 @@ void far _loadds attack_troops(void)
 /* 3:1BD5  (part02) */
 /*
  * Attack resources.
- * Original address: 03:1BD5.
  */
 void far _loadds attack_resources(void)
 {

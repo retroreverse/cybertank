@@ -162,7 +162,6 @@ extern TankModel far tank_models[14];
 #pragma option -Og
 /*
  * Initialise infct.
- * Original address: 02:0000.
  */
 void far _loadds init__infct(void)
 {
@@ -265,7 +264,6 @@ void far _loadds init__infct(void)
 /* 2:061B  (part01) */
 /*
  * Route input through the module state machine.
- * Original address: 02:061B.
  */
 int far _loadds module_input(void)
 {
@@ -436,7 +434,6 @@ int far _loadds module_input(void)
 /* 2:0D0F  (part01) */
 /*
  * Count user tanks.
- * Original address: 02:0D0F.
  */
 int far _loadds count_user_tanks(void)
 {
@@ -458,7 +455,6 @@ int far _loadds count_user_tanks(void)
 /* 2:0DD6  (part01) */
 /*
  * List user tanks.
- * Original address: 02:0DD6.
  */
 int far _loadds list_user_tanks(void)
 {
@@ -488,7 +484,6 @@ int far _loadds list_user_tanks(void)
 /* 2:0F60  (part01) */
 /*
  * Show the configured game notices when a user logs on.
- * Original address: 02:0F60.
  */
 int far _loadds module_logon(void)
 {
@@ -522,7 +517,6 @@ int far _loadds module_logon(void)
 /* 2:1067  (part01) */
 /*
  * Create account.
- * Original address: 02:1067.
  */
 void far _loadds create_account(void)
 {
@@ -542,7 +536,6 @@ void far _loadds create_account(void)
 /* 2:1154  (part01) */
 /*
  * Reset session.
- * Original address: 02:1154.
  */
 void far _loadds reset_session(int channel)
 {
@@ -620,7 +613,6 @@ void far _loadds reset_session(int channel)
 /* 2:1416  (part01) */
 /*
  * Release the session when a user hangs up.
- * Original address: 02:1416.
  */
 void far _loadds module_hangup(void)
 {
@@ -646,7 +638,6 @@ void far _loadds module_hangup(void)
 /* 2:1555  (part01) */
 /*
  * Delete the departing user account.
- * Original address: 02:1555.
  */
 void far _loadds module_delete_user(char far *key)
 {
@@ -658,7 +649,6 @@ void far _loadds module_delete_user(char far *key)
 /* 2:1590  (part01) */
 /*
  * Run the nightly province and account updates.
- * Original address: 02:1590.
  */
 void far _loadds module_midnight(void)
 {
@@ -746,7 +736,6 @@ void far _loadds module_midnight(void)
 /* 2:1A03  (part01) */
 /*
  * Update province.
- * Original address: 02:1A03.
  */
 void far _loadds update_province(Province far *world)
 {
@@ -845,7 +834,6 @@ void far _loadds update_province(Province far *world)
 /* 2:20FC  (part01) */
 /*
  * Calculate the province tax revenue.
- * Original address: 02:20FC.
  */
 long far _loadds tax_revenue(long amount, int percentage)
 {
@@ -857,7 +845,6 @@ long far _loadds tax_revenue(long amount, int percentage)
 /* 2:2141  (part01) */
 /*
  * Return the current weekday.
- * Original address: 02:2141.
  */
 int far _loadds day_of_week(int date)
 {
@@ -867,7 +854,6 @@ int far _loadds day_of_week(int date)
 /* 2:215E  (part01) */
 /*
  * Close the module files at shutdown.
- * Original address: 02:215E.
  */
 void far _loadds module_shutdown(void)
 {
@@ -881,7 +867,6 @@ void far _loadds module_shutdown(void)
 /* 2:21B6  (part01) */
 /*
  * Handle the kernel status callback.
- * Original address: 02:21B6.
  */
 void far _loadds module_status(void)
 {
@@ -913,7 +898,6 @@ void far _loadds module_status(void)
 /* 2:22AE  (part01) */
 /*
  * Read transfer block.
- * Original address: 02:22AE.
  */
 int far _loadds read_transfer_block(void)
 {
@@ -933,7 +917,6 @@ int far _loadds read_transfer_block(void)
 /* 2:2306  (part01) */
 /*
  * Count demo day.
- * Original address: 02:2306.
  */
 void far _loadds count_demo_day(void)
 {

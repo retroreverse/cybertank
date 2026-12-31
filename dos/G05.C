@@ -113,7 +113,6 @@ extern char province_read_error[];
 #pragma option -Og
 /*
  * Test whether the text starts with the requested prefix.
- * Original address: 05:0000.
  */
 int far _loadds has_prefix(char far *prefix, char far *text)
 {
@@ -123,7 +122,6 @@ int far _loadds has_prefix(char far *prefix, char far *text)
 /* 5:0034  (part03) */
 /*
  * Send to all.
- * Original address: 05:0034.
  */
 void far _loadds send_to_all(void)
 {
@@ -136,7 +134,6 @@ void far _loadds send_to_all(void)
 /* 5:0075  (part03) */
 /*
  * Send to others.
- * Original address: 05:0075.
  */
 void far _loadds send_to_others(void)
 {
@@ -149,7 +146,6 @@ void far _loadds send_to_others(void)
 /* 5:00C2  (part03) */
 /*
  * Send to channel.
- * Original address: 05:00C2.
  */
 void far _loadds send_to_channel(int channel)
 {
@@ -161,7 +157,6 @@ void far _loadds send_to_channel(int channel)
 /* 5:0107  (part03) */
 /*
  * Send to user.
- * Original address: 05:0107.
  */
 void far _loadds send_to_user(char far *name)
 {
@@ -176,7 +171,6 @@ void far _loadds send_to_user(char far *name)
 /* 5:0179  (part03) */
 /*
  * Send to province.
- * Original address: 05:0179.
  */
 void far _loadds send_to_province(int x, int y)
 {
@@ -192,7 +186,6 @@ void far _loadds send_to_province(int x, int y)
 /* 5:020E  (part03) */
 /*
  * Send to others in province.
- * Original address: 05:020E.
  */
 void far _loadds send_to_others_in_province(int x, int y)
 {
@@ -208,7 +201,6 @@ void far _loadds send_to_others_in_province(int x, int y)
 /* 5:02AF  (part03) */
 /*
  * Find online user.
- * Original address: 05:02AF.
  */
 int far _loadds find_online_user(char far *name)
 {
@@ -232,7 +224,6 @@ int far _loadds find_online_user(char far *name)
 /* 5:0421  (part03) */
 /*
  * Format number.
- * Original address: 05:0421.
  */
 char far * far _loadds format_number(long value)
 {
@@ -262,7 +253,6 @@ char far * far _loadds format_number(long value)
 #pragma option -Z-
 /*
  * Find session by letter.
- * Original address: 05:0508.
  */
 int far _loadds find_session_by_letter(char far *letter)
 {
@@ -287,7 +277,6 @@ int far _loadds find_session_by_letter(char far *letter)
 #pragma option -Og
 /*
  * Count hunters.
- * Original address: 05:05C7.
  */
 int far _loadds count_hunters(int team)
 {
@@ -301,7 +290,6 @@ int far _loadds count_hunters(int team)
 /* 5:062E  (part03) */
 /*
  * Measure the distance between two tanks.
- * Original address: 05:062E.
  */
 int far _loadds tank_distance(Tank far *a, Tank far *b)
 {
@@ -314,7 +302,6 @@ int far _loadds tank_distance(Tank far *a, Tank far *b)
 /* 5:06A8  (part03) */
 /*
  * Measure the distance between two zone positions.
- * Original address: 05:06A8.
  */
 int far _loadds zone_distance(int x1,int y1,int x2,int y2)
 {
@@ -327,7 +314,6 @@ int far _loadds zone_distance(int x1,int y1,int x2,int y2)
 #pragma option -Og
 /*
  * Find the bearing from one tank to another.
- * Original address: 05:072E.
  */
 int far _loadds tank_bearing(Tank far *a,Tank far *b)
 {
@@ -342,7 +328,6 @@ int far _loadds tank_bearing(Tank far *a,Tank far *b)
 /* 5:07A8  (part04) */
 /*
  * Find the bearing between two zone positions.
- * Original address: 05:07A8.
  */
 int far _loadds zone_bearing(int x1,int y1,int x2,int y2)
 {
@@ -368,7 +353,6 @@ int far _loadds zone_bearing(int x1,int y1,int x2,int y2)
 #pragma option -Op
 /*
  * Return the compass name for a heading.
- * Original address: 05:08D2.
  */
 char far * far _loadds heading_name(int heading)
 {
@@ -393,7 +377,6 @@ char far * far _loadds heading_name(int heading)
 #pragma option -Og
 /*
  * Round a bearing to the nearest heading.
- * Original address: 05:0976.
  */
 int far _loadds nearest_heading(int angle)
 {
@@ -415,7 +398,6 @@ int far _loadds nearest_heading(int angle)
 /* 5:09D8  (part04) */
 /*
  * Count buildings.
- * Original address: 05:09D8.
  */
 int far _loadds count_buildings(int mask)
 {
@@ -429,7 +411,6 @@ int far _loadds count_buildings(int mask)
 /* 5:0A1F  (part04) */
 /*
  * Return the cover offered by the current terrain.
- * Original address: 05:0A1F.
  */
 short far _loadds terrain_cover(Session far *actor)
 {
@@ -442,7 +423,6 @@ short far _loadds terrain_cover(Session far *actor)
 /* 5:0A74  (part04) */
 /*
  * Test whether the tank occupies the neutral province.
- * Original address: 05:0A74.
  */
 short far _loadds in_neutral_zone(Session far *actor)
 {
@@ -454,7 +434,6 @@ short far _loadds in_neutral_zone(Session far *actor)
 /* 5:0AC4  (part04) */
 /*
  * Damage tank.
- * Original address: 05:0AC4.
  */
 void far _loadds damage_tank(Session far *actor,int damage,int attacker)
 {
@@ -487,7 +466,6 @@ void far _loadds damage_tank(Session far *actor,int damage,int attacker)
 /* 5:0C0F  (part04) */
 /*
  * Damage component.
- * Original address: 05:0C0F.
  */
 void far _loadds damage_component(Session far *actor,int damage)
 {
@@ -533,7 +511,6 @@ void far _loadds damage_component(Session far *actor,int damage)
 /* 5:0E8F  (part04) */
 /*
  * Destroy tank.
- * Original address: 05:0E8F.
  */
 void far _loadds destroy_tank(Session far *actor)
 {
@@ -596,7 +573,6 @@ void far _loadds destroy_tank(Session far *actor)
 /* 5:1392  (part04) */
 /*
  * Choose the victory description from the opposing strengths.
- * Original address: 05:1392.
  */
 char far * far _loadds victory_text(int strength,int resistance)
 {
@@ -617,7 +593,6 @@ char far * far _loadds victory_text(int strength,int resistance)
 /* 5:142F  (part04) */
 /*
  * Load province.
- * Original address: 05:142F.
  */
 int far _loadds load_province(int x,int y)
 {

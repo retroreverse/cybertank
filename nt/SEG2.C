@@ -247,7 +247,6 @@ extern char nt_pool_40f195[];
 #define ct_title (nt_pool_40f195 + 10)
 #define ct_expired_warning (nt_pool_40f195 + 438)
 /* Register the module, read options, and allocate sessions.
- * Original address: 0x0040115C.
  */
 void   init__infct(void)
 {
@@ -373,7 +372,6 @@ void   init__infct(void);
 /* 0002:061b: dispatch menu, tank-selection, and in-game input. */
 #ifdef CT_BUILD_module_input
 /* Dispatch menu, tank-selection, and in-game input.
- * Original address: 0x00401795.
  */
 short module_input(void)
 {
@@ -559,7 +557,6 @@ short module_input(void);
 /* 0002:0d0f: count the current user's saved tanks. */
 #ifdef CT_BUILD_count_user_tanks
 /* Count the current user's saved tanks.
- * Original address: 0x00401ED8.
  */
 int   count_user_tanks(void)
 {
@@ -584,7 +581,6 @@ int   count_user_tanks(void);
 /* 0002:0dd6: list the current user's saved tanks. */
 #ifdef CT_BUILD_list_user_tanks
 /* List the current user's saved tanks.
- * Original address: 0x00401F83.
  */
 int   list_user_tanks(void)
 {
@@ -617,7 +613,6 @@ int   list_user_tanks(void);
 /* 0002:0f60: display rotating announcements and the top five accounts. */
 #ifdef CT_BUILD_module_logon
 /* Display rotating announcements and the top five accounts.
- * Original address: 0x004020D3.
  */
 int   module_logon(void)
 {
@@ -654,7 +649,6 @@ int   module_logon(void);
 /* 0002:1067: initialize a new account record. */
 #ifdef CT_BUILD_create_account
 /* Initialize a new account record.
- * Original address: 0x004021E9.
  */
 void   create_account(void)
 {
@@ -677,7 +671,6 @@ void   create_account(void);
 /* 0002:1154: reset transient session state and place the tank on a map. */
 #ifdef CT_BUILD_reset_session
 /* Reset transient session state and place the tank on a map.
- * Original address: 0x00402298.
  */
 void   reset_session(int channel)
 {
@@ -761,7 +754,6 @@ void   reset_session(int channel);
 /* 0002:1416: persist the account as the user leaves the module. */
 #ifdef CT_BUILD_module_hangup
 /* Persist the account as the user leaves the module.
- * Original address: 0x00402545.
  */
 void   module_hangup(void)
 {
@@ -792,7 +784,6 @@ void   module_hangup(void);
 /* 0002:1555: delete the account record selected by its key. */
 #ifdef CT_BUILD_module_delete_user
 /* Delete the account record selected by its key.
- * Original address: 0x00402669.
  */
 void   module_delete_user(char  *key)
 {
@@ -821,7 +812,6 @@ extern char nt_pool_40f195[];
 #define ct_midnight_done (nt_pool_40f195 + 889)
 #define ct_title (nt_pool_40f195 + 10)
 /* Run midnight accounting and rebuild the activity log.
- * Original address: 0x00402697.
  */
 void   module_midnight(void)
 {
@@ -926,7 +916,6 @@ void   module_midnight(void);
 /* 0002:1a03: update a map's economy, shortages, and owner state. */
 #ifdef CT_BUILD_update_province
 /* Update a map's economy, shortages, and owner state.
- * Original address: 0x00402A43.
  */
 void   update_province(CtWorld  *world)
 {
@@ -1028,7 +1017,6 @@ void   update_province(CtWorld  *world);
 /* 0002:20fc: scale a signed amount by a percentage. */
 #ifdef CT_BUILD_tax_revenue
 /* Scale a signed amount by a percentage.
- * Original address: 0x00402F6F.
  */
 long   tax_revenue(long amount, int percentage)
 {
@@ -1043,7 +1031,6 @@ long   tax_revenue(long amount, int percentage);
 /* 0002:2141: weekday number in the BBS date representation. */
 #ifdef CT_BUILD_day_of_week
 /* Weekday number in the BBS date representation.
- * Original address: 0x00402F9B.
  */
 short day_of_week(int date)
 {
@@ -1056,7 +1043,6 @@ short day_of_week(int date);
 /* 0002:215e: close module resources. */
 #ifdef CT_BUILD_module_shutdown
 /* Close module resources.
- * Original address: 0x00402FB8.
  */
 void   module_shutdown(void)
 {
@@ -1073,7 +1059,6 @@ void   module_shutdown(void);
 /* 0002:21b6: continue buffered file output on BBS cycle events. */
 #ifdef CT_BUILD_module_status
 /* Continue buffered file output on BBS cycle events.
- * Original address: 0x00402FF5.
  */
 void   module_status(void)
 {
@@ -1110,7 +1095,6 @@ void   module_status(void);
 /* 0002:22ae: fetch the next block of a user's download. */
 #ifdef CT_BUILD_read_transfer_block
 /* Fetch the next block of a user's download.
- * Original address: 0x004030E5.
  */
 int   read_transfer_block(void)
 {
@@ -1133,7 +1117,6 @@ int   read_transfer_block(void);
 /* 0002:2306: maintain the general BBS record and purge records on Friday. */
 #ifdef CT_BUILD_count_demo_day
 /* Maintain the general BBS record and purge records on Friday.
- * Original address: 0x00403137.
  */
 void   count_demo_day(int force)
 {
@@ -1178,7 +1161,6 @@ extern char  ct_fatal_message[];
 /* 0003:0000: fatal module error. */
 #ifdef CT_BUILD_impact_not_a_missile
 /* Fatal module error.
- * Original address: 0x0040336C.
  */
 void   impact_not_a_missile(void)
 {
@@ -1191,7 +1173,6 @@ void   impact_not_a_missile(void);
 /* 0003:0014: parse a weapon slot supplied on the command line. */
 #ifdef CT_BUILD_cmd_fire
 /* Parse a weapon slot supplied on the command line.
- * Original address: 0x00403378.
  */
 void   cmd_fire(void)
 {
@@ -1211,7 +1192,6 @@ void   cmd_fire(void);
 /* 0003:0090: validate a weapon and dispatch its firing routine. */
 #ifdef CT_BUILD_fire_weapon
 /* Validate a weapon and dispatch its firing routine.
- * Original address: 0x004033DA.
  */
 void   fire_weapon(int slot)
 {
@@ -1310,7 +1290,6 @@ void   fire_weapon(int slot);
 /* 0003:0473: validate and select the target session. */
 #ifdef CT_BUILD_find_target
 /* Validate and select the target session.
- * Original address: 0x004037D7.
  */
 int   find_target(void)
 {
@@ -1338,7 +1317,6 @@ int   find_target(void);
 /* 0003:0533: resolve a direct attack against one target or a bearing. */
 #ifdef CT_BUILD_fire_direct
 /* Resolve a direct attack against one target or a bearing.
- * Original address: 0x00403857.
  */
 void   fire_direct(void)
 {
@@ -1407,7 +1385,6 @@ void   fire_direct(void);
 /* 0003:0a05: queue a projectile against a session or a map coordinate. */
 #ifdef CT_BUILD_launch_missile
 /* Queue a projectile against a session or a map coordinate.
- * Original address: 0x00403C66.
  */
 void   launch_missile(void)
 {

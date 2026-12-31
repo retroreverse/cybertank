@@ -185,7 +185,6 @@ void   send_to_channel(int channel);
 /* 0005:072e */
 #ifdef CT_BUILD_tank_bearing
 /* Tank bearing.
- * Original address: 0x0040679C.
  */
 int   tank_bearing(CtPosition  *a,CtPosition  *b)
 {
@@ -202,7 +201,6 @@ int   tank_bearing(CtPosition  *a,CtPosition  *b);
 /* 0005:07a8: signed bearing from the positive vertical axis. */
 #ifdef CT_BUILD_zone_bearing
 /* Signed bearing from the positive vertical axis.
- * Original address: 0x00406811.
  */
 int   zone_bearing(int x1,int y1,int x2,int y2)
 {
@@ -229,7 +227,6 @@ int   zone_bearing(int x1,int y1,int x2,int y2);
 /* 0005:08d2 */
 #ifdef CT_BUILD_heading_name
 /* Heading name.
- * Original address: 0x0040692D.
  */
 char  *   heading_name(int heading)
 {
@@ -255,7 +252,6 @@ char  *   heading_name(int heading);
 /* 0005:0976: round signed degrees to the eight compass headings. */
 #ifdef CT_BUILD_nearest_heading
 /* Round signed degrees to the eight compass headings.
- * Original address: 0x004069A4.
  */
 int   nearest_heading(int angle)
 {
@@ -279,7 +275,6 @@ int   nearest_heading(int angle);
 /* 0005:09d8 */
 #ifdef CT_BUILD_count_buildings
 /* Count buildings.
- * Original address: 0x00406A1A.
  */
 int   count_buildings(int mask)
 {
@@ -295,7 +290,6 @@ int   count_buildings(int mask);
 /* 0005:0a1f */
 #ifdef CT_BUILD_terrain_cover
 /* Look up the cover provided by this terrain.
- * Original address: 0x00406A5F.
  */
 int terrain_cover(CtActor  *actor)
 {
@@ -310,7 +304,6 @@ int terrain_cover(CtActor  *actor);
 /* 0005:0a74 */
 #ifdef CT_BUILD_in_neutral_zone
 /* Test whether this province is the neutral zone.
- * Original address: 0x00406A9A.
  */
 int in_neutral_zone(CtActor  *actor)
 {
@@ -324,7 +317,6 @@ int in_neutral_zone(CtActor  *actor);
 /* 0005:0ac4 */
 #ifdef CT_BUILD_damage_tank
 /* Damage tank.
- * Original address: 0x00406AD8.
  */
 void   damage_tank(P4Actor  *actor,int damage,int attacker)
 {
@@ -358,7 +350,6 @@ void   damage_tank(P4Actor  *actor,int damage,int attacker);
 /* 0005:0c0f */
 #ifdef CT_BUILD_damage_component
 /* Damage component.
- * Original address: 0x00406BFE.
  */
 void   damage_component(P4Actor  *actor,int damage)
 {
@@ -406,7 +397,6 @@ void   damage_component(P4Actor  *actor,int damage);
 /* 0005:0e8f: award the attacker and retire the destroyed tank. */
 #ifdef CT_BUILD_destroy_tank
 /* Award the attacker and retire the destroyed tank.
- * Original address: 0x00406E6D.
  */
 void   destroy_tank(P4Actor  *actor)
 {
@@ -473,7 +463,6 @@ void   destroy_tank(P4Actor  *actor);
 /* 0005:1392 */
 #ifdef CT_BUILD_victory_text
 /* Victory text.
- * Original address: 0x00407269.
  */
 char  *   victory_text(int strength,int resistance)
 {
@@ -495,7 +484,6 @@ char  *   victory_text(int strength,int resistance);
 /* 0005:142f */
 #ifdef CT_BUILD_load_province
 /* Load province.
- * Original address: 0x004072E1.
  */
 int   load_province(int x,int y)
 {
@@ -518,7 +506,6 @@ int   load_province(int x,int y);
 /* 0006:0000 */
 #ifdef CT_BUILD_movement_tick
 /* Movement tick.
- * Original address: 0x0040734C.
  */
 void   movement_tick(void)
 {
@@ -546,7 +533,6 @@ void   movement_tick(void);
 /* 0006:01e0 */
 #ifdef CT_BUILD_turn_tank
 /* Turn tank.
- * Original address: 0x0040740F.
  */
 void   turn_tank(void)
 {
@@ -562,7 +548,6 @@ void   turn_tank(void);
 /* 0006:056b */
 #ifdef CT_BUILD_change_speed
 /* Change speed.
- * Original address: 0x0040745E.
  */
 void   change_speed(void)
 {
@@ -578,7 +563,6 @@ void   change_speed(void);
 /* 0006:063f */
 #ifdef CT_BUILD_move_tank
 /* Move tank.
- * Original address: 0x004074A0.
  */
 void   move_tank(void)
 {
@@ -642,7 +626,6 @@ void   move_tank(void);
 /* 0006:0125 */
 #ifdef CT_BUILD_weapons_tick
 /* Weapons tick.
- * Original address: 0x00407753.
  */
 void   weapons_tick(void)
 {
@@ -670,7 +653,6 @@ void   weapons_tick(void);
 /* 0006:0188 */
 #ifdef CT_BUILD_reload_weapons
 /* Reload weapons.
- * Original address: 0x004077D4.
  */
 void   reload_weapons(void)
 {
@@ -694,7 +676,6 @@ void   reload_weapons(void);
 /* 0006:06ed */
 #ifdef CT_BUILD_advance_incoming
 /* Advance incoming.
- * Original address: 0x00407853.
  */
 void   advance_incoming(void)
 {
@@ -743,7 +724,6 @@ void   advance_incoming(void);
 /* 0006:095f */
 #ifdef CT_BUILD_advance_outgoing
 /* Advance outgoing.
- * Original address: 0x00407A1F.
  */
 void   advance_outgoing(void)
 {
@@ -785,7 +765,6 @@ void   advance_outgoing(void);
 /* 0006:0b5b */
 #ifdef CT_BUILD_repair_tick
 /* Repair tick.
- * Original address: 0x00407BAA.
  */
 void   repair_tick(void)
 {
@@ -813,7 +792,6 @@ void   repair_tick(void);
 /* 0006:0c5a: repair and recharge active equipment. */
 #ifdef CT_BUILD_repair_tank
 /* Repair and recharge active equipment.
- * Original address: 0x00407C4D.
  */
 void   repair_tank(void)
 {
@@ -906,7 +884,6 @@ void   repair_tank(void);
 /* 0006:1201 */
 #ifdef CT_BUILD_run_antimissile
 /* Run antimissile.
- * Original address: 0x0040808A.
  */
 void   run_antimissile(void)
 {
@@ -1152,7 +1129,6 @@ void   ground_forces_fire(void);
 /* NE 0006:1356. */
 #ifdef CT_BUILD_run_hologram
 /* Run hologram.
- * Original address: 0x004081A1.
  */
 void   run_hologram(void)
 {
@@ -1184,7 +1160,6 @@ void   run_hologram(void);
 /* NE 0006:145f. */
 #ifdef CT_BUILD_count_down_self_destruct
 /* Count down self destruct.
- * Original address: 0x004082A7.
  */
 void   count_down_self_destruct(void)
 {
@@ -1206,7 +1181,6 @@ void   count_down_self_destruct(void);
 /* NE 0006:14d0. */
 #ifdef CT_BUILD_mechanoid_tick
 /* Mechanoid tick.
- * Original address: 0x004082F5.
  */
 void   mechanoid_tick(void)
 {
@@ -1230,7 +1204,6 @@ void   mechanoid_tick(void);
 /* NE 0006:1580. */
 #ifdef CT_BUILD_run_mechanoid
 /* Run mechanoid.
- * Original address: 0x00408367.
  */
 void   run_mechanoid(void)
 {
@@ -1340,7 +1313,6 @@ void   run_mechanoid(void);
 /* NE 0006:1bdd. */
 #ifdef CT_BUILD_ground_forces_tick
 /* Ground forces tick.
- * Original address: 0x004087DA.
  */
 void   ground_forces_tick(void)
 {
@@ -1369,7 +1341,6 @@ void   ground_forces_tick(void);
 /* NE 0006:1cd5. */
 #ifdef CT_BUILD_ground_forces_fire
 /* Ground forces fire.
- * Original address: 0x0040887E.
  */
 void   ground_forces_fire(void)
 {
@@ -1462,7 +1433,6 @@ P05Command  *   find_command(char  *text, P05Command  *table, int count);
 /* NE 0007:00ff. */
 #ifdef CT_BUILD_game_input
 /* Game input.
- * Original address: 0x00408A41.
  */
 void   game_input(void)
 {
@@ -1500,7 +1470,6 @@ void   game_input(void);
 /* NE 0007:0218. */
 #ifdef CT_BUILD_cmd_help
 /* Show command help.
- * Original address: 0x00408B75.
  */
 void   cmd_help(void)
 {
@@ -1528,7 +1497,6 @@ void   cmd_help(void);
 /* NE 0007:02c6. */
 #ifdef CT_BUILD_cmd_quit
 /* Leave the game when the combat timer permits it.
- * Original address: 0x00408C04.
  */
 void   cmd_quit(void)
 {
@@ -1555,7 +1523,6 @@ void   cmd_quit(void);
 /* NE 0007:03c4. */
 #ifdef CT_BUILD_cmd_top
 /* List the leading accounts.
- * Original address: 0x00408CB2.
  */
 void   cmd_top(void)
 {
@@ -1585,7 +1552,6 @@ void   cmd_top(void);
 /* NE 0007:04a6. */
 #ifdef CT_BUILD_cmd_name
 /* Name the selected tank, province or nation.
- * Original address: 0x00408D85.
  */
 void   cmd_name(void)
 {
@@ -1630,7 +1596,6 @@ void   cmd_name(void);
 /* NE 0007:0744. */
 #ifdef CT_BUILD_cmd_give
 /* Transfer cash to another account.
- * Original address: 0x00408F7F.
  */
 void   cmd_give(void)
 {
@@ -1680,7 +1645,6 @@ void   cmd_give(void);
 /* NE 0007:09a6. */
 #ifdef CT_BUILD_cmd_bank
 /* Show the bank balance or dispatch a loan request.
- * Original address: 0x004091BB.
  */
 void   cmd_bank(void)
 {
@@ -1714,7 +1678,6 @@ void   cmd_bank(void);
 /* NE 0007:0b60. */
 #ifdef CT_BUILD_bank_borrow
 /* Bank borrow.
- * Original address: 0x0040931E.
  */
 void   bank_borrow(long amount)
 {
@@ -1738,7 +1701,6 @@ void   bank_borrow(long amount);
 /* NE 0007:0c89. */
 #ifdef CT_BUILD_bank_repay
 /* Bank repay.
- * Original address: 0x004093D4.
  */
 void   bank_repay(long amount)
 {
@@ -1761,7 +1723,6 @@ void   bank_repay(long amount);
 /* NE 0007:0d85. */
 #ifdef CT_BUILD_cmd_report
 /* Download a saved report.
- * Original address: 0x00409473.
  */
 void   cmd_report(void)
 {
@@ -1788,7 +1749,6 @@ void   cmd_report(void);
 /* NE 0007:0eaf. */
 #ifdef CT_BUILD_list_provinces
 /* List provinces.
- * Original address: 0x00409567.
  */
 void   list_provinces(char  *owner)
 {
@@ -1820,7 +1780,6 @@ void   list_provinces(char  *owner);
 /* NE 0007:0fef. */
 #ifdef CT_BUILD_cmd_self_destruct
 /* Start or cancel the self destruct countdown.
- * Original address: 0x00409671.
  */
 void   cmd_self_destruct(void)
 {
@@ -1861,7 +1820,6 @@ void   cmd_self_destruct(void);
 /* NE 0007:1121. */
 #ifdef CT_BUILD_cmd_send
 /* Send a radio message.
- * Original address: 0x0040977D.
  */
 void   cmd_send(void)
 {
@@ -1895,7 +1853,6 @@ void   cmd_send(void);
 /* NE 0007:12c2. */
 #ifdef CT_BUILD_cmd_encrypt
 /* Set the radio encryption key.
- * Original address: 0x004098BB.
  */
 void   cmd_encrypt(void)
 {
@@ -1925,7 +1882,6 @@ void   cmd_encrypt(void);
 /* NE 0007:136c. */
 #ifdef CT_BUILD_cmd_silence
 /* Toggle radio silence.
- * Original address: 0x0040995D.
  */
 void   cmd_silence(void)
 {
@@ -1940,7 +1896,6 @@ void   cmd_silence(void);
 /* NE 0007:139b. */
 #ifdef CT_BUILD_cmd_who
 /* List the players in the game.
- * Original address: 0x0040997D.
  */
 void   cmd_who(void)
 {

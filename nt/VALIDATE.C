@@ -18,7 +18,6 @@ static char *decode_activation(char *row, const char *number);
 static CtCodeRow *find_activation(const char *module, CtCodeRow *rows, int count);
 
 /* Check the supplied module activation.
- * Original address: 0x0040E8E0.
  */
 int check_activation(char *module, char *key)
 {
@@ -31,7 +30,6 @@ int check_activation(char *module, char *key)
 }
 
 /* Decode the selected activation record.
- * Original address: 0x0040E933.
  */
 static char *decode_activation(char *row, const char *number)
 {

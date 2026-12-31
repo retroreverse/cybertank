@@ -9,7 +9,6 @@ extern char nt_sender[],nt_recipient[],nt_body[],nt_subject[];
 extern __declspec(dllimport) char *prfbuf;
 extern void simpsnd(NtMessage *,char *,int);
 /* Send the nation report through the NT message service.
- * Original address: 0x004032C4.
  */
 void send_nation_report(void)
 {

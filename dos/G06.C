@@ -79,7 +79,6 @@ extern char saved_target_error[];
 #pragma option -Og
 /*
  * Advance the tanks for this movement tick.
- * Original address: 06:0000.
  */
 void far _loadds movement_tick(void)
 {
@@ -100,7 +99,6 @@ void far _loadds movement_tick(void)
 /* 6:0125  (part04) */
 /*
  * Turn tank.
- * Original address: 06:0125.
  */
 void far _loadds turn_tank(void)
 {
@@ -112,7 +110,6 @@ void far _loadds turn_tank(void)
 /* 6:0188  (part04) */
 /*
  * Change speed.
- * Original address: 06:0188.
  */
 void far _loadds change_speed(void)
 {
@@ -124,7 +121,6 @@ void far _loadds change_speed(void)
 /* 6:01E0  (part04) */
 /*
  * Move tank.
- * Original address: 06:01E0.
  */
 void far _loadds move_tank(void)
 {
@@ -182,7 +178,6 @@ void far _loadds move_tank(void)
 /* 6:056B  (part04) */
 /*
  * Advance weapon reloads and missiles for this tick.
- * Original address: 06:056B.
  */
 void far _loadds weapons_tick(void)
 {
@@ -203,7 +198,6 @@ void far _loadds weapons_tick(void)
 /* 6:063F  (part04) */
 /*
  * Reload weapons.
- * Original address: 06:063F.
  */
 void far _loadds reload_weapons(void)
 {
@@ -222,7 +216,6 @@ void far _loadds reload_weapons(void)
 /* 6:06ED  (part04) */
 /*
  * Advance incoming.
- * Original address: 06:06ED.
  */
 void far _loadds advance_incoming(void)
 {
@@ -264,7 +257,6 @@ void far _loadds advance_incoming(void)
 /* 6:095F  (part04) */
 /*
  * Advance outgoing.
- * Original address: 06:095F.
  */
 void far _loadds advance_outgoing(void)
 {
@@ -299,7 +291,6 @@ void far _loadds advance_outgoing(void)
 /* 6:0B5B  (part04) */
 /*
  * Repair tick.
- * Original address: 06:0B5B.
  */
 void far _loadds repair_tick(void)
 {
@@ -320,7 +311,6 @@ void far _loadds repair_tick(void)
 /* 6:0C5A  (part04) */
 /*
  * Repair tank.
- * Original address: 06:0C5A.
  */
 void far _loadds repair_tank(void)
 {
@@ -404,7 +394,6 @@ void far _loadds repair_tank(void)
 /* 6:1201  (part04) */
 /*
  * Run antimissile.
- * Original address: 06:1201.
  */
 void far _loadds run_antimissile(void)
 {
@@ -434,7 +423,6 @@ void far _loadds run_antimissile(void)
 #pragma option -O-g
 /*
  * Run hologram.
- * Original address: 06:1356.
  */
 void far _loadds run_hologram(void)
 {
@@ -460,7 +448,6 @@ void far _loadds run_hologram(void)
 /* 6:145F  (part05) */
 /*
  * Count down self destruct.
- * Original address: 06:145F.
  */
 void far _loadds count_down_self_destruct(void)
 {
@@ -477,7 +464,6 @@ void far _loadds count_down_self_destruct(void)
 /* 6:14D0  (part05) */
 /*
  * Advance the automated opponents for this tick.
- * Original address: 06:14D0.
  */
 void far _loadds mechanoid_tick(void)
 {
@@ -495,7 +481,6 @@ void far _loadds mechanoid_tick(void)
 #pragma option -Og
 /*
  * Run mechanoid.
- * Original address: 06:1580.
  */
 void far _loadds run_mechanoid(void)
 {
@@ -595,7 +580,6 @@ void far _loadds run_mechanoid(void)
 #pragma option -O-g
 /*
  * Advance the province ground forces for this tick.
- * Original address: 06:1BDD.
  */
 void far _loadds ground_forces_tick(void)
 {
@@ -616,7 +600,6 @@ void far _loadds ground_forces_tick(void)
 /* 6:1CD5  (part05) */
 /*
  * Resolve fire from the province ground forces.
- * Original address: 06:1CD5.
  */
 void far _loadds ground_forces_fire(void)
 {

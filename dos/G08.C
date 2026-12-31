@@ -25,7 +25,6 @@ extern ActivationRecord far *found_record;
 #pragma option -Od -O1 -Z-
 /*
  * Check activation.
- * Original address: 08:0000.
  */
 int far _loadds check_activation(char far *name, char far *password)
 {
@@ -38,7 +37,6 @@ int far _loadds check_activation(char far *name, char far *password)
 /* 8:005E  (part07) */
 /*
  * Decode activation.
- * Original address: 08:005E.
  */
 char far * far _loadds decode_activation(ActivationRecord far *record,
                                   unsigned char far *key)
@@ -58,7 +56,6 @@ char far * far _loadds decode_activation(ActivationRecord far *record,
 /* 8:00B4  (part07) */
 /*
  * Find activation.
- * Original address: 08:00B4.
  */
 ActivationRecord far * far _loadds find_activation(char far *name,
                                     ActivationRecord far *records, int count)

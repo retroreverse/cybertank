@@ -242,7 +242,6 @@ void   ground_forces_fire(void);
 /* NE 0006:1356. */
 #ifdef CT_BUILD_run_hologram
 /* Run hologram.
- * Original address: 0x004081A1.
  */
 void   run_hologram(void)
 {
@@ -271,7 +270,6 @@ void   run_hologram(void);
 /* NE 0006:145f. */
 #ifdef CT_BUILD_count_down_self_destruct
 /* Count down self destruct.
- * Original address: 0x004082A7.
  */
 void   count_down_self_destruct(void)
 {
@@ -291,7 +289,6 @@ void   count_down_self_destruct(void);
 /* NE 0006:14d0. */
 #ifdef CT_BUILD_mechanoid_tick
 /* Mechanoid tick.
- * Original address: 0x004082F5.
  */
 void   mechanoid_tick(void)
 {
@@ -310,7 +307,6 @@ void   mechanoid_tick(void);
 /* NE 0006:1580. */
 #ifdef CT_BUILD_run_mechanoid
 /* Run mechanoid.
- * Original address: 0x00408367.
  */
 void   run_mechanoid(void)
 {
@@ -411,7 +407,6 @@ void   run_mechanoid(void);
 /* NE 0006:1bdd. */
 #ifdef CT_BUILD_ground_forces_tick
 /* Ground forces tick.
- * Original address: 0x004087DA.
  */
 void   ground_forces_tick(void)
 {
@@ -436,7 +431,6 @@ void   ground_forces_tick(void);
 /* NE 0006:1cd5. */
 #ifdef CT_BUILD_ground_forces_fire
 /* Ground forces fire.
- * Original address: 0x0040887E.
  */
 void   ground_forces_fire(void)
 {
@@ -1221,7 +1215,6 @@ P05Command  *   find_command(char  *text, P05Command  *table, int count)
 #undef p05_channel
 #define p05_channel usrnum
 /* Game input.
- * Original address: 0x00408A41.
  */
 void   game_input(void)
 {
@@ -1267,7 +1260,6 @@ void   game_input(void)
 #undef p05_channel
 #define p05_channel usrnum
 /* Show command help.
- * Original address: 0x00408B75.
  */
 void   cmd_help(void)
 {
@@ -1303,7 +1295,6 @@ void   cmd_help(void)
 #undef p05_channel
 #define p05_channel usrnum
 /* Leave the game when the combat timer permits it.
- * Original address: 0x00408C04.
  */
 void   cmd_quit(void)
 {
@@ -1339,7 +1330,6 @@ void   cmd_quit(void)
 #undef p05_channel
 #define p05_channel usrnum
 /* List the leading accounts.
- * Original address: 0x00408CB2.
  */
 void   cmd_top(void)
 {
@@ -1378,7 +1368,6 @@ void   cmd_top(void)
 #undef p05_channel
 #define p05_channel usrnum
 /* Name the selected tank, province or nation.
- * Original address: 0x00408D85.
  */
 void   cmd_name(void)
 {
@@ -1432,7 +1421,6 @@ void   cmd_name(void)
 #undef p05_channel
 #define p05_channel usrnum
 /* Transfer cash to another account.
- * Original address: 0x00408F7F.
  */
 void   cmd_give(void)
 {
@@ -1492,7 +1480,6 @@ void   cmd_give(void)
 #undef p05_channel
 #define p05_channel usrnum
 /* Show the bank balance or dispatch a loan request.
- * Original address: 0x004091BB.
  */
 void   cmd_bank(void)
 {
@@ -1536,7 +1523,6 @@ void   cmd_bank(void)
 #undef p05_channel
 #define p05_channel usrnum
 /* Bank borrow.
- * Original address: 0x0040931E.
  */
 void   bank_borrow(long amount)
 {
@@ -1570,7 +1556,6 @@ void   bank_borrow(long amount)
 #undef p05_channel
 #define p05_channel usrnum
 /* Bank repay.
- * Original address: 0x004093D4.
  */
 void   bank_repay(long amount)
 {
@@ -1601,7 +1586,6 @@ void   bank_repay(long amount)
 #undef p05_channel
 #define p05_channel usrnum
 /* Download a saved report.
- * Original address: 0x00409473.
  */
 void   cmd_report(void)
 {
@@ -1636,7 +1620,6 @@ void   cmd_report(void)
 #undef p05_channel
 #define p05_channel usrnum
 /* List provinces.
- * Original address: 0x00409567.
  */
 void   list_provinces(char  *owner)
 {
@@ -1676,7 +1659,6 @@ void   list_provinces(char  *owner)
 #undef p05_channel
 #define p05_channel usrnum
 /* Start or cancel the self destruct countdown.
- * Original address: 0x00409671.
  */
 void   cmd_self_destruct(void)
 {
@@ -1726,7 +1708,6 @@ void   cmd_self_destruct(void)
 #undef p05_channel
 #define p05_channel usrnum
 /* Send a radio message.
- * Original address: 0x0040977D.
  */
 void   cmd_send(void)
 {
@@ -1769,7 +1750,6 @@ void   cmd_send(void)
 #undef p05_channel
 #define p05_channel usrnum
 /* Set the radio encryption key.
- * Original address: 0x004098BB.
  */
 void   cmd_encrypt(void)
 {
@@ -1807,7 +1787,6 @@ void   cmd_encrypt(void)
 #undef p05_channel
 #define p05_channel usrnum
 /* Toggle radio silence.
- * Original address: 0x0040995D.
  */
 void   cmd_silence(void)
 {
@@ -1830,7 +1809,6 @@ void   cmd_silence(void)
 #undef p05_channel
 #define p05_channel usrnum
 /* List the players in the game.
- * Original address: 0x0040997D.
  */
 void   cmd_who(void)
 {
@@ -1872,7 +1850,6 @@ void   cmd_who(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Set the requested tank speed.
- * Original address: 0x00409A17.
  */
 void   cmd_velocity(void)
 {
@@ -1931,7 +1908,6 @@ extern char nt_pool_411050[];
 #define ct06_text_0a5c (nt_pool_411050 + 788)
 #define ct06_text_09a6 (nt_pool_411050 + 606)
 /* Set the requested tank heading.
- * Original address: 0x00409B57.
  */
 void   cmd_heading(void)
 {
@@ -2001,7 +1977,6 @@ void   cmd_heading(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Move the map display to another province.
- * Original address: 0x00409D8D.
  */
 void   cmd_jump(void)
 {
@@ -2036,7 +2011,6 @@ void   cmd_jump(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Draw the province map.
- * Original address: 0x00409E3A.
  */
 void   cmd_map(void)
 {
@@ -2141,7 +2115,6 @@ void   cmd_map(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Report a province and its economy.
- * Original address: 0x0040A192.
  */
 void   cmd_survey(void)
 {
@@ -2214,7 +2187,6 @@ void   cmd_survey(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Four-level equipment rating (followed by its switch table).
- * Original address: 0x0040A69A.
  */
 char  *   rating_text(int value)
 {
@@ -2245,7 +2217,6 @@ char  *   rating_text(int value)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Describe a percentage using the four province ratings.
- * Original address: 0x0040A6D2.
  */
 char  *   percent_text(int value)
 {
@@ -2273,7 +2244,6 @@ char  *   percent_text(int value)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Experience description, using signed long thresholds.
- * Original address: 0x0040A703.
  */
 char  *   quantity_text(long value)
 {
@@ -2306,7 +2276,6 @@ char  *   quantity_text(long value)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Select a tank, bearing, zone or ground target.
- * Original address: 0x0040A77D.
  */
 void   cmd_target(void)
 {
@@ -2355,7 +2324,6 @@ void   cmd_target(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Select another player as a weapon target.
- * Original address: 0x0040A8B6.
  */
 void   target_tank(void)
 {
@@ -2407,7 +2375,6 @@ void   target_tank(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Queue a relative turn.
- * Original address: 0x0040AA2A.
  */
 void   target_bearing(void)
 {
@@ -2440,7 +2407,6 @@ void   target_bearing(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Set an explicitly addressed destination for a weapon.
- * Original address: 0x0040AA92.
  */
 void   target_zone(void)
 {
@@ -2500,7 +2466,6 @@ void   target_zone(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Change the population policy at a controlled location.
- * Original address: 0x0040AC51.
  */
 void   target_troops(void)
 {
@@ -2553,7 +2518,6 @@ void   target_troops(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Change the population policy at a controlled location.
- * Original address: 0x0040AE69.
  */
 void   target_resources(void)
 {
@@ -2605,7 +2569,6 @@ void   target_resources(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Describe population detected at the current map location.
- * Original address: 0x0040B075.
  */
 void   describe_defenders(void)
 {
@@ -2655,7 +2618,6 @@ void   describe_defenders(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Report the current line of sight.
- * Original address: 0x0040B234.
  */
 void   cmd_sight(void)
 {
@@ -2705,7 +2667,6 @@ void   cmd_sight(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Dispatch a short or long range scan.
- * Original address: 0x0040B3CF.
  */
 void   cmd_scan(void)
 {
@@ -2775,7 +2736,6 @@ void   cmd_scan(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Scan the neighboring provinces.
- * Original address: 0x0040B703.
  */
 void   cmd_long_range_scan(void)
 {
@@ -2817,7 +2777,6 @@ void   cmd_long_range_scan(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Scan the current province.
- * Original address: 0x0040B7E9.
  */
 void   cmd_short_range_scan(void)
 {
@@ -2869,7 +2828,6 @@ extern char nt_pool_411050[];
 #define ct06_text_0af3 (pool + 0x3ab)
 #define ct06_text_0be0 (pool + 0x48c)
 /* Produce a scaled radar display.
- * Original address: 0x0040B8D8.
  */
 void   draw_short_range_scan(int scale)
 {
@@ -2944,7 +2902,6 @@ void   draw_short_range_scan(int scale)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Choose the map display mode.
- * Original address: 0x0040BAAE.
  */
 void   cmd_display(void)
 {
@@ -2997,7 +2954,6 @@ void   cmd_display(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Report the weapons and current firing solution.
- * Original address: 0x0040BBFD.
  */
 void   cmd_fire_control_report(void)
 {
@@ -3063,7 +3019,6 @@ void   cmd_fire_control_report(void)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
 /* Report damage to the tank and its equipment.
- * Original address: 0x0040BE81.
  */
 void   cmd_damage_report(void)
 {
@@ -3126,7 +3081,6 @@ void   cmd_damage_report(void)
 #undef margv
 #undef p05_channel
 /* Damage text.
- * Original address: 0x0040C14D.
  */
 char  *   damage_text(int value)
 {
@@ -3150,7 +3104,6 @@ char  *   damage_text(int value)
 #undef margv
 #undef p05_channel
 /* Heat text.
- * Original address: 0x0040C18A.
  */
 char  *   heat_text(int value)
 {
@@ -3175,7 +3128,6 @@ char  *   heat_text(int value)
 #undef margv
 #undef p05_channel
 /* Report incoming missiles.
- * Original address: 0x0040C1D3.
  */
 void   cmd_incoming_report(void)
 {
@@ -3211,7 +3163,6 @@ void   cmd_incoming_report(void)
 #undef margv
 #undef p05_channel
 /* Report the tank heading, speed and position.
- * Original address: 0x0040C25A.
  */
 void   cmd_helm(void)
 {
@@ -3251,7 +3202,6 @@ void   cmd_helm(void)
 #undef margv
 #undef p05_channel
 /* Start repairs on damaged equipment.
- * Original address: 0x0040C417.
  */
 void   cmd_repair(void)
 {
@@ -3286,7 +3236,6 @@ void   cmd_repair(void)
 #undef margv
 #undef p05_channel
 /* Load or recharge a weapon bank.
- * Original address: 0x0040C580.
  */
 void   cmd_load(void)
 {
@@ -3339,7 +3288,6 @@ void   cmd_load(void)
 #undef margv
 #undef p05_channel
 /* List equipment available in the factory.
- * Original address: 0x0040C7AF.
  */
 void   cmd_list(void)
 {
@@ -3372,7 +3320,6 @@ void   cmd_list(void)
 #undef margv
 #undef p05_channel
 /* Buy and fit equipment in the factory.
- * Original address: 0x0040C89B.
  */
 void   cmd_add(void)
 {
@@ -3455,7 +3402,6 @@ void   cmd_add(void)
 #undef margv
 #undef p05_channel
 /* Remove fitted equipment.
- * Original address: 0x0040CB38.
  */
 void   cmd_drop(void)
 {
@@ -3495,7 +3441,6 @@ void   cmd_drop(void)
 #undef p05_channel
 #define CURRENT_CELL (ct_current->province->buildings[ct_current->tank->zone_row * 30 + ct_current->tank->zone_col])
 /* Build a capital or factory in this zone.
- * Original address: 0x0040CC2D.
  */
 void   cmd_build(void)
 {
@@ -3559,7 +3504,6 @@ void   cmd_build(void)
 #undef p05_channel
 #define CURRENT_CELL (ct_current->province->buildings[ct_current->tank->zone_row * 30 + ct_current->tank->zone_col])
 /* Remove the capital or factory in this zone.
- * Original address: 0x0040D059.
  */
 void   cmd_remove(void)
 {
@@ -3598,7 +3542,6 @@ void   cmd_remove(void)
 #undef p05_channel
 #define CURRENT_CELL (ct_current->province->buildings[ct_current->tank->zone_row * 30 + ct_current->tank->zone_col])
 /* Set province production, taxation and troop orders.
- * Original address: 0x0040D23D.
  */
 void   cmd_set(void)
 {
@@ -3672,7 +3615,6 @@ void   cmd_set(void)
 #undef margv
 #undef p05_channel
 /* Control electronic countermeasures.
- * Original address: 0x0040D6FA.
  */
 void   cmd_ecm(void)
 {
@@ -3719,7 +3661,6 @@ void   cmd_ecm(void)
 #undef margv
 #undef p05_channel
 /* Control the anti-missile system.
- * Original address: 0x0040D866.
  */
 void   cmd_antimissile(void)
 {
@@ -3757,7 +3698,6 @@ void   cmd_antimissile(void)
 #undef margv
 #undef p05_channel
 /* Control the hologram system.
- * Original address: 0x0040D977.
  */
 void   cmd_hologram(void)
 {
@@ -3797,7 +3737,6 @@ void   cmd_hologram(void)
 #undef margv
 #undef p05_channel
 /* Control the shield.
- * Original address: 0x0040DAD4.
  */
 void   cmd_shield(void)
 {
@@ -3834,7 +3773,6 @@ void   cmd_shield(void)
 #undef margv
 #undef p05_channel
 /* Control the defensive screen.
- * Original address: 0x0040DBCD.
  */
 void   cmd_screen(void)
 {
@@ -3887,7 +3825,6 @@ extern char nt_pool_411050[];
 #define text_e04 (nt_pool_411050 + 1712)
 #define text_e12 (nt_pool_411050 + 1726)
 /* Dispatch the sysop record dump.
- * Original address: 0x0040DCC6.
  */
 void   cmd_debug(void)
 {
@@ -3978,7 +3915,6 @@ typedef char AliasType_nt_text14;
 #define text_1072 (((AliasType_nt_text14 *)&nt_pool_411050) + 0x91e)
 #define text_a69 (((AliasType_nt_text14 *)&nt_pool_411050) + 0x321)
 /* Debug tank.
- * Original address: 0x0040DF6E.
  */
 void   debug_tank(void)
 {
@@ -4077,7 +4013,6 @@ void select_province_db(void) {
 #undef p05_channel
 #define CURRENT_CELL (ct_current->province->buildings[ct_current->tank->zone_row * 30 + ct_current->tank->zone_col])
 /* Apply a sysop province setting.
- * Original address: 0x0040E325.
  */
 void   cmd_sysop_set(void)
 {

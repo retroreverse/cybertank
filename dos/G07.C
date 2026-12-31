@@ -231,7 +231,6 @@ extern char word_super[];
 #pragma option -Og
 /*
  * Find command.
- * Original address: 07:0000.
  */
 Command far * far _loadds find_command(char far *text, Command far *table, int count)
 {
@@ -266,7 +265,6 @@ Command far * far _loadds find_command(char far *text, Command far *table, int c
 #pragma option -O-g
 /*
  * Find and dispatch a game command.
- * Original address: 07:00FF.
  */
 void far _loadds game_input(void)
 {
@@ -305,7 +303,6 @@ void far _loadds game_input(void)
 #pragma option -Og
 /*
  * Handle the HELP command.
- * Original address: 07:0218.
  */
 void far _loadds cmd_help(void)
 {
@@ -333,7 +330,6 @@ void far _loadds cmd_help(void)
 #pragma option -O-g
 /*
  * Handle the QUIT command.
- * Original address: 07:02C6.
  */
 void far _loadds cmd_quit(void)
 {
@@ -357,7 +353,6 @@ void far _loadds cmd_quit(void)
 /* 7:03C4  (part05) */
 /*
  * Handle the TOP command.
- * Original address: 07:03C4.
  */
 void far _loadds cmd_top(void)
 {
@@ -384,7 +379,6 @@ void far _loadds cmd_top(void)
 /* 7:04A6  (part05) */
 /*
  * Handle the NAME command.
- * Original address: 07:04A6.
  */
 void far _loadds cmd_name(void)
 {
@@ -428,7 +422,6 @@ void far _loadds cmd_name(void)
 #pragma option -Og
 /*
  * Handle the GIVE command.
- * Original address: 07:0744.
  */
 void far _loadds cmd_give(void)
 {
@@ -477,7 +470,6 @@ void far _loadds cmd_give(void)
 #pragma option -O-g
 /*
  * Handle the BANK command.
- * Original address: 07:09A6.
  */
 void far _loadds cmd_bank(void)
 {
@@ -509,7 +501,6 @@ void far _loadds cmd_bank(void)
 /* 7:0B60  (part05) */
 /*
  * Apply a bank loan to the account.
- * Original address: 07:0B60.
  */
 void far _loadds bank_borrow(long amount)
 {
@@ -530,7 +521,6 @@ void far _loadds bank_borrow(long amount)
 /* 7:0C89  (part05) */
 /*
  * Repay the account loan from its cash.
- * Original address: 07:0C89.
  */
 void far _loadds bank_repay(long amount)
 {
@@ -550,7 +540,6 @@ void far _loadds bank_repay(long amount)
 /* 7:0D85  (part05) */
 /*
  * Handle the REPORT command.
- * Original address: 07:0D85.
  */
 void far _loadds cmd_report(void)
 {
@@ -574,7 +563,6 @@ void far _loadds cmd_report(void)
 /* 7:0EAF  (part05) */
 /*
  * List provinces.
- * Original address: 07:0EAF.
  */
 void far _loadds list_provinces(char far *owner)
 {
@@ -603,7 +591,6 @@ void far _loadds list_provinces(char far *owner)
 /* 7:0FEF  (part05) */
 /*
  * Handle the SELF DESTRUCT command.
- * Original address: 07:0FEF.
  */
 void far _loadds cmd_self_destruct(void)
 {
@@ -641,7 +628,6 @@ void far _loadds cmd_self_destruct(void)
 #pragma option -Og
 /*
  * Handle the SEND command.
- * Original address: 07:1121.
  */
 void far _loadds cmd_send(void)
 {
@@ -674,7 +660,6 @@ void far _loadds cmd_send(void)
 #pragma option -O-g
 /*
  * Handle the ENCRYPT command.
- * Original address: 07:12C2.
  */
 void far _loadds cmd_encrypt(void)
 {
@@ -692,7 +677,6 @@ void far _loadds cmd_encrypt(void)
 /* 7:136C  (part05) */
 /*
  * Handle the SILENCE command.
- * Original address: 07:136C.
  */
 void far _loadds cmd_silence(void)
 {
@@ -706,7 +690,6 @@ void far _loadds cmd_silence(void)
 #pragma option -Og
 /*
  * Handle the WHO command.
- * Original address: 07:139B.
  */
 void far _loadds cmd_who(void)
 {
@@ -728,7 +711,6 @@ void far _loadds cmd_who(void)
 #pragma option -Od -O1 -Z-
 /*
  * Handle the VELOCITY command.
- * Original address: 07:1459.
  */
 void far _loadds cmd_velocity(void)
 {
@@ -751,7 +733,6 @@ void far _loadds cmd_velocity(void)
 /* 7:15CE  (part06) */
 /*
  * Handle the HEADING command.
- * Original address: 07:15CE.
  */
 void far _loadds cmd_heading(void)
 {
@@ -788,7 +769,6 @@ void far _loadds cmd_heading(void)
 /* 7:1809  (part06) */
 /*
  * Handle the JUMP command.
- * Original address: 07:1809.
  */
 void far _loadds cmd_jump(void)
 {
@@ -807,7 +787,6 @@ void far _loadds cmd_jump(void)
 #pragma option -Og
 /*
  * Handle the MAP command.
- * Original address: 07:18CC.
  */
 void far _loadds cmd_map(void)
 {
@@ -893,7 +872,6 @@ void far _loadds cmd_map(void)
 #pragma option -Od -O1 -Z-
 /*
  * Handle the SURVEY command.
- * Original address: 07:1C74.
  */
 void far _loadds cmd_survey(void)
 {
@@ -947,7 +925,6 @@ void far _loadds cmd_survey(void)
 /* 7:2340  (part06) */
 /*
  * Choose the description for a rating.
- * Original address: 07:2340.
  */
 char far * far _loadds rating_text(int value)
 {
@@ -965,7 +942,6 @@ char far * far _loadds rating_text(int value)
 /* 7:239A  (part06) */
 /*
  * Choose the description for a percentage.
- * Original address: 07:239A.
  */
 char far * far _loadds percent_text(int value)
 {
@@ -980,7 +956,6 @@ char far * far _loadds percent_text(int value)
 /* 7:23E5  (part06) */
 /*
  * Choose the description for a quantity.
- * Original address: 07:23E5.
  */
 char far * far _loadds quantity_text(long value)
 {
@@ -1002,7 +977,6 @@ char far * far _loadds quantity_text(long value)
 #pragma option -O2 -Os -Z-
 /*
  * Handle the TARGET command.
- * Original address: 07:24C5.
  */
 void far _loadds cmd_target(void)
 {
@@ -1036,7 +1010,6 @@ void far _loadds cmd_target(void)
 #pragma option -Od -O1 -Z-
 /*
  * Select another tank as the weapon target.
- * Original address: 07:261D.
  */
 void far _loadds target_tank(void)
 {
@@ -1066,7 +1039,6 @@ void far _loadds target_tank(void)
 /* 7:278E  (part06) */
 /*
  * Aim the weapons along a bearing.
- * Original address: 07:278E.
  */
 void far _loadds target_bearing(void)
 {
@@ -1086,7 +1058,6 @@ void far _loadds target_bearing(void)
 #pragma option -Og
 /*
  * Aim the weapons at a zone.
- * Original address: 07:27FF.
  */
 void far _loadds target_zone(void)
 {
@@ -1127,7 +1098,6 @@ void far _loadds target_zone(void)
 #pragma option -Od -O1 -Z-
 /*
  * Select the province troops as the weapon target.
- * Original address: 07:2A83.
  */
 void far _loadds target_troops(void)
 {
@@ -1163,7 +1133,6 @@ void far _loadds target_troops(void)
 /* 7:2D69  (part06) */
 /*
  * Select province resources as the weapon target.
- * Original address: 07:2D69.
  */
 void far _loadds target_resources(void)
 {
@@ -1198,7 +1167,6 @@ void far _loadds target_resources(void)
 /* 7:3033  (part06) */
 /*
  * Describe defenders.
- * Original address: 07:3033.
  */
 void far _loadds describe_defenders(void)
 {
@@ -1231,7 +1199,6 @@ void far _loadds describe_defenders(void)
 /* 7:31FB  (part06) */
 /*
  * Handle the SIGHT command.
- * Original address: 07:31FB.
  */
 void far _loadds cmd_sight(void)
 {
@@ -1266,7 +1233,6 @@ void far _loadds cmd_sight(void)
 /* 7:33BB  (part06) */
 /*
  * Handle the SCAN command.
- * Original address: 07:33BB.
  */
 void far _loadds cmd_scan(void)
 {
@@ -1313,7 +1279,6 @@ void far _loadds cmd_scan(void)
 /* 7:3784  (part06) */
 /*
  * Handle the LONG RANGE SCAN command.
- * Original address: 07:3784.
  */
 void far _loadds cmd_long_range_scan(void)
 {
@@ -1337,7 +1302,6 @@ void far _loadds cmd_long_range_scan(void)
 /* 7:38AE  (part06) */
 /*
  * Handle the SHORT RANGE SCAN command.
- * Original address: 07:38AE.
  */
 void far _loadds cmd_short_range_scan(void)
 {
@@ -1366,7 +1330,6 @@ void far _loadds cmd_short_range_scan(void)
 /* 7:399C  (part06) */
 /*
  * Draw short range scan.
- * Original address: 07:399C.
  */
 void far _loadds draw_short_range_scan(int scale)
 {
@@ -1420,7 +1383,6 @@ void far _loadds draw_short_range_scan(int scale)
 #pragma option -O2 -Os -Z-
 /*
  * Handle the DISPLAY command.
- * Original address: 07:3B82.
  */
 void far _loadds cmd_display(void)
 {
@@ -1451,7 +1413,6 @@ void far _loadds cmd_display(void)
 /* 7:3D8B  (part06) */
 /*
  * Handle the FIRE CONTROL REPORT command.
- * Original address: 07:3D8B.
  */
 void far _loadds cmd_fire_control_report(void)
 {
@@ -1496,7 +1457,6 @@ void far _loadds cmd_fire_control_report(void)
 /* 7:40FD  (part06) */
 /*
  * Handle the DAMAGE REPORT command.
- * Original address: 07:40FD.
  */
 void far _loadds cmd_damage_report(void)
 {
@@ -1545,7 +1505,6 @@ void far _loadds cmd_damage_report(void)
 #pragma option -Od -O1 -Z-
 /*
  * Damage text.
- * Original address: 07:44AC.
  */
 char far * far _loadds damage_text(int value)
 {
@@ -1561,7 +1520,6 @@ char far * far _loadds damage_text(int value)
 /* 7:4506  (part07) */
 /*
  * Choose the description for a heat level.
- * Original address: 07:4506.
  */
 char far * far _loadds heat_text(int value)
 {
@@ -1580,7 +1538,6 @@ char far * far _loadds heat_text(int value)
 #pragma option -Og
 /*
  * Handle the INCOMING REPORT command.
- * Original address: 07:456F.
  */
 void far _loadds cmd_incoming_report(void)
 {
@@ -1605,7 +1562,6 @@ void far _loadds cmd_incoming_report(void)
 /* 7:462A  (part07) */
 /*
  * Handle the HELM command.
- * Original address: 07:462A.
  */
 void far _loadds cmd_helm(void)
 {
@@ -1632,7 +1588,6 @@ void far _loadds cmd_helm(void)
 /* 7:487F  (part07) */
 /*
  * Handle the REPAIR command.
- * Original address: 07:487F.
  */
 void far _loadds cmd_repair(void)
 {
@@ -1655,7 +1610,6 @@ void far _loadds cmd_repair(void)
 /* 7:4A10  (part07) */
 /*
  * Handle the LOAD command.
- * Original address: 07:4A10.
  */
 void far _loadds cmd_load(void)
 {
@@ -1690,7 +1644,6 @@ void far _loadds cmd_load(void)
 /* 7:4C0F  (part07) */
 /*
  * Handle the LIST command.
- * Original address: 07:4C0F.
  */
 void far _loadds cmd_list(void)
 {
@@ -1712,7 +1665,6 @@ void far _loadds cmd_list(void)
 /* 7:4CAC  (part07) */
 /*
  * Handle the ADD command.
- * Original address: 07:4CAC.
  */
 void far _loadds cmd_add(void)
 {
@@ -1775,7 +1727,6 @@ void far _loadds cmd_add(void)
 /* 7:4FA5  (part07) */
 /*
  * Handle the DROP command.
- * Original address: 07:4FA5.
  */
 void far _loadds cmd_drop(void)
 {
@@ -1804,7 +1755,6 @@ void far _loadds cmd_drop(void)
 #pragma option -Og
 /*
  * Handle the BUILD command.
- * Original address: 07:508E.
  */
 void far _loadds cmd_build(void)
 {
@@ -1853,7 +1803,6 @@ void far _loadds cmd_build(void)
 /* 7:55B1  (part07) */
 /*
  * Handle the REMOVE command.
- * Original address: 07:55B1.
  */
 void far _loadds cmd_remove(void)
 {
@@ -1878,7 +1827,6 @@ void far _loadds cmd_remove(void)
 /* 7:57FB  (part07) */
 /*
  * Handle the SET command.
- * Original address: 07:57FB.
  */
 void far _loadds cmd_set(void)
 {
@@ -1943,7 +1891,6 @@ void far _loadds cmd_set(void)
 #pragma option -Od
 /*
  * Handle the ECM command.
- * Original address: 07:5CAD.
  */
 void far _loadds cmd_ecm(void)
 {
@@ -1983,7 +1930,6 @@ void far _loadds cmd_ecm(void)
 #pragma option -Og
 /*
  * Handle the ANTIMISSILE command.
- * Original address: 07:5E50.
  */
 void far _loadds cmd_antimissile(void)
 {
@@ -2004,7 +1950,6 @@ void far _loadds cmd_antimissile(void)
 /* 7:5F60  (part07) */
 /*
  * Handle the HOLOGRAM command.
- * Original address: 07:5F60.
  */
 void far _loadds cmd_hologram(void)
 {
@@ -2027,7 +1972,6 @@ void far _loadds cmd_hologram(void)
 /* 7:60AD  (part07) */
 /*
  * Handle the SHIELD command.
- * Original address: 07:60AD.
  */
 void far _loadds cmd_shield(void)
 {
@@ -2047,7 +1991,6 @@ void far _loadds cmd_shield(void)
 /* 7:619A  (part07) */
 /*
  * Handle the SCREEN command.
- * Original address: 07:619A.
  */
 void far _loadds cmd_screen(void)
 {
@@ -2067,7 +2010,6 @@ void far _loadds cmd_screen(void)
 /* 7:6287  (part07) */
 /*
  * Handle the DEBUG command.
- * Original address: 07:6287.
  */
 void far _loadds cmd_debug(void)
 {
@@ -2101,7 +2043,6 @@ void far _loadds cmd_debug(void)
 /* 7:655A  (part07) */
 /*
  * Display the tank record for sysop inspection.
- * Original address: 07:655A.
  */
 void far _loadds debug_tank(void)
 {
@@ -2146,7 +2087,6 @@ void far _loadds debug_tank(void)
 /* 7:69B1  (part07) */
 /*
  * Select province db.
- * Original address: 07:69B1.
  */
 void far _loadds select_province_db(void)
 {
@@ -2156,7 +2096,6 @@ void far _loadds select_province_db(void)
 /* 7:69D0  (part07) */
 /*
  * Handle the SYSOP SET command.
- * Original address: 07:69D0.
  */
 void far _loadds cmd_sysop_set(void)
 {

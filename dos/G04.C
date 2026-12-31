@@ -93,7 +93,6 @@ extern char letter_close[];
 #pragma option -Od -O -k-
 /*
  * Handle the tank shop input step.
- * Original address: 04:0000.
  */
 void far _loadds shop_input(void)
 {
@@ -127,7 +126,6 @@ void far _loadds shop_input(void)
 #pragma option -O1 -Og -Z-
 /*
  * Handle the tank shop start step.
- * Original address: 04:0114.
  */
 void far _loadds shop_start(void)
 {
@@ -157,7 +155,6 @@ void far _loadds shop_start(void)
 /* 4:026B  (part02) */
 /*
  * Handle the tank shop model step.
- * Original address: 04:026B.
  */
 void far _loadds shop_model(void)
 {
@@ -201,7 +198,6 @@ void far _loadds shop_model(void)
 /* 4:0547  (part02) */
 /*
  * Handle the tank shop hull step.
- * Original address: 04:0547.
  */
 void far _loadds shop_hull(void)
 {
@@ -225,7 +221,6 @@ void far _loadds shop_hull(void)
 #pragma option -Og -Z-
 /*
  * Check whether the selected hull can be bought.
- * Original address: 04:0635.
  */
 int far _loadds can_buy_hull(int item)
 {
@@ -239,7 +234,6 @@ int far _loadds can_buy_hull(int item)
 /* 4:0696  (part02) */
 /*
  * Install hull.
- * Original address: 04:0696.
  */
 void far _loadds install_hull(int item)
 {
@@ -256,7 +250,6 @@ void far _loadds install_hull(int item)
 #pragma option -O1 -Og -Z-
 /*
  * Handle the tank shop armor step.
- * Original address: 04:06FD.
  */
 void far _loadds shop_armor(void)
 {
@@ -280,7 +273,6 @@ void far _loadds shop_armor(void)
 #pragma option -Og -Z-
 /*
  * Check whether the selected armor can be bought.
- * Original address: 04:07EB.
  */
 int far _loadds can_buy_armor(int item)
 {
@@ -294,7 +286,6 @@ int far _loadds can_buy_armor(int item)
 /* 4:084C  (part02) */
 /*
  * Install armor.
- * Original address: 04:084C.
  */
 void far _loadds install_armor(int item)
 {
@@ -310,7 +301,6 @@ void far _loadds install_armor(int item)
 #pragma option -O1 -Og -Z-
 /*
  * Handle the tank shop chassis step.
- * Original address: 04:08B1.
  */
 void far _loadds shop_chassis(void)
 {
@@ -335,7 +325,6 @@ void far _loadds shop_chassis(void)
 #pragma option -Og -Z-
 /*
  * Check whether the selected chassis can be bought.
- * Original address: 04:09A4.
  */
 int far _loadds can_buy_chassis(int item)
 {
@@ -354,7 +343,6 @@ int far _loadds can_buy_chassis(int item)
 /* 4:0A73  (part02) */
 /*
  * Install chassis.
- * Original address: 04:0A73.
  */
 void far _loadds install_chassis(int item)
 {
@@ -371,7 +359,6 @@ void far _loadds install_chassis(int item)
 #pragma option -O1 -Og -Z-
 /*
  * Handle the tank shop weapon step.
- * Original address: 04:0ADE.
  */
 void far _loadds shop_weapon(void)
 {
@@ -399,7 +386,6 @@ void far _loadds shop_weapon(void)
 #pragma option -Og -Z-
 /*
  * Check whether the selected weapon can be bought.
- * Original address: 04:0C4C.
  */
 int far _loadds can_buy_weapon(int item)
 {
@@ -419,7 +405,6 @@ int far _loadds can_buy_weapon(int item)
 /* 4:0D11  (part02) */
 /*
  * Install weapon.
- * Original address: 04:0D11.
  */
 void far _loadds install_weapon(register int item, int slot)
 {
@@ -436,7 +421,6 @@ void far _loadds install_weapon(register int item, int slot)
 /* 4:0E06  (part02) */
 /*
  * Show weapon banks.
- * Original address: 04:0E06.
  */
 void far _loadds show_weapon_banks(void)
 {
@@ -457,7 +441,6 @@ void far _loadds show_weapon_banks(void)
 #pragma option -O1 -Og -Z-
 /*
  * Handle the tank shop system step.
- * Original address: 04:0E9E.
  */
 void far _loadds shop_system(void)
 {
@@ -490,7 +473,6 @@ void far _loadds shop_system(void)
 #pragma option -Og
 /*
  * Check whether the selected system can be bought.
- * Original address: 04:1031.
  */
 int far _loadds can_buy_system(int weapon)
 {
@@ -505,7 +487,6 @@ int far _loadds can_buy_system(int weapon)
 /* 4:10B6  (part03) */
 /*
  * Install system.
- * Original address: 04:10B6.
  */
 void far _loadds install_system(int weapon)
 {
@@ -521,7 +502,6 @@ void far _loadds install_system(int weapon)
 /* 4:1177  (part03) */
 /*
  * Handle the tank shop fire control step.
- * Original address: 04:1177.
  */
 void far _loadds shop_fire_control(void)
 {
@@ -542,7 +522,6 @@ void far _loadds shop_fire_control(void)
 /* 4:1267  (part03) */
 /*
  * Check whether the selected fire control can be bought.
- * Original address: 04:1267.
  */
 int far _loadds can_buy_fire_control(int armor)
 {
@@ -556,7 +535,6 @@ int far _loadds can_buy_fire_control(int armor)
 /* 4:12C8  (part03) */
 /*
  * Install fire control.
- * Original address: 04:12C8.
  */
 void far _loadds install_fire_control(int armor)
 {
@@ -567,7 +545,6 @@ void far _loadds install_fire_control(int armor)
 /* 4:12FE  (part03) */
 /*
  * Handle the tank shop tank name step.
- * Original address: 04:12FE.
  */
 void far _loadds shop_tank_name(void)
 {
@@ -582,7 +559,6 @@ void far _loadds shop_tank_name(void)
 /* 4:1362  (part03) */
 /*
  * Save new tank.
- * Original address: 04:1362.
  */
 void far _loadds save_new_tank(void)
 {
@@ -602,7 +578,6 @@ void far _loadds save_new_tank(void)
 /* 4:14BC  (part03) */
 /*
  * Create mechanoid.
- * Original address: 04:14BC.
  */
 void far _loadds create_mechanoid(int channel)
 {
@@ -665,7 +640,6 @@ void far _loadds create_mechanoid(int channel)
 /* 4:19BA  (part03) */
 /*
  * Handle the tank shop message step.
- * Original address: 04:19BA.
  */
 void far _loadds shop_message(int message,...)
 {
@@ -676,7 +650,6 @@ void far _loadds shop_message(int message,...)
 /* 4:19D9  (part03) */
 /*
  * Handle the tank shop prompt step.
- * Original address: 04:19D9.
  */
 void far _loadds shop_prompt(void)
 {
