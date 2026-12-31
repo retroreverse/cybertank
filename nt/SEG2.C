@@ -1,3 +1,5 @@
+/* SEG2.C - NT Cybertank routines from init__infct through launch_missile. */
+
 #include "CODE_ALIASES.H"
 #include "IMPORT_ALIASES.H"
 #define PART01_SEGMENT 2
@@ -16,139 +18,139 @@
 #endif
 #undef setmem
 #define setmem(p,n,v) memset((p),(v),(n))
-extern __declspec(dllimport) struct usracc * ct_usaptr;
-extern __declspec(dllimport) struct user * ct_usrptr;
-extern __declspec(dllimport) int  ct_status;
+extern __declspec(dllimport) struct usracc * ct_usaptr; /* Current caller's account record */
+extern __declspec(dllimport) struct user * ct_usrptr; /* Current channel's session record */
+extern __declspec(dllimport) int  ct_status; /* Status */
 int   read_transfer_block(void);
-extern struct btvblk * ct_accounts;
-extern struct btvblk * ct_maps;
-extern struct btvblk * ct_tanks;
-extern FILE * ct_messages;
-extern FILE * ct_log;
-extern __declspec(dllimport) struct btvblk * ct_genbb;
-extern FILE * ct_downloads[];
-extern char  ct_transfer[239];
+extern struct btvblk * ct_accounts; /* Account database handle */
+extern struct btvblk * ct_maps;   /* Province database handle */
+extern struct btvblk * ct_tanks;  /* Tank database handle */
+extern FILE * ct_messages;        /* Module message catalog */
+extern FILE * ct_log;             /* Activity log stream */
+extern __declspec(dllimport) struct btvblk * ct_genbb; /* Host database control block */
+extern FILE * ct_downloads[];     /* Downloads */
+extern char  ct_transfer[239];    /* Transfer */
 #pragma pack(4)
 typedef struct {
-    char /* +0x00 */ userid[30];
-    long /* +0x20 */ score;
-    long /* +0x24 */ ruler_score, /* +0x28 */ combat_score;
-    long /* +0x2C */ cash;
-    short /* +0x30 */ kills;
-    long /* +0x34 */ population;
-    short /* +0x38 */ flags, /* +0x3A */ last_tank_id;
-    char /* +0x3C */ nation[30];
-    long /* +0x5C */ debt, /* +0x60 */ total_borrowed;
-    char /* +0x64 */ unk_0x64[31];
+    char /* +0x00 */ userid[30];  /* BBS account identifier */
+    long /* +0x20 */ score;       /* Accumulated points */
+    long /* +0x24 */ ruler_score, /* +0x28 */ combat_score; /* Ruler score, Combat score */
+    long /* +0x2C */ cash;        /* Money carried */
+    short /* +0x30 */ kills;      /* Kills */
+    long /* +0x34 */ population;  /* Population */
+    short /* +0x38 */ flags, /* +0x3A */ last_tank_id; /* Flags, Last tank id */
+    char /* +0x3C */ nation[30];  /* Nation */
+    long /* +0x5C */ debt, /* +0x60 */ total_borrowed; /* Debt, Total borrowed */
+    char /* +0x64 */ unk_0x64[31]; /* Unk 0x64 */
 } CtAccount;
 typedef struct { int /* +0x00 */ flags, /* +0x04 */ type, /* +0x08 */ damage, /* +0x0C */ reload_time, /* +0x10 */ load_timer, /* +0x14 */ ammo; } CtWeaponSlot;
 typedef struct {
-    char /* +0x00 */ userid[30];
-    short /* +0x1E */ id;
-    char /* +0x20 */ name[30];
-    short /* +0x3E */ model, /* +0x40 */ hull, /* +0x42 */ chassis, /* +0x44 */ chassis_damage, /* +0x46 */ fire_control, /* +0x48 */ fire_control_damage, /* +0x4A */ armor;
-    short /* +0x4C */ heading, /* +0x4E */ new_heading, /* +0x50 */ top_speed, /* +0x52 */ terrain_limit, /* +0x54 */ speed, /* +0x56 */ new_speed;
-    short /* +0x58 */ prov_row, /* +0x5A */ prov_col, /* +0x5C */ zone_row, /* +0x5E */ zone_col;
-    short /* +0x60 */ max_damage, /* +0x62 */ damage, /* +0x64 */ kills;
-    short /* +0x66 */ flags;
-    CtWeaponSlot /* +0x68 */ weapons[10];
-    CtWeaponSlot /* +0x158 */ shield, /* +0x170 */ screen, /* +0x188 */ anti_missile;
+    char /* +0x00 */ userid[30];  /* BBS account identifier */
+    short /* +0x1E */ id;         /* Id */
+    char /* +0x20 */ name[30];    /* Display name */
+    short /* +0x3E */ model, /* +0x40 */ hull, /* +0x42 */ chassis, /* +0x44 */ chassis_damage, /* +0x46 */ fire_control, /* +0x48 */ fire_control_damage, /* +0x4A */ armor; /* Model, Hull, Chassis, Chassis damage, Fire control, Fire control damage, Equipped armor */
+    short /* +0x4C */ heading, /* +0x4E */ new_heading, /* +0x50 */ top_speed, /* +0x52 */ terrain_limit, /* +0x54 */ speed, /* +0x56 */ new_speed; /* Heading, New heading, Maximum movement speed, Terrain limit, Speed, New speed */
+    short /* +0x58 */ prov_row, /* +0x5A */ prov_col, /* +0x5C */ zone_row, /* +0x5E */ zone_col; /* Prov row, Prov col, Zone row, Zone col */
+    short /* +0x60 */ max_damage, /* +0x62 */ damage, /* +0x64 */ kills; /* Damage the hull can withstand, Base damage per hit, Kills */
+    short /* +0x66 */ flags;      /* Flags */
+    CtWeaponSlot /* +0x68 */ weapons[10]; /* Weapons */
+    CtWeaponSlot /* +0x158 */ shield, /* +0x170 */ screen, /* +0x188 */ anti_missile; /* Shield, Video memory and cursor settings, Anti missile */
     unsigned /* +0x1A0 */ ecm_flags;              /* flags of the ECM slot */
-    int /* +0x1A4 */ ecm_type, /* +0x1A8 */ ecm_damage, /* +0x1AC */ ecm_timer, /* +0x1B0 */ ecm_counter, /* +0x1B4 */ ecm_value;
-    CtWeaponSlot /* +0x1B8 */ hologram, /* +0x1D0 */ spare_systems[5];
-    char /* +0x248 */ unk_0x248[8];
+    int /* +0x1A4 */ ecm_type, /* +0x1A8 */ ecm_damage, /* +0x1AC */ ecm_timer, /* +0x1B0 */ ecm_counter, /* +0x1B4 */ ecm_value; /* Ecm type, Ecm damage, Ecm timer, Ecm counter, Ecm value */
+    CtWeaponSlot /* +0x1B8 */ hologram, /* +0x1D0 */ spare_systems[5]; /* Hologram, Spare systems */
+    char /* +0x248 */ unk_0x248[8]; /* Unk 0x248 */
 } CtTankRecord;
 typedef struct { int /* +0x00 */ weapon, /* +0x04 */ attacker, /* +0x08 */ distance; } CtIncoming;
 typedef struct { int /* +0x00 */ weapon, /* +0x04 */ prov_row, /* +0x08 */ prov_col, /* +0x0C */ zone_row, /* +0x10 */ zone_col, /* +0x14 */ distance; } CtOutgoing;
 typedef struct {
-    short /* +0x00 */ channel;
-    char /* +0x02 */ letter;
-    unsigned /* +0x04 */ flags;
-    int /* +0x08 */ encrypt_key, /* +0x0C */ target, /* +0x10 */ target_type;
-    int /* +0x14 */ aim_prov_row, /* +0x18 */ aim_prov_col, /* +0x1C */ aim_zone_row, /* +0x20 */ aim_zone_col;
-    int /* +0x24 */ last_attacker, /* +0x28 */ self_destruct, /* +0x2C */ combat_timer;
-    CtIncoming /* +0x30 */ incoming[10];
-    CtOutgoing /* +0xA8 */ outgoing[10];
-    CtAccount * /* +0x198 */ account;
-    CtMap * /* +0x19C */ province;
-    CtTankRecord * /* +0x1A0 */ tank;
+    short /* +0x00 */ channel;    /* Channel */
+    char /* +0x02 */ letter;      /* Letter */
+    unsigned /* +0x04 */ flags;   /* Flags */
+    int /* +0x08 */ encrypt_key, /* +0x0C */ target, /* +0x10 */ target_type; /* Encrypt key, Target, Target type */
+    int /* +0x14 */ aim_prov_row, /* +0x18 */ aim_prov_col, /* +0x1C */ aim_zone_row, /* +0x20 */ aim_zone_col; /* Aim prov row, Aim prov col, Aim zone row, Aim zone col */
+    int /* +0x24 */ last_attacker, /* +0x28 */ self_destruct, /* +0x2C */ combat_timer; /* Last attacker, Self destruct, Combat timer */
+    CtIncoming /* +0x30 */ incoming[10]; /* Incoming */
+    CtOutgoing /* +0xA8 */ outgoing[10]; /* Outgoing */
+    CtAccount * /* +0x198 */ account; /* Current player account */
+    CtMap * /* +0x19C */ province; /* Current map province */
+    CtTankRecord * /* +0x1A0 */ tank; /* Active tank record */
 } CtSession;
 typedef struct {
-    char * /* +0x00 */ name;
-    int /* +0x04 */ hull, /* +0x08 */ chassis, /* +0x0C */ fire_control, /* +0x10 */ armor;
-    int /* +0x14 */ weapons[10], /* +0x3C */ systems[10];
-    long /* +0x64 */ price;
-    int /* +0x68 */ spawn_chance, /* +0x6C */ kill_score;
+    char * /* +0x00 */ name;      /* Display name */
+    int /* +0x04 */ hull, /* +0x08 */ chassis, /* +0x0C */ fire_control, /* +0x10 */ armor; /* Hull, Chassis, Fire control, Equipped armor */
+    int /* +0x14 */ weapons[10], /* +0x3C */ systems[10]; /* Weapons, Systems */
+    long /* +0x64 */ price;       /* Purchase price */
+    int /* +0x68 */ spawn_chance, /* +0x6C */ kill_score; /* Spawn chance, Kill score */
 } CtTankType;
 #pragma pack()
 #if PART01_SEGMENT == 2
 #else
 #endif
-extern CtSession  *  ct_current;
-extern CtSession  *  ct_sessions;
-extern CtSession  *  ct_other;
-extern int  ct_extra_sessions;
-extern long  ct_start_credits;
-extern double ct_percent_scale;
+extern CtSession  *  ct_current;  /* Current */
+extern CtSession  *  ct_sessions; /* Session table indexed by channel */
+extern CtSession  *  ct_other;    /* Other */
+extern int  ct_extra_sessions;    /* Extra sessions */
+extern long  ct_start_credits;    /* Start credits */
+extern double ct_percent_scale;   /* Percent scale */
 #define ct_percent_scale 0.01
-extern int  ct_spawn_enabled, ct_spawn_x, ct_spawn_y;
-extern int  ct_world_size;
-extern char  ct_map_error[];
+extern int  ct_spawn_enabled, ct_spawn_x, ct_spawn_y; /* Spawn enabled, Spawn x, Spawn y */
+extern int  ct_world_size;        /* World size */
+extern char  ct_map_error[];      /* Map error */
 #pragma pack(4)
 typedef struct {
-    char /* +0x00 */ userid[30], /* +0x1E */ module[25];
-    int /* +0x38 */ days_used;
+    char /* +0x00 */ userid[30], /* +0x1E */ module[25]; /* BBS account identifier, Module */
+    int /* +0x38 */ days_used;    /* Days used */
     char /* +0x3C */ unused_data[52];               /* rest of the 112-byte generic record */
 } CtGeneral;
 typedef struct {
-    short /* +0x00 */ row, /* +0x02 */ col;
-    char /* +0x04 */ owner[30], /* +0x22 */ name[30];
+    short /* +0x00 */ row, /* +0x02 */ col; /* Vertical map coordinate, Horizontal map coordinate */
+    char /* +0x04 */ owner[30], /* +0x22 */ name[30]; /* Owner, Display name */
     unsigned char /* +0x40 */ terrain[15][30], /* +0x202 */ buildings[15][30];
-    short /* +0x3C4 */ loyalty, /* +0x3C6 */ education, /* +0x3C8 */ aggression;
-    short /* +0x3CA */ farming_labor, /* +0x3CC */ refining_labor, /* +0x3CE */ mining_labor;
-    short /* +0x3D0 */ grain_quality, /* +0x3D2 */ oil_quality, /* +0x3D4 */ mineral_quality;
-    short /* +0x3D6 */ grain, /* +0x3D8 */ oil, /* +0x3DA */ minerals;
-    long /* +0x3DC */ population, /* +0x3E0 */ troops, /* +0x3E4 */ max_troops;
-    short /* +0x3E8 */ growth_rate, /* +0x3EA */ levy_rate, /* +0x3EC */ tax_rate, /* +0x3EE */ orders, /* +0x3F0 */ nukes;
-    short /* +0x3F2 */ guard_percent;
-    long /* +0x3F4 */ guard_troops, /* +0x3F8 */ army_troops;
-    char /* +0x3FC */ unk_0x3FC[6];
+    short /* +0x3C4 */ loyalty, /* +0x3C6 */ education, /* +0x3C8 */ aggression; /* Loyalty, Education, Aggression */
+    short /* +0x3CA */ farming_labor, /* +0x3CC */ refining_labor, /* +0x3CE */ mining_labor; /* Farming labor, Refining labor, Mining labor */
+    short /* +0x3D0 */ grain_quality, /* +0x3D2 */ oil_quality, /* +0x3D4 */ mineral_quality; /* Grain quality, Oil quality, Mineral quality */
+    short /* +0x3D6 */ grain, /* +0x3D8 */ oil, /* +0x3DA */ minerals; /* Grain, Oil, Minerals */
+    long /* +0x3DC */ population, /* +0x3E0 */ troops, /* +0x3E4 */ max_troops; /* Population, Troops, Maximum troops */
+    short /* +0x3E8 */ growth_rate, /* +0x3EA */ levy_rate, /* +0x3EC */ tax_rate, /* +0x3EE */ orders, /* +0x3F0 */ nukes; /* Growth rate, Levy rate, Tax rate, Orders, Nukes */
+    short /* +0x3F2 */ guard_percent; /* Guard percent */
+    long /* +0x3F4 */ guard_troops, /* +0x3F8 */ army_troops; /* Guard troops, Army troops */
+    char /* +0x3FC */ unk_0x3FC[6]; /* Unk 0x3fc */
 } CtWorld;
 #pragma pack()
-extern char  ct_general_userid[], ct_general_module[];
-extern char  ct_purge_log1[], ct_purge_log2[], ct_purge_log3[], ct_purge_log4[];
+extern char  ct_general_userid[], ct_general_module[]; /* General userid, General module */
+extern char  ct_purge_log1[], ct_purge_log2[], ct_purge_log3[], ct_purge_log4[]; /* Purge log1, Purge log2, Purge log3, Purge log4 */
 short day_of_week(int);
-extern float  ct_million, ct_quarter, ct_ten;
+extern float  ct_million, ct_quarter, ct_ten; /* Million, Quarter, Ten */
 #define ct_million 1000000.0
 #define ct_quarter 0.25
 #define ct_ten 10.0
-extern double  ct_five_percent, ct_fifteen_percent;
+extern double  ct_five_percent, ct_fifteen_percent; /* Five percent, Fifteen percent */
 #define ct_five_percent 0.05
 #define ct_fifteen_percent 0.15
-extern int  ct_production_cost;
-extern char  ct_shortage_log[], ct_status_log[], ct_owner_lost_log[], ct_unnamed[];
+extern int  ct_production_cost;   /* Production cost */
+extern char  ct_shortage_log[], ct_status_log[], ct_owner_lost_log[], ct_unnamed[]; /* Shortage log, Status log, Owner lost log, Unnamed */
 char  *  format_number(long);
-extern struct module  ct_module;
-extern int  ct_module_number, ct_credit_rate, ct_interest, ct_max_tanks;
-extern int  ct_registered, ct_expired;
-extern char  * ct_module_key;
-extern char  * ct_history_file;
-extern char  * ct_help_file;
-extern long  ct_credit_limit, ct_rank_threshold;
-extern long  ct_give_minimum_balance, ct_bank_loan_limit, ct_bank_total_limit, ct_factory_cost, ct_capital_cost;
-extern int  ct_top_player_count, ct_hunt_range, ct_hunt_minimum_kills, ct_hunt_in_packs, ct_hunt_gang_up, ct_max_factories, ct_shield_absorption, ct_screen_absorption, ct_ams_intercept_chance, ct_use_color;
-extern char  ct_module_file[], ct_message_file[], ct_account_file[], ct_map_file[], ct_tank_file[];
-extern char  ct_memory_detail[];
-extern char  ct_title[], ct_memory_warning[], ct_log_file[], ct_write_mode[], ct_read_mode[], ct_log_error[];
-extern char  ct_start_log1[], ct_start_log2[], ct_start_log3[], ct_start_log4[];
-extern char  ct_unregistered_warning[], ct_expired_warning[];
-extern unsigned char  ct_sv[];
-extern FILE * ct_previous_log;
+extern struct module  ct_module;  /* Module */
+extern int  ct_module_number, ct_credit_rate, ct_interest, ct_max_tanks; /* Host-assigned module identifier, Credit rate, Interest, Maximum tanks */
+extern int  ct_registered, ct_expired; /* Module registration status, Expired */
+extern char  * ct_module_key;     /* Module key */
+extern char  * ct_history_file;   /* History file */
+extern char  * ct_help_file;      /* Help file */
+extern long  ct_credit_limit, ct_rank_threshold; /* Credit limit, Rank threshold */
+extern long  ct_give_minimum_balance, ct_bank_loan_limit, ct_bank_total_limit, ct_factory_cost, ct_capital_cost; /* Give minimum balance, Bank loan limit, Bank total limit, Factory cost, Capital cost */
+extern int  ct_top_player_count, ct_hunt_range, ct_hunt_minimum_kills, ct_hunt_in_packs, ct_hunt_gang_up, ct_max_factories, ct_shield_absorption, ct_screen_absorption, ct_ams_intercept_chance, ct_use_color; /* Ranking, hunting, defense and display options */
+extern char  ct_module_file[], ct_message_file[], ct_account_file[], ct_map_file[], ct_tank_file[]; /* Module file, Message file, Account file, Map file, Tank file */
+extern char  ct_memory_detail[];  /* Memory detail */
+extern char  ct_title[], ct_memory_warning[], ct_log_file[], ct_write_mode[], ct_read_mode[], ct_log_error[]; /* Title, Memory warning, Log file, Write mode, Read mode, Log error */
+extern char  ct_start_log1[], ct_start_log2[], ct_start_log3[], ct_start_log4[]; /* Start log1, Start log2, Start log3, Start log4 */
+extern char  ct_unregistered_warning[], ct_expired_warning[]; /* Unregistered warning, Expired warning */
+extern unsigned char  ct_sv[];    /* Host system variables */
+extern FILE * ct_previous_log;    /* Previous log */
 void send_nation_report(void);
-extern char *ct_manual_file;
-extern char ct_midnight_log_file[];
-extern char  ct_midnight_start[], ct_reset_accounts[], ct_update_worlds[], ct_world_log[];
-extern char  ct_update_accounts[], ct_account_log[], ct_rank_gained_log[], ct_rank_lost_log[], ct_credit_warning_log[], ct_midnight_done[];
+extern char *ct_manual_file;      /* Manual file */
+extern char ct_midnight_log_file[]; /* Midnight log file */
+extern char  ct_midnight_start[], ct_reset_accounts[], ct_update_worlds[], ct_world_log[]; /* Midnight start, Reset accounts, Update worlds, World log */
+extern char  ct_update_accounts[], ct_account_log[], ct_rank_gained_log[], ct_rank_lost_log[], ct_credit_warning_log[], ct_midnight_done[]; /* Update accounts, Account log, Rank gained log, Rank lost log, Credit warning log, Midnight done */
 void   update_province(CtWorld  *);
 long   tax_revenue(long, int);
 void   count_demo_day(int);
@@ -160,10 +162,10 @@ void   cmd_top(void);
 void   cmd_map(void);
 void   game_input(void);
 void   shop_input(void);
-extern __declspec(dllimport) short ct_mmucrr;
-extern __declspec(dllimport) char  ct_input[];
-extern char ct_no_manual[];
-extern char  ct_version[], ct_no_history[], ct_no_help[], ct_newline[], ct_exit_command[];
+extern __declspec(dllimport) short ct_mmucrr; /* Host menu context */
+extern __declspec(dllimport) char  ct_input[]; /* Current line of caller input */
+extern char ct_no_manual[];       /* No manual */
+extern char  ct_version[], ct_no_history[], ct_no_help[], ct_newline[], ct_exit_command[]; /* Version, No history, No help, Newline, Exit command */
 void   create_mechanoid(int);
 void   movement_tick(void);
 void   weapons_tick(void);
@@ -171,62 +173,62 @@ void   repair_tick(void);
 void   ground_forces_tick(void);
 void   mechanoid_tick(void);
 int   check_activation(char  *, char  *);
-extern unsigned char  ct_ad_counter;
-extern int  ct_ads_enabled, ct_ad_frequency, ct_ranking_enabled;
-extern CtTankType  ct_tank_types[];
-extern char  ct_unknown_type[];
-extern char  ct_transfer_format[];
+extern unsigned char  ct_ad_counter; /* Ad counter */
+extern int  ct_ads_enabled, ct_ad_frequency, ct_ranking_enabled; /* Ads enabled, Ad frequency, Ranking enabled */
+extern CtTankType  ct_tank_types[]; /* Tank types */
+extern char  ct_unknown_type[];   /* Unknown type */
+extern char  ct_transfer_format[]; /* Transfer format */
 void   send_to_channel(int channel);
 int   tank_distance(CtTankRecord  *, CtTankRecord  *);
 int   find_target(void);
 void   fire_weapon(int slot);
 void   attack_troops(void);
 void   attack_resources(void);
-extern __declspec(dllimport) int  ct_margc;
-extern __declspec(dllimport) int  ct_othusn;
-extern __declspec(dllimport) char  * ct_margv[];
-extern __declspec(dllimport) char  ct_ctype[];
+extern __declspec(dllimport) int  ct_margc; /* Number of parsed command arguments */
+extern __declspec(dllimport) int  ct_othusn; /* Other user's channel number */
+extern __declspec(dllimport) char  * ct_margv[]; /* Command arguments supplied by the host */
+extern __declspec(dllimport) char  ct_ctype[]; /* Ctype */
 #if PART01_SEGMENT == 3
 #pragma pack(4)
 typedef struct {
-    char * /* +0x00 */ name;
-    void (* /* +0x04 */ fire)(void);
-    void (* /* +0x08 */ impact)(int, int, int, int, int, int);
-    int /* +0x0C */ max_ammo, /* +0x10 */ range, /* +0x14 */ reload_time, /* +0x18 */ speed, /* +0x1C */ blast_radius;
-    unsigned /* +0x20 */ flags;
-    int /* +0x24 */ damage;
-    long /* +0x28 */ price;
+    char * /* +0x00 */ name;      /* Display name */
+    void (* /* +0x04 */ fire)(void); /* Weapon firing callback */
+    void (* /* +0x08 */ impact)(int, int, int, int, int, int); /* Handler invoked when the shot lands */
+    int /* +0x0C */ max_ammo, /* +0x10 */ range, /* +0x14 */ reload_time, /* +0x18 */ speed, /* +0x1C */ blast_radius; /* Ammunition capacity, Maximum reach, Delay between shots, Speed, Area affected around the impact point */
+    unsigned /* +0x20 */ flags;   /* Flags */
+    int /* +0x24 */ damage;       /* Base damage per hit */
+    long /* +0x28 */ price;       /* Purchase price */
 } CtWeapon;
 typedef struct {
-    char * /* +0x00 */ name;
-    int /* +0x04 */ accuracy, /* +0x08 */ target_range, /* +0x0C */ sight_range, /* +0x10 */ reliability;
-    long /* +0x14 */ price;
+    char * /* +0x00 */ name;      /* Display name */
+    int /* +0x04 */ accuracy, /* +0x08 */ target_range, /* +0x0C */ sight_range, /* +0x10 */ reliability; /* Accuracy, Target range, Sight range, Reliability */
+    long /* +0x14 */ price;       /* Purchase price */
 } CtSkill;
 typedef struct { char * /* +0x00 */ code; char * /* +0x04 */ name; } CtCloak;
 #pragma pack()
-extern CtWeapon  ct_weapons[];
-extern CtSkill  ct_skills[];
-extern CtCloak  ct_cloak;
+extern CtWeapon  ct_weapons[];    /* Weapons */
+extern CtSkill  ct_skills[];      /* Skills */
+extern CtCloak  ct_cloak;         /* Cloak */
 #pragma pack(4)
 typedef struct {
-    char * /* +0x00 */ name;
-    int /* +0x04 */ damage_bonus;
-    unsigned /* +0x08 */ immunity;
-    long /* +0x0C */ price;
+    char * /* +0x00 */ name;      /* Display name */
+    int /* +0x04 */ damage_bonus; /* Damage bonus */
+    unsigned /* +0x08 */ immunity; /* Immunity */
+    long /* +0x0C */ price;       /* Purchase price */
 } CtArmor;
 #pragma pack()
-extern CtArmor  ct_armors[];
+extern CtArmor  ct_armors[];      /* Armors */
 int   tank_bearing(CtTankRecord  *, CtTankRecord  *);
 int   zone_distance(int, int, int, int);
 void   damage_tank(CtSession  *, int, int);
-int ct_slot, ct_weapon, ct_distance, ct_bearing;
+int ct_slot, ct_weapon, ct_distance, ct_bearing; /* Slot, Weapon, Distance, Bearing */
 #endif
 
 #if PART01_SEGMENT == 2
 
 /* 0002:0000: register the module, read options, and allocate sessions. */
 #ifdef CT_BUILD_init__infct
-extern char nt_pool_40f195[];
+extern char nt_pool_40f195[];     /* Pooled literal at 40f195 */
 #define ct_general_userid (nt_pool_40f195 + 388)
 #define ct_general_module (nt_pool_40f195 + 382)
 #define ct_memory_warning (nt_pool_40f195 + 152)
@@ -250,10 +252,10 @@ extern char nt_pool_40f195[];
  */
 void   init__infct(void)
 {
-    unsigned size;
-    long memory;
-    int terminal_count;
-    CtGeneral general;
+    unsigned size;                /* Size */
+    long memory;                  /* Memory */
+    int terminal_count;           /* Terminal count */
+    CtGeneral general;            /* General */
     register int i;
     stzcpy(ct_module.descrp, gmdnam(ct_module_file), 25);
     ct_module_number = register_module(&ct_module);
@@ -560,7 +562,7 @@ short module_input(void);
  */
 int   count_user_tanks(void)
 {
-    int count = 0;
+    int count = 0;                /* Count */
     setbtv(ct_tanks);
     stzcpy(ct_current->tank->userid, ct_usaptr->userid, 30);
     ct_current->tank->id = 0;
@@ -584,7 +586,7 @@ int   count_user_tanks(void);
  */
 int   list_user_tanks(void)
 {
-    int count = 0;
+    int count = 0;                /* Count */
     setbtv(ct_tanks);
     stzcpy(ct_current->tank->userid, ct_usaptr->userid, 30);
     ct_current->tank->id = 0;
@@ -616,8 +618,8 @@ int   list_user_tanks(void);
  */
 int   module_logon(void)
 {
-    CtAccount account;
-    int count = 0;
+    CtAccount account;            /* Current player account */
+    int count = 0;                /* Count */
     if (ct_ads_enabled || ct_ranking_enabled) {
         setmbk(ct_messages);
         if (ct_ads_enabled && ++ct_ad_counter % ct_ad_frequency == 0) {
@@ -676,9 +678,9 @@ void   reset_session(int channel)
 {
     
 
-    short map_key[2];
-    CtSession  *session;
-    int row, column, found;
+    short map_key[2];             /* Map key */
+    CtSession  *session;          /* Session */
+    int row, column, found;       /* Vertical map coordinate, Column, Found */
     session = &ct_sessions[channel];
     /* The session keeps the base array's selector. (sic). */
     session->letter = channel + 'A';
@@ -797,7 +799,7 @@ void   module_delete_user(char  *key);
 
 /* 0002:1590: run midnight accounting and rebuild the activity log. */
 #ifdef CT_BUILD_module_midnight
-extern char nt_pool_40f195[];
+extern char nt_pool_40f195[];     /* Pooled literal at 40f195 */
 #define ct_log_file (nt_pool_40f195 + -29)
 #define ct_read_mode (nt_pool_40f195 + 21)
 #define ct_midnight_start (nt_pool_40f195 + 632)
@@ -815,9 +817,9 @@ extern char nt_pool_40f195[];
  */
 void   module_midnight(void)
 {
-    float interest;
-    CtWorld world;
-    CtAccount account;
+    float interest;               /* Interest */
+    CtWorld world;                /* World */
+    CtAccount account;            /* Current player account */
     usrnum = -1;
     shocst(ct_midnight_start, ct_title);
     shocst(ct_reset_accounts, ct_title);
@@ -919,12 +921,12 @@ void   module_midnight(void);
  */
 void   update_province(CtWorld  *world)
 {
-    long investment;
-    float funds, capacity, excess;
-    long lost;
-    float fraction;
-    int old_status;
-    int chance, row, column;
+    long investment;              /* Investment */
+    float funds, capacity, excess; /* Funds, Capacity, Excess */
+    long lost;                    /* Lost */
+    float fraction;               /* Fraction */
+    int old_status;               /* Old status */
+    int chance, row, column;      /* Chance, Vertical map coordinate, Column */
     world->grain += world->farming_labor * ct_percent_scale * world->grain_quality + world->grain_quality;
     world->oil += world->refining_labor * ct_percent_scale * world->oil_quality + world->oil_quality;
     world->minerals += world->mining_labor * ct_percent_scale * world->mineral_quality + world->mineral_quality;
@@ -1020,7 +1022,7 @@ void   update_province(CtWorld  *world);
  */
 long   tax_revenue(long amount, int percentage)
 {
-    long result;
+    long result;                  /* Result */
     result = percentage * ct_percent_scale * amount / 2.0;
     return result;
 }
@@ -1099,7 +1101,7 @@ void   module_status(void);
 int   read_transfer_block(void)
 {
     int i;
-    register int character;
+    register int character;       /* Result from fgetc */
     setmem(ct_transfer, 239, 0);
     for (i = 0; i < 239; ++i) {
         if ((character = fgetc(ct_downloads[usrnum])) == EOF) {
@@ -1120,8 +1122,8 @@ int   read_transfer_block(void);
  */
 void   count_demo_day(int force)
 {
-    CtAccount account;
-    CtGeneral general;
+    CtAccount account;            /* Current player account */
+    CtGeneral general;            /* General */
     stzcpy(general.userid, ct_general_userid, 30);
     stzcpy(general.module, ct_general_module, 25);
     setbtv(ct_genbb);
@@ -1157,7 +1159,7 @@ void   count_demo_day(int force)
 void   count_demo_day(int);
 #endif
 #else
-extern char  ct_fatal_message[];
+extern char  ct_fatal_message[];  /* Fatal message */
 /* 0003:0000: fatal module error. */
 #ifdef CT_BUILD_impact_not_a_missile
 /* Fatal module error.
@@ -1293,8 +1295,8 @@ void   fire_weapon(int slot);
  */
 int   find_target(void)
 {
-    int result;
-    int target = ct_current->target;
+    int result;                   /* Result */
+    int target = ct_current->target; /* Target */
     if (ct_current->target_type == 2 && target >= 0 &&
         target < nterms + ct_extra_sessions &&
         (ct_sessions[target].flags & 1) &&
@@ -1320,7 +1322,7 @@ int   find_target(void);
  */
 void   fire_direct(void)
 {
-    CtSession  *target;
+    CtSession  *target;           /* Target */
     int i;
     if (ct_current->target_type == 2) {
         if (ct_armors[ct_other->tank->armor].immunity & ct_weapons[ct_weapon].flags) {

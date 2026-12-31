@@ -1,3 +1,5 @@
+/* part04.c - DOS Cybertank routines from tank_bearing through run_antimissile. */
+
 #include <stddef.h>
 #include "gcomm.h"
 #include "majorbbs.h"
@@ -11,16 +13,16 @@
  * required by the observed register and switch-selector code generation.
  */
 
-extern int far neutral_zone_col;
+extern int far neutral_zone_col;  /* Neutral zone col */
 
-extern int far neutral_zone_row;
+extern int far neutral_zone_row;  /* Neutral zone row */
 
-extern int far neutral_zone_enabled;
+extern int far neutral_zone_enabled; /* Neutral zone enabled */
 
  /* 0009:06ab, stride 0xd9 */
-extern int far nterms;
+extern int far nterms;            /* Number of terminal slots */
  /* MAJORBBS ordinal 437 */
-extern int far usrnum;
+extern int far usrnum;            /* Current BBS channel number */
  /* MAJORBBS ordinal 628 */
  /* MAJORBBS ordinal 463 */
  /* MAJORBBS ordinal 113 */
@@ -53,106 +55,107 @@ extern int far usrnum;
 #define PART04_SEG 5
 #endif
 
-extern Session far *far current_session;
+extern Session far *far current_session; /* Active channel state */
 
-extern char north_text[];
+extern char north_text[];         /* Used by heading_name */
 
-extern char northeast_text[];
+extern char northeast_text[];     /* Used by heading_name */
 
-extern char east_text[];
+extern char east_text[];          /* Used by heading_name */
 
-extern char southeast_text[];
+extern char southeast_text[];     /* Used by heading_name */
 
-extern char south_text[];
+extern char south_text[];         /* Used by heading_name */
 
-extern char southwest_text[];
+extern char southwest_text[];     /* Used by heading_name */
 
-extern char west_text[];
+extern char west_text[];          /* Used by heading_name */
 
-extern char northwest_text[];
+extern char northwest_text[];     /* Used by heading_name */
 
-extern char no_heading_text[];
+extern char no_heading_text[];    /* Used by heading_name */
 
-extern char effortlessly_text[];
+extern char effortlessly_text[];  /* Used by victory_text */
 
-extern char handily_text[];
+extern char handily_text[];       /* Used by victory_text */
 
-extern char defeated_text[];
+extern char defeated_text[];      /* Used by victory_text */
 
-extern char narrowly_text[];
+extern char narrowly_text[];      /* Used by victory_text */
 
-extern char barely_text[];
+extern char barely_text[];        /* Used by victory_text */
 
-extern char easily_text[];
+extern char easily_text[];        /* Used by victory_text */
 
-extern char miraculously_text[];
+extern char miraculously_text[];  /* Used by victory_text */
 
-extern int far map_size;
+extern int far map_size;          /* Map size */
 
-extern int far weapon_type_count;
+extern int far weapon_type_count; /* Weapon type count */
 
-extern int far antimissile_percent;
+extern int far antimissile_percent; /* Antimissile percent */
 
-extern char incoming_error[];
+extern char incoming_error[];     /* Incoming error */
 
-extern char outgoing_error[];
+extern char outgoing_error[];     /* Outgoing error */
 
-extern char missile_error_format[];
+extern char missile_error_format[]; /* Missile error format */
 
-extern int far mechanoid_count;
+extern int far mechanoid_count;   /* Mechanoid count */
 
-extern Session far *far sessions;
+extern Session far *far sessions; /* Session table indexed by channel */
 
-extern FILE *far infct_messages;
+extern FILE *far infct_messages; /* Game message catalog */
 
-extern WeaponType far weapon_types[16];
+extern WeaponType far weapon_types[16]; /* Weapon types */
 
-extern SystemType far system_types[5];
+extern SystemType far system_types[5]; /* System types */
 
-extern Terrain far terrain_types[7];
+extern Terrain far terrain_types[7]; /* Terrain symbols and combat modifiers */
 
-extern TankModel far tank_models[14];
+extern TankModel far tank_models[14]; /* Tank models */
 
-extern FILE *far daily_log;
+extern FILE *far daily_log; /* Daily activity log stream */
 
-extern struct btvblk far *far tank_db;
+extern struct btvblk far *far tank_db; /* Btrieve handle for tank records */
 
-extern char combat_log[];
+extern char combat_log[];         /* Combat log */
 
-extern char province_number_format[];
+extern char province_number_format[]; /* Province number format */
 
-extern char province_text_format[];
+extern char province_text_format[]; /* Used by destroy_tank */
 
-extern char guard_won_log[];
+extern char guard_won_log[];      /* Guard won log */
 
-extern char army_won_log[];
+extern char army_won_log[];       /* Army won log */
 
-extern char far scratch_text[80];
+extern char far scratch_text[80]; /* Shared by attack_troops and destroy_tank */
 
-extern struct user far *far user;
+extern struct user far *far user; /* Host user record */
 
-extern ChassisType far chassis_types[5];
+extern ChassisType far chassis_types[5]; /* Chassis types */
 
-extern FireControlType far fire_control_types[5];
+extern FireControlType far fire_control_types[5]; /* Fire control types */
 
-extern int far shield_absorption;
+extern int far shield_absorption; /* Shield absorption */
 
-extern int far screen_absorption;
+extern int far screen_absorption; /* Screen absorption */
 
-extern struct btvblk far *far province_db;
+extern struct btvblk far *far province_db; /* Btrieve handle for map provinces */
 
-extern int load_key[2];
+extern int load_key[2];           /* Load key */
 
-extern char province_read_error[];
+extern char province_read_error[]; /* Province read error */
 
-extern char hull_text[];
+extern char hull_text[];          /* Used by repair_tank */
 
 #if PART04_SEG == 5
 #ifndef PART04_SWITCH_ONLY
 /* 0005:072e */
+/* Find the bearing from one tank to another. */
 int far _loadds tank_bearing(Tank far *a,Tank far *b)
 {
-    int result;
+    int result;                   /* Result from zone_bearing */
     result=zone_bearing(a->prov_col*30+a->zone_col,
         map_size*15-(a->prov_row*15+a->zone_row),
         b->prov_col*30+b->zone_col,
@@ -162,9 +165,9 @@ int far _loadds tank_bearing(Tank far *a,Tank far *b)
 /* 0005:07a8: signed bearing from the positive vertical axis. */
 int far _loadds zone_bearing(int x1,int y1,int x2,int y2)
 {
-    int result;
-    int dx=x2-x1,dy=y2-y1;
-    double distance,ratio,angle;
+    int result;                   /* Result */
+    int dx=x2-x1,dy=y2-y1;        /* Dx */
+    double distance,ratio,angle;  /* Result from sqrt, Ratio, Result from asin */
     distance=sqrt(pow(dx,2.0)+pow(dy,2.0));
     if(distance==0) return 0;
     ratio=dx/distance;
@@ -181,9 +184,10 @@ int far _loadds zone_bearing(int x1,int y1,int x2,int y2)
 /* Copy propagation removes the switch selector temporary in this routine. */
 #pragma option -Op
 /* 0005:08d2 */
+/* Return the compass name for a heading. */
 char far * far _loadds heading_name(int heading)
 {
-    char far *name;
+    char far *name;               /* Display name */
     switch(heading) {
     case 0:name=north_text;break;
     case 45:name=northeast_text;break;
@@ -217,23 +221,26 @@ int far _loadds nearest_heading(int angle)
     return 180;
 }
 /* 0005:09d8 */
+/* Count buildings. */
 int far _loadds count_buildings(int mask)
 {
-    int count=0,row,column;
+    int count=0,row,column;       /* Count */
     for(row=0;row<15;row++)
         for(column=0;column<30;column++)
             if(mask & current_session->province->buildings[row * 30 + column]) count++;
     return count;
 }
 /* 0005:0a1f */
+/* Return the cover offered by the current terrain. */
 short far _loadds terrain_cover(Session far *actor)
 {
-    short terrain,result;
+    short terrain,result;         /* Terrain, Result */
     terrain=actor->province->terrain[actor->tank->zone_row*30+actor->tank->zone_col];
     result=terrain_types[terrain].cover;
     return result;
 }
 /* 0005:0a74 */
+/* Test whether the tank occupies the neutral province. */
 short far _loadds in_neutral_zone(Session far *actor)
 {
     if(neutral_zone_enabled && actor->tank->prov_row==neutral_zone_row &&
@@ -241,6 +248,7 @@ short far _loadds in_neutral_zone(Session far *actor)
     return 0;
 }
 /* 0005:0ac4 */
+/* Damage tank. */
 void far _loadds damage_tank(Session far *actor,int damage,int attacker)
 {
     if(actor->channel>nterms && attacker>=0 && attacker<nterms) {
@@ -269,10 +277,11 @@ flush:
     }
 }
 /* 0005:0c0f */
+/* Damage component. */
 void far _loadds damage_component(Session far *actor,int damage)
 {
-    int slot;
-    int roll=rand()%101;
+    int slot;                     /* Result from rand */
+    int roll=rand()%101;          /* Roll */
     if(roll<30) {
         slot=rand()%10;
         if(actor->tank->weapons[slot].flags&1) {
@@ -312,9 +321,9 @@ void far _loadds damage_component(Session far *actor,int damage)
 /* 0005:0e8f: award the attacker and retire the destroyed tank. */
 void far _loadds destroy_tank(Session far *actor)
 {
-    Session far *attacker;
-    long cash,points;
-    int victim,killer;
+    Session far *attacker;        /* Attacker */
+    long cash,points;             /* Money carried, Points */
+    int victim,killer;            /* Victim, Killer */
     victim=actor->channel;
     killer=actor->last_attacker;
     if(killer>=0 && killer<=nterms+mechanoid_count && (sessions[killer].flags&1)) {
@@ -368,10 +377,11 @@ void far _loadds destroy_tank(Session far *actor)
     }
 }
 /* 0005:1392 */
+/* Choose the victory description from the opposing strengths. */
 char far * far _loadds victory_text(int strength,int resistance)
 {
-    char far *description;
-    int percent=(double)strength/(double)resistance*100.0;
+    char far *description;        /* Description */
+    int percent=(double)strength/(double)resistance*100.0; /* Percent */
     if(percent<5) description=effortlessly_text;
     else if(percent>=20) {
         if(percent<40) description=handily_text;
@@ -384,9 +394,10 @@ char far * far _loadds victory_text(int strength,int resistance)
     return description;
 }
 /* 0005:142f */
+/* Load province. */
 int far _loadds load_province(int x,int y)
 {
-    int found;
+    int found;                    /* Result from obtbtv */
     setbtv(province_db);
     load_key[0]=x;
     load_key[1]=y;
@@ -400,6 +411,7 @@ int far _loadds load_province(int x,int y)
 #endif
 #else
 /* 0006:0000 */
+/* Advance the tanks for this movement tick. */
 void far _loadds movement_tick(void)
 {
     int i;
@@ -416,9 +428,10 @@ void far _loadds movement_tick(void)
     rtkick(10,movement_tick);
 }
 /* 0006:01e0 */
+/* Move tank. */
 void far _loadds move_tank(void)
 {
-    int row,column,x,y,changed,terrain;
+    int row,column,x,y,changed,terrain; /* Vertical map coordinate, Column, Changed, Terrain */
     row=current_session->tank->zone_row;
     column=current_session->tank->zone_col;
     x=current_session->tank->prov_row;
@@ -469,6 +482,7 @@ void far _loadds move_tank(void)
     }
 }
 /* 0006:056b */
+/* Advance weapon reloads and missiles for this tick. */
 void far _loadds weapons_tick(void)
 {
     setmbk(infct_messages);
@@ -485,6 +499,7 @@ void far _loadds weapons_tick(void)
     rtkick(7,weapons_tick);
 }
 /* 0006:063f */
+/* Reload weapons. */
 void far _loadds reload_weapons(void)
 {
     int i;
@@ -499,6 +514,7 @@ void far _loadds reload_weapons(void)
     }
 }
 /* 0006:0125 */
+/* Turn tank. */
 void far _loadds turn_tank(void)
 {
     current_session->tank->heading=current_session->tank->new_heading;
@@ -506,6 +522,7 @@ void far _loadds turn_tank(void)
     send_to_channel(usrnum);
 }
 /* 0006:0188 */
+/* Change speed. */
 void far _loadds change_speed(void)
 {
     if(current_session->tank->new_speed>current_session->tank->speed)
@@ -513,9 +530,10 @@ void far _loadds change_speed(void)
     else current_session->tank->speed--;
 }
 /* 0006:06ed */
+/* Advance incoming. */
 void far _loadds advance_incoming(void)
 {
-    int type,slot,total;
+    int type,slot,total;          /* Type, Slot, Total */
     for(slot=0;slot<10;slot++) {
         type=current_session->incoming[slot].weapon;
         if(type>0) {
@@ -550,9 +568,10 @@ void far _loadds advance_incoming(void)
     }
 }
 /* 0006:095f */
+/* Advance outgoing. */
 void far _loadds advance_outgoing(void)
 {
-    int slot,type;
+    int slot,type;                /* Slot, Type */
     for(slot=0;slot<10;slot++) {
         type=current_session->outgoing[slot].weapon;
         if(type>0) {
@@ -580,6 +599,7 @@ void far _loadds advance_outgoing(void)
     }
 }
 /* 0006:0b5b */
+/* Repair tick. */
 void far _loadds repair_tick(void)
 {
     setmbk(infct_messages);
@@ -598,8 +618,8 @@ void far _loadds repair_tick(void)
 /* 0006:0c5a: repair and recharge active equipment. */
 void far _loadds repair_tank(void)
 {
-    int rate,i;
-    int equipment_type;
+    int rate,i;                   /* Rate */
+    int equipment_type;           /* Equipment type */
     if(current_session->tank->flags&1) rate=10;
     else rate=2;
     for(i=0;i<10;i++) {
@@ -676,6 +696,7 @@ void far _loadds repair_tank(void)
 }
 
 /* 0006:1201 */
+/* Run antimissile. */
 void far _loadds run_antimissile(void)
 {
     if((current_session->tank->systems[2].flags&2) &&

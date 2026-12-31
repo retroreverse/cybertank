@@ -3,16 +3,16 @@
 #pragma codeseg CT_VALIDATE
 
 typedef struct CtCodeRow {
-    char * /* +0x00 */ module;
-    char * /* +0x04 */ description;
-    char /* +0x08 */ matrix[10][10];
+    char * /* +0x00 */ module;    /* Module */
+    char * /* +0x04 */ description; /* Description */
+    char /* +0x08 */ matrix[10][10]; /* Matrix */
 } CtCodeRow;
 
-extern CtCodeRow ct_code_rows[20];
-extern __declspec(dllimport) char bturno[];
+extern CtCodeRow ct_code_rows[20]; /* Code rows */
+extern __declspec(dllimport) char bturno[]; /* Bturno */
 
-char ct_derived_key[9];
-CtCodeRow *ct_found_row;
+char ct_derived_key[9];           /* Derived key */
+CtCodeRow *ct_found_row;          /* Found row */
 
 static char *decode_activation(char *row, const char *number);
 static CtCodeRow *find_activation(const char *module, CtCodeRow *rows, int count);
@@ -33,23 +33,24 @@ int check_activation(char *module, char *key)
  */
 static char *decode_activation(char *row, const char *number)
 {
-    int column = (unsigned char)number[7] - '0';
+    int column = (unsigned char)number[7] - '0'; /* Column */
     int i;
     for (i = 0; i < 8; ++i) {
-        unsigned int digit = (unsigned char)number[i] - '0';
+        unsigned int digit = (unsigned char)number[i] - '0'; /* Digit */
         ct_derived_key[i] = (row + 10 * column)[digit + 8];
     }
     ct_derived_key[8] = 0;
     return ct_derived_key;
 }
 
+/* Look up the module's registration entry. */
 static CtCodeRow *find_activation(const char *module, CtCodeRow *rows, int count)
 {
-    CtCodeRow *left = rows;
-    CtCodeRow *right = rows + count - 1;
+    CtCodeRow *left = rows;       /* Left */
+    CtCodeRow *right = rows + count - 1; /* Right */
     while (left <= right) {
-        CtCodeRow *middle = left + (right - left) / 2;
-        int comparison;
+        CtCodeRow *middle = left + (right - left) / 2; /* Middle */
+        int comparison;           /* Result from strcmp */
         if ((comparison = strcmp(module, middle->module)) < 0) {
             if (middle == left)
                 break;

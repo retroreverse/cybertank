@@ -7,173 +7,173 @@
 #include "majorbbs.h"
 #include "cybtank.h"
 
-extern char command_question[2];
-extern char command_add[4];
-extern char command_ams[2];
-extern char command_s[2];
-extern char command_bank[5];
-extern char command_build[6];
-extern char command_dcr[4];
-extern char command_debug[6];
-extern char command_display[8];
-extern char command_drop[5];
-extern char command_e[2];
-extern char command_ecm[4];
-extern char command_enc[4];
-extern char command_fcr[4];
-extern char command_fire[5];
-extern char command_give[5];
-extern char command_helm[5];
-extern char command_help[5];
-extern char command_holo[5];
-extern char command_icr[4];
-extern char command_jump[5];
-extern char command_list[5];
-extern char command_load[5];
-extern char command_lrs[4];
-extern char command_map[4];
-extern char command_n[2];
-extern char command_name[5];
-extern char command_ne[3];
-extern char command_nw[1];
-extern char command_w[2];
-extern char command_quit[5];
-extern char command_remove[7];
-extern char command_repair[7];
-extern char command_rpt[4];
-extern char command_scan[5];
-extern char command_scr[4];
-extern char command_se[3];
-extern char command_self[5];
-extern char command_send[5];
-extern char command_set[4];
-extern char command_shi[4];
-extern char command_sight[6];
-extern char command_silence[8];
-extern char command_srs[4];
-extern char command_sset[5];
-extern char command_survey[7];
-extern char command_sw[3];
-extern char command_target[7];
-extern char command_top[4];
-extern char command_velocity[9];
-extern char command_who[4];
-extern char command_x[2];
-extern char topic_1[2];
-extern char topic_2[2];
-extern char topic_3[2];
-extern char topic_4[2];
-extern char topic_5[2];
-extern char topic_6[2];
-extern char topic_7[2];
-extern char topic_8[2];
-extern char topic_9[2];
-extern char topic_10[3];
-extern char topic_11[3];
-extern char topic_12[3];
-extern char topic_13[3];
-extern char topic_14[3];
-extern char topic_16[3];
-extern char topic_17[3];
-extern char topic_18[3];
-extern char topic_19[3];
-extern char topic_20[3];
-extern char topic_21[3];
-extern char topic_23[3];
-extern char topic_24[3];
-extern char topic_26[3];
-extern char topic_27[3];
-extern char topic_28[3];
-extern char topic_29[3];
-extern char topic_30[3];
-extern char topic_31[3];
-extern char topic_32[3];
-extern char topic_33[3];
-extern char topic_34[3];
-extern char topic_35[3];
-extern char topic_36[3];
-extern char topic_37[3];
-extern char topic_38[3];
-extern char topic_39[3];
-extern char topic_40[3];
-extern char topic_41[3];
-extern char topic_42[3];
-extern char topic_50[3];
-extern char topic_51[3];
-extern char topic_52[3];
-extern char topic_53[3];
-extern char topic_54[3];
-extern char topic_55[3];
-extern char topic_56[3];
-extern char topic_57[3];
-extern char topic_58[3];
-extern char topic_59[3];
-extern char topic_60[3];
-extern char topic_61[3];
-extern char topic_62[3];
-extern char topic_63[3];
-extern char topic_64[3];
-extern char topic_65[3];
-extern char topic_66[3];
-extern char topic_67[3];
-extern char topic_68[3];
-extern char topic_add[4];
-extern char topic_ams[2];
-extern char topic_armor[6];
-extern char topic_bank[5];
-extern char topic_bui[4];
-extern char topic_chassis[8];
-extern char topic_dcr[4];
-extern char topic_defenses[9];
-extern char topic_dis[4];
-extern char topic_drop[5];
-extern char topic_ecm[4];
-extern char topic_enc[4];
-extern char topic_fcr[4];
-extern char topic_fire[3];
-extern char topic_general[8];
-extern char topic_give[5];
-extern char topic_helm[5];
-extern char topic_help[5];
-extern char topic_holo[5];
-extern char topic_icr[4];
-extern char topic_industry[9];
-extern char topic_list[5];
-extern char topic_load[5];
-extern char topic_lrs[4];
-extern char topic_map[4];
-extern char topic_movement[9];
-extern char topic_nam[4];
-extern char topic_new[2];
-extern char topic_nuc[4];
-extern char topic_pop[4];
-extern char topic_prov[5];
-extern char topic_quick[6];
-extern char topic_remove[7];
-extern char topic_rep[4];
-extern char topic_resource[9];
-extern char topic_rpt[4];
-extern char topic_sca[4];
-extern char topic_score[6];
-extern char topic_self[5];
-extern char topic_sen[2];
-extern char topic_set[4];
-extern char topic_shi[4];
-extern char topic_sig[4];
-extern char topic_sil[4];
-extern char topic_srs[4];
-extern char topic_stra[5];
-extern char topic_sur[4];
-extern char topic_targ[5];
-extern char topic_terrain[8];
-extern char topic_topics[7];
-extern char topic_top[4];
-extern char topic_troops[7];
-extern char topic_vel[4];
-extern char topic_weapons[8];
-extern char topic_who[4];
+extern char command_question[2];  /* Command keyword for question */
+extern char command_add[4];       /* Command keyword for add */
+extern char command_ams[2];       /* Command keyword for ams */
+extern char command_s[2];         /* Command keyword for s */
+extern char command_bank[5];      /* Command keyword for bank */
+extern char command_build[6];     /* Command keyword for build */
+extern char command_dcr[4];       /* Command keyword for dcr */
+extern char command_debug[6];     /* Command keyword for debug */
+extern char command_display[8];   /* Command keyword for display */
+extern char command_drop[5];      /* Command keyword for drop */
+extern char command_e[2];         /* Command keyword for e */
+extern char command_ecm[4];       /* Command keyword for ecm */
+extern char command_enc[4];       /* Command keyword for enc */
+extern char command_fcr[4];       /* Command keyword for fcr */
+extern char command_fire[5];      /* Command keyword for fire */
+extern char command_give[5];      /* Command keyword for give */
+extern char command_helm[5];      /* Command keyword for helm */
+extern char command_help[5];      /* Command keyword for help */
+extern char command_holo[5];      /* Command keyword for holo */
+extern char command_icr[4];       /* Command keyword for icr */
+extern char command_jump[5];      /* Command keyword for jump */
+extern char command_list[5];      /* Command keyword for list */
+extern char command_load[5];      /* Command keyword for load */
+extern char command_lrs[4];       /* Command keyword for lrs */
+extern char command_map[4];       /* Command keyword for map */
+extern char command_n[2];         /* Command keyword for n */
+extern char command_name[5];      /* Command keyword for name */
+extern char command_ne[3];        /* Command keyword for ne */
+extern char command_nw[1];        /* Command keyword for nw */
+extern char command_w[2];         /* Command keyword for w */
+extern char command_quit[5];      /* Command keyword for quit */
+extern char command_remove[7];    /* Command keyword for remove */
+extern char command_repair[7];    /* Command keyword for repair */
+extern char command_rpt[4];       /* Command keyword for rpt */
+extern char command_scan[5];      /* Command keyword for scan */
+extern char command_scr[4];       /* Command keyword for screen */
+extern char command_se[3];        /* Command keyword for se */
+extern char command_self[5];      /* Command keyword for self */
+extern char command_send[5];      /* Command keyword for send */
+extern char command_set[4];       /* Command keyword for set */
+extern char command_shi[4];       /* Command keyword for shi */
+extern char command_sight[6];     /* Command keyword for sight */
+extern char command_silence[8];   /* Command keyword for silence */
+extern char command_srs[4];       /* Command keyword for srs */
+extern char command_sset[5];      /* Command keyword for sset */
+extern char command_survey[7];    /* Command keyword for survey */
+extern char command_sw[3];        /* Command keyword for sw */
+extern char command_target[7];    /* Command keyword for target */
+extern char command_top[4];       /* Command keyword for top */
+extern char command_velocity[9];  /* Command keyword for velocity */
+extern char command_who[4];       /* Command keyword for who */
+extern char command_x[2];         /* Command keyword for x */
+extern char topic_1[2];           /* Help topic for 1 */
+extern char topic_2[2];           /* Help topic for 2 */
+extern char topic_3[2];           /* Help topic for 3 */
+extern char topic_4[2];           /* Help topic for 4 */
+extern char topic_5[2];           /* Help topic for 5 */
+extern char topic_6[2];           /* Help topic for 6 */
+extern char topic_7[2];           /* Help topic for 7 */
+extern char topic_8[2];           /* Help topic for 8 */
+extern char topic_9[2];           /* Help topic for 9 */
+extern char topic_10[3];          /* Help topic for 10 */
+extern char topic_11[3];          /* Help topic for 11 */
+extern char topic_12[3];          /* Help topic for 12 */
+extern char topic_13[3];          /* Help topic for 13 */
+extern char topic_14[3];          /* Help topic for 14 */
+extern char topic_16[3];          /* Help topic for 16 */
+extern char topic_17[3];          /* Help topic for 17 */
+extern char topic_18[3];          /* Help topic for 18 */
+extern char topic_19[3];          /* Help topic for 19 */
+extern char topic_20[3];          /* Help topic for 20 */
+extern char topic_21[3];          /* Help topic for 21 */
+extern char topic_23[3];          /* Help topic for 23 */
+extern char topic_24[3];          /* Help topic for 24 */
+extern char topic_26[3];          /* Help topic for 26 */
+extern char topic_27[3];          /* Help topic for 27 */
+extern char topic_28[3];          /* Help topic for 28 */
+extern char topic_29[3];          /* Help topic for 29 */
+extern char topic_30[3];          /* Help topic for 30 */
+extern char topic_31[3];          /* Help topic for 31 */
+extern char topic_32[3];          /* Help topic for 32 */
+extern char topic_33[3];          /* Help topic for 33 */
+extern char topic_34[3];          /* Help topic for 34 */
+extern char topic_35[3];          /* Help topic for 35 */
+extern char topic_36[3];          /* Help topic for 36 */
+extern char topic_37[3];          /* Help topic for 37 */
+extern char topic_38[3];          /* Help topic for 38 */
+extern char topic_39[3];          /* Help topic for 39 */
+extern char topic_40[3];          /* Help topic for 40 */
+extern char topic_41[3];          /* Help topic for 41 */
+extern char topic_42[3];          /* Help topic for 42 */
+extern char topic_50[3];          /* Help topic for 50 */
+extern char topic_51[3];          /* Help topic for 51 */
+extern char topic_52[3];          /* Help topic for 52 */
+extern char topic_53[3];          /* Help topic for 53 */
+extern char topic_54[3];          /* Help topic for 54 */
+extern char topic_55[3];          /* Help topic for 55 */
+extern char topic_56[3];          /* Help topic for 56 */
+extern char topic_57[3];          /* Help topic for 57 */
+extern char topic_58[3];          /* Help topic for 58 */
+extern char topic_59[3];          /* Help topic for 59 */
+extern char topic_60[3];          /* Help topic for 60 */
+extern char topic_61[3];          /* Help topic for 61 */
+extern char topic_62[3];          /* Help topic for 62 */
+extern char topic_63[3];          /* Help topic for 63 */
+extern char topic_64[3];          /* Help topic for 64 */
+extern char topic_65[3];          /* Help topic for 65 */
+extern char topic_66[3];          /* Help topic for 66 */
+extern char topic_67[3];          /* Help topic for 67 */
+extern char topic_68[3];          /* Help topic for 68 */
+extern char topic_add[4];         /* Help topic for add */
+extern char topic_ams[2];         /* Help topic for ams */
+extern char topic_armor[6];       /* Help topic for armor */
+extern char topic_bank[5];        /* Help topic for bank */
+extern char topic_bui[4];         /* Help topic for bui */
+extern char topic_chassis[8];     /* Help topic for chassis */
+extern char topic_dcr[4];         /* Help topic for dcr */
+extern char topic_defenses[9];    /* Help topic for defenses */
+extern char topic_dis[4];         /* Help topic for dis */
+extern char topic_drop[5];        /* Help topic for drop */
+extern char topic_ecm[4];         /* Help topic for ecm */
+extern char topic_enc[4];         /* Help topic for enc */
+extern char topic_fcr[4];         /* Help topic for fcr */
+extern char topic_fire[3];        /* Help topic for fire */
+extern char topic_general[8];     /* Help topic for general */
+extern char topic_give[5];        /* Help topic for give */
+extern char topic_helm[5];        /* Help topic for helm */
+extern char topic_help[5];        /* Help topic for help */
+extern char topic_holo[5];        /* Help topic for holo */
+extern char topic_icr[4];         /* Help topic for icr */
+extern char topic_industry[9];    /* Help topic for industry */
+extern char topic_list[5];        /* Help topic for list */
+extern char topic_load[5];        /* Help topic for load */
+extern char topic_lrs[4];         /* Help topic for lrs */
+extern char topic_map[4];         /* Help topic for map */
+extern char topic_movement[9];    /* Help topic for movement */
+extern char topic_nam[4];         /* Help topic for nam */
+extern char topic_new[2];         /* Help topic for new */
+extern char topic_nuc[4];         /* Help topic for nuc */
+extern char topic_pop[4];         /* Help topic for pop */
+extern char topic_prov[5];        /* Help topic for prov */
+extern char topic_quick[6];       /* Help topic for quick */
+extern char topic_remove[7];      /* Help topic for remove */
+extern char topic_rep[4];         /* Help topic for rep */
+extern char topic_resource[9];    /* Help topic for resource */
+extern char topic_rpt[4];         /* Help topic for rpt */
+extern char topic_sca[4];         /* Help topic for sca */
+extern char topic_score[6];       /* Help topic for score */
+extern char topic_self[5];        /* Help topic for self */
+extern char topic_sen[2];         /* Help topic for sen */
+extern char topic_set[4];         /* Help topic for set */
+extern char topic_shi[4];         /* Help topic for shi */
+extern char topic_sig[4];         /* Help topic for sig */
+extern char topic_sil[4];         /* Help topic for sil */
+extern char topic_srs[4];         /* Help topic for srs */
+extern char topic_stra[5];        /* Help topic for stra */
+extern char topic_sur[4];         /* Help topic for sur */
+extern char topic_targ[5];        /* Help topic for targ */
+extern char topic_terrain[8];     /* Help topic for terrain */
+extern char topic_topics[7];      /* Help topic for topics */
+extern char topic_top[4];         /* Help topic for top */
+extern char topic_troops[7];      /* Help topic for troops */
+extern char topic_vel[4];         /* Help topic for vel */
+extern char topic_weapons[8];     /* Help topic for weapons */
+extern char topic_who[4];         /* Help topic for who */
 
-/* 0000 */ Command commands[52] = {
+/* 0000 */ Command commands[52] = { /* Commands */
     {command_question, cmd_help, 0, 0, 1},
     {command_add, cmd_add, 0, 0, 1},
     {command_ams, cmd_antimissile, 0, 0, 0},
@@ -227,7 +227,7 @@ extern char topic_who[4];
     {command_who, cmd_who, 0, 0, 1},
     {command_x, cmd_quit, 0, 0, 1}
 };
-/* 02d8 */ HelpTopic help_topics[113] = {
+/* 02d8 */ HelpTopic help_topics[113] = { /* Help topics */
     {topic_1, 322},
     {topic_2, 340},
     {topic_3, 359},
@@ -342,308 +342,308 @@ extern char topic_who[4];
     {topic_weapons, 377},
     {topic_who, 365}
 };
-/* 057e */ int province_key[2] = {0};
-/* 0582 */ unsigned char map_cells[450] = {0};
-/* 0744 */ Command *current_command = 0;
-/* 0748 */ char command_question[] = "?";
-/* 074a */ char command_add[] = "add";
-/* 074e */ char command_ams[2] = "am";
-/* 0750 */ char command_s[] = "s";
-/* 0752 */ char command_bank[] = "bank";
-/* 0757 */ char command_build[] = "build";
-/* 075d */ char command_dcr[] = "dcr";
-/* 0761 */ char command_debug[] = "debug";
-/* 0767 */ char command_display[] = "display";
-/* 076f */ char command_drop[] = "drop";
-/* 0774 */ char command_e[] = "e";
-/* 0776 */ char command_ecm[] = "ecm";
-/* 077a */ char command_enc[] = "enc";
-/* 077e */ char command_fcr[] = "fcr";
-/* 0782 */ char command_fire[] = "fire";
-/* 0787 */ char command_give[] = "give";
-/* 078c */ char command_helm[] = "helm";
-/* 0791 */ char command_help[] = "help";
-/* 0796 */ char command_holo[] = "holo";
-/* 079b */ char command_icr[] = "icr";
-/* 079f */ char command_jump[] = "jump";
-/* 07a4 */ char command_list[] = "list";
-/* 07a9 */ char command_load[] = "load";
-/* 07ae */ char command_lrs[] = "lrs";
-/* 07b2 */ char command_map[] = "map";
-/* 07b6 */ char command_n[] = "n";
-/* 07b8 */ char command_name[] = "name";
-/* 07bd */ char command_ne[] = "ne";
-/* 07c0 */ char command_nw[1] = "n";
-/* 07c1 */ char command_w[] = "w";
-/* 07c3 */ char command_quit[] = "quit";
-/* 07c8 */ char command_remove[] = "remove";
-/* 07cf */ char command_repair[] = "repair";
-/* 07d6 */ char command_rpt[] = "rpt";
-/* 07da */ char command_scan[] = "scan";
-/* 07df */ char command_scr[] = "scr";
-/* 07e3 */ char command_se[] = "se";
-/* 07e6 */ char command_self[] = "self";
-/* 07eb */ char command_send[] = "send";
-/* 07f0 */ char command_set[] = "set";
-/* 07f4 */ char command_shi[] = "shi";
-/* 07f8 */ char command_sight[] = "sight";
-/* 07fe */ char command_silence[] = "silence";
-/* 0806 */ char command_srs[] = "srs";
-/* 080a */ char command_sset[] = "sset";
-/* 080f */ char command_survey[] = "survey";
-/* 0816 */ char command_sw[] = "sw";
-/* 0819 */ char command_target[] = "target";
-/* 0820 */ char command_top[] = "top";
-/* 0824 */ char command_velocity[] = "velocity";
-/* 082d */ char command_who[] = "who";
-/* 0831 */ char command_x[] = "x";
-/* 0833 */ char topic_1[] = "1";
-/* 0835 */ char topic_2[] = "2";
-/* 0837 */ char topic_3[] = "3";
-/* 0839 */ char topic_4[] = "4";
-/* 083b */ char topic_5[] = "5";
-/* 083d */ char topic_6[] = "6";
-/* 083f */ char topic_7[] = "7";
-/* 0841 */ char topic_8[] = "8";
-/* 0843 */ char topic_9[] = "9";
-/* 0845 */ char topic_10[] = "10";
-/* 0848 */ char topic_11[] = "11";
-/* 084b */ char topic_12[] = "12";
-/* 084e */ char topic_13[] = "13";
-/* 0851 */ char topic_14[] = "14";
-/* 0854 */ char topic_16[] = "16";
-/* 0857 */ char topic_17[] = "17";
-/* 085a */ char topic_18[] = "18";
-/* 085d */ char topic_19[] = "19";
-/* 0860 */ char topic_20[] = "20";
-/* 0863 */ char topic_21[] = "21";
-/* 0866 */ char topic_23[] = "23";
-/* 0869 */ char topic_24[] = "24";
-/* 086c */ char topic_26[] = "26";
-/* 086f */ char topic_27[] = "27";
-/* 0872 */ char topic_28[] = "28";
-/* 0875 */ char topic_29[] = "29";
-/* 0878 */ char topic_30[] = "30";
-/* 087b */ char topic_31[] = "31";
-/* 087e */ char topic_32[] = "32";
-/* 0881 */ char topic_33[] = "33";
-/* 0884 */ char topic_34[] = "34";
-/* 0887 */ char topic_35[] = "35";
-/* 088a */ char topic_36[] = "36";
-/* 088d */ char topic_37[] = "37";
-/* 0890 */ char topic_38[] = "38";
-/* 0893 */ char topic_39[] = "39";
-/* 0896 */ char topic_40[] = "40";
-/* 0899 */ char topic_41[] = "41";
-/* 089c */ char topic_42[] = "42";
-/* 089f */ char topic_50[] = "50";
-/* 08a2 */ char topic_51[] = "51";
-/* 08a5 */ char topic_52[] = "52";
-/* 08a8 */ char topic_53[] = "53";
-/* 08ab */ char topic_54[] = "54";
-/* 08ae */ char topic_55[] = "55";
-/* 08b1 */ char topic_56[] = "56";
-/* 08b4 */ char topic_57[] = "57";
-/* 08b7 */ char topic_58[] = "58";
-/* 08ba */ char topic_59[] = "59";
-/* 08bd */ char topic_60[] = "60";
-/* 08c0 */ char topic_61[] = "61";
-/* 08c3 */ char topic_62[] = "62";
-/* 08c6 */ char topic_63[] = "63";
-/* 08c9 */ char topic_64[] = "64";
-/* 08cc */ char topic_65[] = "65";
-/* 08cf */ char topic_66[] = "66";
-/* 08d2 */ char topic_67[] = "67";
-/* 08d5 */ char topic_68[] = "68";
-/* 08d8 */ char topic_add[] = "ADD";
-/* 08dc */ char topic_ams[2] = "AM";
-/* 08de */ char word_s[] = "S";
-/* 08e0 */ char topic_armor[] = "ARMOR";
-/* 08e6 */ char topic_bank[] = "BANK";
-/* 08eb */ char topic_bui[] = "BUI";
-/* 08ef */ char topic_chassis[] = "CHASSIS";
-/* 08f7 */ char topic_dcr[] = "DCR";
-/* 08fb */ char topic_defenses[] = "DEFENSES";
-/* 0904 */ char topic_dis[] = "DIS";
-/* 0908 */ char topic_drop[] = "DROP";
-/* 090d */ char topic_ecm[] = "ECM";
-/* 0911 */ char topic_enc[] = "ENC";
-/* 0915 */ char topic_fcr[] = "FCR";
-/* 0919 */ char topic_fire[3] = "FIR";
-/* 091c */ char word_e[] = "E";
-/* 091e */ char topic_general[] = "GENERAL";
-/* 0926 */ char topic_give[] = "GIVE";
-/* 092b */ char topic_helm[] = "HELM";
-/* 0930 */ char topic_help[] = "HELP";
-/* 0935 */ char topic_holo[] = "HOLO";
-/* 093a */ char topic_icr[] = "ICR";
-/* 093e */ char topic_industry[] = "INDUSTRY";
-/* 0947 */ char topic_list[] = "LIST";
-/* 094c */ char topic_load[] = "LOAD";
-/* 0951 */ char topic_lrs[] = "LRS";
-/* 0955 */ char topic_map[] = "MAP";
-/* 0959 */ char topic_movement[] = "MOVEMENT";
-/* 0962 */ char topic_nam[] = "NAM";
-/* 0966 */ char topic_new[2] = "NE";
-/* 0968 */ char word_w[] = "W";
-/* 096a */ char topic_nuc[] = "NUC";
-/* 096e */ char topic_pop[] = "POP";
-/* 0972 */ char topic_prov[] = "PROV";
-/* 0977 */ char topic_quick[] = "QUICK";
-/* 097d */ char topic_remove[] = "REMOVE";
-/* 0984 */ char topic_rep[] = "REP";
-/* 0988 */ char topic_resource[] = "RESOURCE";
-/* 0991 */ char topic_rpt[] = "RPT";
-/* 0995 */ char topic_sca[] = "SCA";
-/* 0999 */ char topic_score[] = "SCORE";
-/* 099f */ char topic_self[] = "SELF";
-/* 09a4 */ char topic_sen[2] = "SE";
-/* 09a6 */ char word_n[] = "N";
-/* 09a8 */ char topic_set[] = "SET";
-/* 09ac */ char topic_shi[] = "SHI";
-/* 09b0 */ char topic_sig[] = "SIG";
-/* 09b4 */ char topic_sil[] = "SIL";
-/* 09b8 */ char topic_srs[] = "SRS";
-/* 09bc */ char topic_stra[] = "STRA";
-/* 09c1 */ char topic_sur[] = "SUR";
-/* 09c5 */ char topic_targ[] = "TARG";
-/* 09ca */ char topic_terrain[] = "TERRAIN";
-/* 09d2 */ char topic_topics[] = "TOPICS";
-/* 09d9 */ char topic_top[] = "TOP";
-/* 09dd */ char topic_troops[] = "TROOPS";
-/* 09e4 */ char topic_vel[] = "VEL";
-/* 09e8 */ char topic_weapons[] = "WEAPONS";
-/* 09f0 */ char topic_who[] = "WHO";
-/* 09f4 */ char word_afv[] = "AFV";
-/* 09f8 */ char word_province[] = "PROVINCE";
-/* 0a01 */ char word_nation[] = "NATION";
-/* 0a08 */ char word_account[] = "ACCOUNT";
-/* 0a10 */ char word_borrow[] = "BORROW";
-/* 0a17 */ char word_repay[] = "REPAY";
-/* 0a1d */ char word_provinces[] = "PROVINCES";
-/* 0a27 */ char superpower_text[] = "Superpower";
-/* 0a32 */ char minor_power_text[] = "Minor Power";
-/* 0a3e */ char word_start[] = "START";
-/* 0a44 */ char word_stop[] = "STOP";
-/* 0a49 */ char no_nation_text[] = "unknown allegiance";
-/* 0a5c */ char turning_north[13] = "Turning north";
-/* 0a69 */ char line_end[] = "\r";
-/* 0a6b */ char turning_south[] = "Turning south\r";
-/* 0a7a */ char turning_east[] = "Turning east\r";
-/* 0a88 */ char turning_west[] = "Turning west\r";
-/* 0a96 */ char word_ne[] = "NE";
-/* 0a99 */ char turning_northeast[] = "Turning northeast\r";
-/* 0aac */ char word_nw[] = "NW";
-/* 0aaf */ char turning_northwest[] = "Turning northwest\r";
-/* 0ac2 */ char word_se[] = "SE";
-/* 0ac5 */ char turning_southeast[] = "Turning southeast\r";
-/* 0ad8 */ char word_sw[] = "SW";
-/* 0adb */ char turning_southwest[] = "Turning southwest\r";
-/* 0aee */ char map_left_border[] = "\263";
-/* 0af0 */ char map_water[] = "~~";
-/* 0af3 */ char char_format[] = "%c";
-/* 0af6 */ char white_char_format[] = "\033[37m%c";
-/* 0afe */ char map_right_border[] = "\263\r";
-/* 0b01 */ float hundred_percent = 100.0f;
-/* 0b05 */ double percent_fraction = 0.01;
-/* 0b0d */ char troops_format[] = "%s";
-/* 0b10 */ char no_owner_text[] = "<no one>";
-/* 0b19 */ char fortified_text[] = "Fortified";
-/* 0b23 */ char open_field_text[] = "Open Field";
-/* 0b2e */ char strategic_text[] = "Strategic";
-/* 0b38 */ char normal_attack_text[] = "Normal";
-/* 0b3f */ char rating_poor[] = "poor";
-/* 0b44 */ char rating_adequate[] = "adequate";
-/* 0b4d */ char rating_good[] = "good";
-/* 0b52 */ char rating_superior[] = "superior";
-/* 0b5b */ char rating_unknown[] = "unknown";
-/* 0b63 */ char quantity_barren[] = "Barren";
-/* 0b6a */ char quantity_insignificant[] = "Insignificant";
-/* 0b78 */ char quantity_sparse[] = "Sparse";
-/* 0b7f */ char quantity_light[] = "Light";
-/* 0b85 */ char quantity_moderate[] = "Moderate";
-/* 0b8e */ char quantity_heavy[] = "Heavy";
-/* 0b94 */ char quantity_vast[] = "Vast";
-/* 0b99 */ char quantity_immense[] = "Immense";
-/* 0ba1 */ char quantity_apocalyptic[] = "Apocalyptic";
-/* 0bad */ char word_resources[] = "RESOURCES";
-/* 0bb7 */ char word_zone[] = "ZONE";
-/* 0bbc */ char target_zone_format[14] = "Province Zone ";
-/* 0bca */ char zone_format[9] = "%d-%d %d-";
-/* 0bd3 */ char bearing_format[] = "%d";
-/* 0bd6 */ char unknown_model_text[] = "(unknown)";
-/* 0be0 */ char scan_right_border[] = "\263\n";
-/* 0be3 */ char no_target_text[] = "none";
-/* 0be8 */ char no_cover_text[] = "n/a";
-/* 0bec */ char antimissile_format[] = "Heat Buildup: %s  Ammo bins remaining: %d";
-/* 0c16 */ char damage_light[] = "light";
-/* 0c1c */ char damage_moderate[] = "moderate";
-/* 0c25 */ char damage_heavy[] = "heavy";
-/* 0c2b */ char damage_severe[] = "severe";
-/* 0c32 */ char critical_text[] = "critical";
-/* 0c3b */ char heat_cool[] = "cool";
-/* 0c40 */ char heat_normal[] = "normal";
-/* 0c47 */ char heat_warm[] = "warm";
-/* 0c4c */ char heat_hot[] = "hot";
-/* 0c50 */ char heat_overheated[] = "overheated";
-/* 0c5b */ char turning_format[] = "(turning %s)";
-/* 0c68 */ char accelerating_format[] = "(accelerating to %d)";
-/* 0c7d */ char decelerating_format[] = "(decelerating to %d)";
-/* 0c92 */ char under_repair_text[] = "(under repair)";
-/* 0ca1 */ char province_not_found[] = "ntf\r";
-/* 0ca6 */ char word_capital[] = "CAPITAL";
-/* 0cae */ char free_capital_text[] = "0 - your first Capital is Free";
-/* 0ccd */ char word_factory[] = "FACTORY";
-/* 0cd5 */ char word_troopmax[] = "TROOPMAX";
-/* 0cde */ char word_farming[] = "FARMING";
-/* 0ce6 */ char word_refining[] = "REFINING";
-/* 0cef */ char word_mine[] = "MINE";
-/* 0cf4 */ char word_population[] = "POPULATION";
-/* 0cff */ char word_tax[] = "TAX";
-/* 0d03 */ char word_levy[] = "LEVY";
-/* 0d08 */ char word_guard[] = "GUARD";
-/* 0d0e */ char word_formation[] = "FORMATION";
-/* 0d18 */ char word_attack[] = "ATTACK";
-/* 0d1f */ char debug_refused[] = "say wha\r";
-/* 0d28 */ char debug_usage[] = "debug parms:\r m=mechs\r a=afv\r p=player\r";
-/* 0d50 */ char debug_mechanoid[] = "%d) %s trgtype=%d target=%d whohitu=%d currhits=%d\r";
-/* 0d84 */ char debug_player_head[] = "PLAYER RECORD:\r";
-/* 0d94 */ char debug_userid[] = "  userid: %s\r";
-/* 0da2 */ char debug_nation[] = "  nation: %s\r";
-/* 0db0 */ char debug_score[] = "  score:  %s\r";
-/* 0dbe */ char debug_ruler_score[] = "  rscore: %s\r";
-/* 0dcc */ char debug_combat_score[] = "  cscore: %s\r";
-/* 0dda */ char debug_cash[] = "  cash:   %s\r";
-/* 0de8 */ char debug_kills[] = "  kills:  %d\r";
-/* 0df6 */ char debug_population[] = "  totpop: %d\r";
-/* 0e04 */ char debug_flags[] = "  flags = %d\r";
-/* 0e12 */ char debug_last_tank_id[] = "  highafvid = %d\r";
-/* 0e24 */ char debug_tank_head[] = "AFV RECORD\r";
-/* 0e30 */ char debug_tank_id[] = "     id   = %d\r";
-/* 0e40 */ char debug_tank_name[] = "     name = %s\r";
-/* 0e50 */ char debug_tank_model[] = "     type = %d\r";
-/* 0e60 */ char debug_tank_hull[] = "     hull = %d\r";
-/* 0e70 */ char debug_tank_chassis[] = "     chassis = %d\r";
-/* 0e83 */ char debug_tank_fire_control[] = "     firectl = %d\r";
-/* 0e96 */ char debug_tank_armor[] = "     armor = %d\r";
-/* 0ea7 */ char debug_tank_heading[] = "     heading   = %d  heading2b = %d\r";
-/* 0ecc */ char debug_tank_speed[] = "     speed     = %d  speed2b   = %d\r";
-/* 0ef1 */ char debug_tank_top_speed[] = "     topspd: %d\r";
-/* 0f02 */ char debug_tank_max_damage[] = "     maxhits: %d\r";
-/* 0f14 */ char debug_tank_damage[] = "     curhits: %d\r";
-/* 0f26 */ char debug_tank_province[] = "     prow = %d  pcol = %d\r";
-/* 0f41 */ char debug_tank_zone[] = "     hrow = %d  hcol = %d\r";
-/* 0f5c */ char debug_weapons_head[] = "     weapon banks    flags  wpnidx  damage  rof  loadtmr   ammo\r";
-/* 0f9d */ char debug_weapon[] = "       Bank %d:        %d      %d      %d         %d     %d        %d\r";
-/* 0fe4 */ char debug_systems_head[] = "defsys ";
-/* 0fec */ char debug_system[] = " %d: tmr=%d ctr=%d  ";
-/* 1001 */ char debug_position[] = " absafv_x = %d,  abafvs_y = %d\r";
-/* 1021 */ char debug_last_attacker[] = "  whohitu = %d\r";
-/* 1031 */ char debug_incoming_head[] = "  homing\r";
-/* 103b */ char debug_incoming[] = "    %d) wpnidx=%d  whofired=%d  dist2imp=%d\r";
-/* 1068 */ char debug_outgoing_head[] = "  guided\r";
-/* 1072 */ char debug_outgoing[] = "    %d) wpnidx=%d  dist2imp=%d\r";
-/* 1092 */ char word_people[] = "PEOPLE";
-/* 1099 */ char word_agg[] = "AGG";
-/* 109d */ char word_score[] = "score";
-/* 10a3 */ char word_super[] = "super";
+/* 057e */ int province_key[2] = {0}; /* Province key */
+/* 0582 */ unsigned char map_cells[450] = {0}; /* Map cells */
+/* 0744 */ Command *current_command = 0; /* Current command */
+/* 0748 */ char command_question[] = "?"; /* Command keyword for question */
+/* 074a */ char command_add[] = "add"; /* Command keyword for add */
+/* 074e */ char command_ams[2] = "am"; /* Command keyword for ams */
+/* 0750 */ char command_s[] = "s"; /* Command keyword for s */
+/* 0752 */ char command_bank[] = "bank"; /* Command keyword for bank */
+/* 0757 */ char command_build[] = "build"; /* Command keyword for build */
+/* 075d */ char command_dcr[] = "dcr"; /* Command keyword for dcr */
+/* 0761 */ char command_debug[] = "debug"; /* Command keyword for debug */
+/* 0767 */ char command_display[] = "display"; /* Command keyword for display */
+/* 076f */ char command_drop[] = "drop"; /* Command keyword for drop */
+/* 0774 */ char command_e[] = "e"; /* Command keyword for e */
+/* 0776 */ char command_ecm[] = "ecm"; /* Command keyword for ecm */
+/* 077a */ char command_enc[] = "enc"; /* Command keyword for enc */
+/* 077e */ char command_fcr[] = "fcr"; /* Command keyword for fcr */
+/* 0782 */ char command_fire[] = "fire"; /* Command keyword for fire */
+/* 0787 */ char command_give[] = "give"; /* Command keyword for give */
+/* 078c */ char command_helm[] = "helm"; /* Command keyword for helm */
+/* 0791 */ char command_help[] = "help"; /* Command keyword for help */
+/* 0796 */ char command_holo[] = "holo"; /* Command keyword for holo */
+/* 079b */ char command_icr[] = "icr"; /* Command keyword for icr */
+/* 079f */ char command_jump[] = "jump"; /* Command keyword for jump */
+/* 07a4 */ char command_list[] = "list"; /* Command keyword for list */
+/* 07a9 */ char command_load[] = "load"; /* Command keyword for load */
+/* 07ae */ char command_lrs[] = "lrs"; /* Command keyword for lrs */
+/* 07b2 */ char command_map[] = "map"; /* Command keyword for map */
+/* 07b6 */ char command_n[] = "n"; /* Command keyword for n */
+/* 07b8 */ char command_name[] = "name"; /* Command keyword for name */
+/* 07bd */ char command_ne[] = "ne"; /* Command keyword for ne */
+/* 07c0 */ char command_nw[1] = "n"; /* Command keyword for nw */
+/* 07c1 */ char command_w[] = "w"; /* Command keyword for w */
+/* 07c3 */ char command_quit[] = "quit"; /* Command keyword for quit */
+/* 07c8 */ char command_remove[] = "remove"; /* Command keyword for remove */
+/* 07cf */ char command_repair[] = "repair"; /* Command keyword for repair */
+/* 07d6 */ char command_rpt[] = "rpt"; /* Command keyword for rpt */
+/* 07da */ char command_scan[] = "scan"; /* Command keyword for scan */
+/* 07df */ char command_scr[] = "scr"; /* Command keyword for screen */
+/* 07e3 */ char command_se[] = "se"; /* Command keyword for se */
+/* 07e6 */ char command_self[] = "self"; /* Command keyword for self */
+/* 07eb */ char command_send[] = "send"; /* Command keyword for send */
+/* 07f0 */ char command_set[] = "set"; /* Command keyword for set */
+/* 07f4 */ char command_shi[] = "shi"; /* Command keyword for shi */
+/* 07f8 */ char command_sight[] = "sight"; /* Command keyword for sight */
+/* 07fe */ char command_silence[] = "silence"; /* Command keyword for silence */
+/* 0806 */ char command_srs[] = "srs"; /* Command keyword for srs */
+/* 080a */ char command_sset[] = "sset"; /* Command keyword for sset */
+/* 080f */ char command_survey[] = "survey"; /* Command keyword for survey */
+/* 0816 */ char command_sw[] = "sw"; /* Command keyword for sw */
+/* 0819 */ char command_target[] = "target"; /* Command keyword for target */
+/* 0820 */ char command_top[] = "top"; /* Command keyword for top */
+/* 0824 */ char command_velocity[] = "velocity"; /* Command keyword for velocity */
+/* 082d */ char command_who[] = "who"; /* Command keyword for who */
+/* 0831 */ char command_x[] = "x"; /* Command keyword for x */
+/* 0833 */ char topic_1[] = "1";  /* Help topic for 1 */
+/* 0835 */ char topic_2[] = "2";  /* Help topic for 2 */
+/* 0837 */ char topic_3[] = "3";  /* Help topic for 3 */
+/* 0839 */ char topic_4[] = "4";  /* Help topic for 4 */
+/* 083b */ char topic_5[] = "5";  /* Help topic for 5 */
+/* 083d */ char topic_6[] = "6";  /* Help topic for 6 */
+/* 083f */ char topic_7[] = "7";  /* Help topic for 7 */
+/* 0841 */ char topic_8[] = "8";  /* Help topic for 8 */
+/* 0843 */ char topic_9[] = "9";  /* Help topic for 9 */
+/* 0845 */ char topic_10[] = "10"; /* Help topic for 10 */
+/* 0848 */ char topic_11[] = "11"; /* Help topic for 11 */
+/* 084b */ char topic_12[] = "12"; /* Help topic for 12 */
+/* 084e */ char topic_13[] = "13"; /* Help topic for 13 */
+/* 0851 */ char topic_14[] = "14"; /* Help topic for 14 */
+/* 0854 */ char topic_16[] = "16"; /* Help topic for 16 */
+/* 0857 */ char topic_17[] = "17"; /* Help topic for 17 */
+/* 085a */ char topic_18[] = "18"; /* Help topic for 18 */
+/* 085d */ char topic_19[] = "19"; /* Help topic for 19 */
+/* 0860 */ char topic_20[] = "20"; /* Help topic for 20 */
+/* 0863 */ char topic_21[] = "21"; /* Help topic for 21 */
+/* 0866 */ char topic_23[] = "23"; /* Help topic for 23 */
+/* 0869 */ char topic_24[] = "24"; /* Help topic for 24 */
+/* 086c */ char topic_26[] = "26"; /* Help topic for 26 */
+/* 086f */ char topic_27[] = "27"; /* Help topic for 27 */
+/* 0872 */ char topic_28[] = "28"; /* Help topic for 28 */
+/* 0875 */ char topic_29[] = "29"; /* Help topic for 29 */
+/* 0878 */ char topic_30[] = "30"; /* Help topic for 30 */
+/* 087b */ char topic_31[] = "31"; /* Help topic for 31 */
+/* 087e */ char topic_32[] = "32"; /* Help topic for 32 */
+/* 0881 */ char topic_33[] = "33"; /* Help topic for 33 */
+/* 0884 */ char topic_34[] = "34"; /* Help topic for 34 */
+/* 0887 */ char topic_35[] = "35"; /* Help topic for 35 */
+/* 088a */ char topic_36[] = "36"; /* Help topic for 36 */
+/* 088d */ char topic_37[] = "37"; /* Help topic for 37 */
+/* 0890 */ char topic_38[] = "38"; /* Help topic for 38 */
+/* 0893 */ char topic_39[] = "39"; /* Help topic for 39 */
+/* 0896 */ char topic_40[] = "40"; /* Help topic for 40 */
+/* 0899 */ char topic_41[] = "41"; /* Help topic for 41 */
+/* 089c */ char topic_42[] = "42"; /* Help topic for 42 */
+/* 089f */ char topic_50[] = "50"; /* Help topic for 50 */
+/* 08a2 */ char topic_51[] = "51"; /* Help topic for 51 */
+/* 08a5 */ char topic_52[] = "52"; /* Help topic for 52 */
+/* 08a8 */ char topic_53[] = "53"; /* Help topic for 53 */
+/* 08ab */ char topic_54[] = "54"; /* Help topic for 54 */
+/* 08ae */ char topic_55[] = "55"; /* Help topic for 55 */
+/* 08b1 */ char topic_56[] = "56"; /* Help topic for 56 */
+/* 08b4 */ char topic_57[] = "57"; /* Help topic for 57 */
+/* 08b7 */ char topic_58[] = "58"; /* Help topic for 58 */
+/* 08ba */ char topic_59[] = "59"; /* Help topic for 59 */
+/* 08bd */ char topic_60[] = "60"; /* Help topic for 60 */
+/* 08c0 */ char topic_61[] = "61"; /* Help topic for 61 */
+/* 08c3 */ char topic_62[] = "62"; /* Help topic for 62 */
+/* 08c6 */ char topic_63[] = "63"; /* Help topic for 63 */
+/* 08c9 */ char topic_64[] = "64"; /* Help topic for 64 */
+/* 08cc */ char topic_65[] = "65"; /* Help topic for 65 */
+/* 08cf */ char topic_66[] = "66"; /* Help topic for 66 */
+/* 08d2 */ char topic_67[] = "67"; /* Help topic for 67 */
+/* 08d5 */ char topic_68[] = "68"; /* Help topic for 68 */
+/* 08d8 */ char topic_add[] = "ADD"; /* Help topic for add */
+/* 08dc */ char topic_ams[2] = "AM"; /* Help topic for ams */
+/* 08de */ char word_s[] = "S";   /* Word s */
+/* 08e0 */ char topic_armor[] = "ARMOR"; /* Help topic for armor */
+/* 08e6 */ char topic_bank[] = "BANK"; /* Help topic for bank */
+/* 08eb */ char topic_bui[] = "BUI"; /* Help topic for bui */
+/* 08ef */ char topic_chassis[] = "CHASSIS"; /* Help topic for chassis */
+/* 08f7 */ char topic_dcr[] = "DCR"; /* Help topic for dcr */
+/* 08fb */ char topic_defenses[] = "DEFENSES"; /* Help topic for defenses */
+/* 0904 */ char topic_dis[] = "DIS"; /* Help topic for dis */
+/* 0908 */ char topic_drop[] = "DROP"; /* Help topic for drop */
+/* 090d */ char topic_ecm[] = "ECM"; /* Help topic for ecm */
+/* 0911 */ char topic_enc[] = "ENC"; /* Help topic for enc */
+/* 0915 */ char topic_fcr[] = "FCR"; /* Help topic for fcr */
+/* 0919 */ char topic_fire[3] = "FIR"; /* Help topic for fire */
+/* 091c */ char word_e[] = "E";   /* Word e */
+/* 091e */ char topic_general[] = "GENERAL"; /* Help topic for general */
+/* 0926 */ char topic_give[] = "GIVE"; /* Help topic for give */
+/* 092b */ char topic_helm[] = "HELM"; /* Help topic for helm */
+/* 0930 */ char topic_help[] = "HELP"; /* Help topic for help */
+/* 0935 */ char topic_holo[] = "HOLO"; /* Help topic for holo */
+/* 093a */ char topic_icr[] = "ICR"; /* Help topic for icr */
+/* 093e */ char topic_industry[] = "INDUSTRY"; /* Help topic for industry */
+/* 0947 */ char topic_list[] = "LIST"; /* Help topic for list */
+/* 094c */ char topic_load[] = "LOAD"; /* Help topic for load */
+/* 0951 */ char topic_lrs[] = "LRS"; /* Help topic for lrs */
+/* 0955 */ char topic_map[] = "MAP"; /* Help topic for map */
+/* 0959 */ char topic_movement[] = "MOVEMENT"; /* Help topic for movement */
+/* 0962 */ char topic_nam[] = "NAM"; /* Help topic for nam */
+/* 0966 */ char topic_new[2] = "NE"; /* Help topic for new */
+/* 0968 */ char word_w[] = "W";   /* Word w */
+/* 096a */ char topic_nuc[] = "NUC"; /* Help topic for nuc */
+/* 096e */ char topic_pop[] = "POP"; /* Help topic for pop */
+/* 0972 */ char topic_prov[] = "PROV"; /* Help topic for prov */
+/* 0977 */ char topic_quick[] = "QUICK"; /* Help topic for quick */
+/* 097d */ char topic_remove[] = "REMOVE"; /* Help topic for remove */
+/* 0984 */ char topic_rep[] = "REP"; /* Help topic for rep */
+/* 0988 */ char topic_resource[] = "RESOURCE"; /* Help topic for resource */
+/* 0991 */ char topic_rpt[] = "RPT"; /* Help topic for rpt */
+/* 0995 */ char topic_sca[] = "SCA"; /* Help topic for sca */
+/* 0999 */ char topic_score[] = "SCORE"; /* Help topic for score */
+/* 099f */ char topic_self[] = "SELF"; /* Help topic for self */
+/* 09a4 */ char topic_sen[2] = "SE"; /* Help topic for sen */
+/* 09a6 */ char word_n[] = "N";   /* Word n */
+/* 09a8 */ char topic_set[] = "SET"; /* Help topic for set */
+/* 09ac */ char topic_shi[] = "SHI"; /* Help topic for shi */
+/* 09b0 */ char topic_sig[] = "SIG"; /* Help topic for sig */
+/* 09b4 */ char topic_sil[] = "SIL"; /* Help topic for sil */
+/* 09b8 */ char topic_srs[] = "SRS"; /* Help topic for srs */
+/* 09bc */ char topic_stra[] = "STRA"; /* Help topic for stra */
+/* 09c1 */ char topic_sur[] = "SUR"; /* Help topic for sur */
+/* 09c5 */ char topic_targ[] = "TARG"; /* Help topic for targ */
+/* 09ca */ char topic_terrain[] = "TERRAIN"; /* Help topic for terrain */
+/* 09d2 */ char topic_topics[] = "TOPICS"; /* Help topic for topics */
+/* 09d9 */ char topic_top[] = "TOP"; /* Help topic for top */
+/* 09dd */ char topic_troops[] = "TROOPS"; /* Help topic for troops */
+/* 09e4 */ char topic_vel[] = "VEL"; /* Help topic for vel */
+/* 09e8 */ char topic_weapons[] = "WEAPONS"; /* Help topic for weapons */
+/* 09f0 */ char topic_who[] = "WHO"; /* Help topic for who */
+/* 09f4 */ char word_afv[] = "AFV"; /* Word afv */
+/* 09f8 */ char word_province[] = "PROVINCE"; /* Word province */
+/* 0a01 */ char word_nation[] = "NATION"; /* Word nation */
+/* 0a08 */ char word_account[] = "ACCOUNT"; /* Word account */
+/* 0a10 */ char word_borrow[] = "BORROW"; /* Word borrow */
+/* 0a17 */ char word_repay[] = "REPAY"; /* Word repay */
+/* 0a1d */ char word_provinces[] = "PROVINCES"; /* Word provinces */
+/* 0a27 */ char superpower_text[] = "Superpower"; /* Used by cmd_report */
+/* 0a32 */ char minor_power_text[] = "Minor Power"; /* Used by cmd_report */
+/* 0a3e */ char word_start[] = "START"; /* Word start */
+/* 0a44 */ char word_stop[] = "STOP"; /* Word stop */
+/* 0a49 */ char no_nation_text[] = "unknown allegiance"; /* Used by cmd_who */
+/* 0a5c */ char turning_north[13] = "Turning north"; /* Turning north */
+/* 0a69 */ char line_end[] = "\r"; /* Line end */
+/* 0a6b */ char turning_south[] = "Turning south\r"; /* Turning south */
+/* 0a7a */ char turning_east[] = "Turning east\r"; /* Turning east */
+/* 0a88 */ char turning_west[] = "Turning west\r"; /* Turning west */
+/* 0a96 */ char word_ne[] = "NE"; /* Word ne */
+/* 0a99 */ char turning_northeast[] = "Turning northeast\r"; /* Turning northeast */
+/* 0aac */ char word_nw[] = "NW"; /* Word nw */
+/* 0aaf */ char turning_northwest[] = "Turning northwest\r"; /* Turning northwest */
+/* 0ac2 */ char word_se[] = "SE"; /* Word se */
+/* 0ac5 */ char turning_southeast[] = "Turning southeast\r"; /* Turning southeast */
+/* 0ad8 */ char word_sw[] = "SW"; /* Word sw */
+/* 0adb */ char turning_southwest[] = "Turning southwest\r"; /* Turning southwest */
+/* 0aee */ char map_left_border[] = "\263"; /* Map left border */
+/* 0af0 */ char map_water[] = "~~"; /* Map water */
+/* 0af3 */ char char_format[] = "%c"; /* Character format */
+/* 0af6 */ char white_char_format[] = "\033[37m%c"; /* White character format */
+/* 0afe */ char map_right_border[] = "\263\r"; /* Map right border */
+/* 0b01 */ float hundred_percent = 100.0f; /* Hundred percent */
+/* 0b05 */ double percent_fraction = 0.01; /* Percent fraction */
+/* 0b0d */ char troops_format[] = "%s"; /* Troops format */
+/* 0b10 */ char no_owner_text[] = "<no one>"; /* Used by cmd_survey */
+/* 0b19 */ char fortified_text[] = "Fortified"; /* Used by cmd_survey */
+/* 0b23 */ char open_field_text[] = "Open Field"; /* Used by cmd_survey */
+/* 0b2e */ char strategic_text[] = "Strategic"; /* Used by cmd_survey */
+/* 0b38 */ char normal_attack_text[] = "Normal"; /* Used by cmd_survey */
+/* 0b3f */ char rating_poor[] = "poor"; /* Display label for poor rating */
+/* 0b44 */ char rating_adequate[] = "adequate"; /* Display label for adequate rating */
+/* 0b4d */ char rating_good[] = "good"; /* Display label for good rating */
+/* 0b52 */ char rating_superior[] = "superior"; /* Display label for superior rating */
+/* 0b5b */ char rating_unknown[] = "unknown"; /* Display label for unknown rating */
+/* 0b63 */ char quantity_barren[] = "Barren"; /* Quantity barren */
+/* 0b6a */ char quantity_insignificant[] = "Insignificant"; /* Quantity insignificant */
+/* 0b78 */ char quantity_sparse[] = "Sparse"; /* Quantity sparse */
+/* 0b7f */ char quantity_light[] = "Light"; /* Quantity light */
+/* 0b85 */ char quantity_moderate[] = "Moderate"; /* Quantity moderate */
+/* 0b8e */ char quantity_heavy[] = "Heavy"; /* Quantity heavy */
+/* 0b94 */ char quantity_vast[] = "Vast"; /* Quantity vast */
+/* 0b99 */ char quantity_immense[] = "Immense"; /* Quantity immense */
+/* 0ba1 */ char quantity_apocalyptic[] = "Apocalyptic"; /* Quantity apocalyptic */
+/* 0bad */ char word_resources[] = "RESOURCES"; /* Word resources */
+/* 0bb7 */ char word_zone[] = "ZONE"; /* Word zone */
+/* 0bbc */ char target_zone_format[14] = "Province Zone "; /* Target zone format */
+/* 0bca */ char zone_format[9] = "%d-%d %d-"; /* Zone format */
+/* 0bd3 */ char bearing_format[] = "%d"; /* Bearing format */
+/* 0bd6 */ char unknown_model_text[] = "(unknown)"; /* Shared by cmd_scan and cmd_display */
+/* 0be0 */ char scan_right_border[] = "\263\n"; /* Scan right border */
+/* 0be3 */ char no_target_text[] = "none"; /* Used by cmd_fire_control_report */
+/* 0be8 */ char no_cover_text[] = "n/a"; /* Used by cmd_fire_control_report */
+/* 0bec */ char antimissile_format[] = "Heat Buildup: %s  Ammo bins remaining: %d"; /* Antimissile format */
+/* 0c16 */ char damage_light[] = "light"; /* Damage light */
+/* 0c1c */ char damage_moderate[] = "moderate"; /* Damage moderate */
+/* 0c25 */ char damage_heavy[] = "heavy"; /* Damage heavy */
+/* 0c2b */ char damage_severe[] = "severe"; /* Damage severe */
+/* 0c32 */ char critical_text[] = "critical"; /* Shared by damage_text and heat_text */
+/* 0c3b */ char heat_cool[] = "cool"; /* Heat cool */
+/* 0c40 */ char heat_normal[] = "normal"; /* Heat normal */
+/* 0c47 */ char heat_warm[] = "warm"; /* Heat warm */
+/* 0c4c */ char heat_hot[] = "hot"; /* Heat hot */
+/* 0c50 */ char heat_overheated[] = "overheated"; /* Heat overheated */
+/* 0c5b */ char turning_format[] = "(turning %s)"; /* Turning format */
+/* 0c68 */ char accelerating_format[] = "(accelerating to %d)"; /* Accelerating format */
+/* 0c7d */ char decelerating_format[] = "(decelerating to %d)"; /* Decelerating format */
+/* 0c92 */ char under_repair_text[] = "(under repair)"; /* Used by cmd_helm */
+/* 0ca1 */ char province_not_found[] = "ntf\r"; /* Province not found */
+/* 0ca6 */ char word_capital[] = "CAPITAL"; /* Word capital */
+/* 0cae */ char free_capital_text[] = "0 - your first Capital is Free"; /* Used by cmd_build */
+/* 0ccd */ char word_factory[] = "FACTORY"; /* Word factory */
+/* 0cd5 */ char word_troopmax[] = "TROOPMAX"; /* Word troopmax */
+/* 0cde */ char word_farming[] = "FARMING"; /* Word farming */
+/* 0ce6 */ char word_refining[] = "REFINING"; /* Word refining */
+/* 0cef */ char word_mine[] = "MINE"; /* Word mine */
+/* 0cf4 */ char word_population[] = "POPULATION"; /* Word population */
+/* 0cff */ char word_tax[] = "TAX"; /* Word tax */
+/* 0d03 */ char word_levy[] = "LEVY"; /* Word levy */
+/* 0d08 */ char word_guard[] = "GUARD"; /* Word guard */
+/* 0d0e */ char word_formation[] = "FORMATION"; /* Word formation */
+/* 0d18 */ char word_attack[] = "ATTACK"; /* Word attack */
+/* 0d1f */ char debug_refused[] = "say wha\r"; /* Diagnostic text for refused */
+/* 0d28 */ char debug_usage[] = "debug parms:\r m=mechs\r a=afv\r p=player\r"; /* Diagnostic text for usage */
+/* 0d50 */ char debug_mechanoid[] = "%d) %s trgtype=%d target=%d whohitu=%d currhits=%d\r"; /* Diagnostic text for mechanoid */
+/* 0d84 */ char debug_player_head[] = "PLAYER RECORD:\r"; /* Diagnostic text for player head */
+/* 0d94 */ char debug_userid[] = "  userid: %s\r"; /* Diagnostic text for userid */
+/* 0da2 */ char debug_nation[] = "  nation: %s\r"; /* Diagnostic text for nation */
+/* 0db0 */ char debug_score[] = "  score:  %s\r"; /* Diagnostic text for score */
+/* 0dbe */ char debug_ruler_score[] = "  rscore: %s\r"; /* Diagnostic text for ruler score */
+/* 0dcc */ char debug_combat_score[] = "  cscore: %s\r"; /* Diagnostic text for combat score */
+/* 0dda */ char debug_cash[] = "  cash:   %s\r"; /* Diagnostic text for cash */
+/* 0de8 */ char debug_kills[] = "  kills:  %d\r"; /* Diagnostic text for kills */
+/* 0df6 */ char debug_population[] = "  totpop: %d\r"; /* Diagnostic text for population */
+/* 0e04 */ char debug_flags[] = "  flags = %d\r"; /* Diagnostic text for flags */
+/* 0e12 */ char debug_last_tank_id[] = "  highafvid = %d\r"; /* Diagnostic text for last tank id */
+/* 0e24 */ char debug_tank_head[] = "AFV RECORD\r"; /* Diagnostic text for tank head */
+/* 0e30 */ char debug_tank_id[] = "     id   = %d\r"; /* Diagnostic text for tank id */
+/* 0e40 */ char debug_tank_name[] = "     name = %s\r"; /* Diagnostic text for tank name */
+/* 0e50 */ char debug_tank_model[] = "     type = %d\r"; /* Diagnostic text for tank model */
+/* 0e60 */ char debug_tank_hull[] = "     hull = %d\r"; /* Diagnostic text for tank hull */
+/* 0e70 */ char debug_tank_chassis[] = "     chassis = %d\r"; /* Diagnostic text for tank chassis */
+/* 0e83 */ char debug_tank_fire_control[] = "     firectl = %d\r"; /* Diagnostic text for tank fire control */
+/* 0e96 */ char debug_tank_armor[] = "     armor = %d\r"; /* Diagnostic text for tank armor */
+/* 0ea7 */ char debug_tank_heading[] = "     heading   = %d  heading2b = %d\r"; /* Diagnostic text for tank heading */
+/* 0ecc */ char debug_tank_speed[] = "     speed     = %d  speed2b   = %d\r"; /* Diagnostic text for tank speed */
+/* 0ef1 */ char debug_tank_top_speed[] = "     topspd: %d\r"; /* Diagnostic text for tank top speed */
+/* 0f02 */ char debug_tank_max_damage[] = "     maxhits: %d\r"; /* Diagnostic text for tank maximum damage */
+/* 0f14 */ char debug_tank_damage[] = "     curhits: %d\r"; /* Diagnostic text for tank damage */
+/* 0f26 */ char debug_tank_province[] = "     prow = %d  pcol = %d\r"; /* Diagnostic text for tank province */
+/* 0f41 */ char debug_tank_zone[] = "     hrow = %d  hcol = %d\r"; /* Diagnostic text for tank zone */
+/* 0f5c */ char debug_weapons_head[] = "     weapon banks    flags  wpnidx  damage  rof  loadtmr   ammo\r"; /* Diagnostic text for weapons head */
+/* 0f9d */ char debug_weapon[] = "       Bank %d:        %d      %d      %d         %d     %d        %d\r"; /* Diagnostic text for weapon */
+/* 0fe4 */ char debug_systems_head[] = "defsys "; /* Diagnostic text for systems head */
+/* 0fec */ char debug_system[] = " %d: tmr=%d ctr=%d  "; /* Diagnostic text for system */
+/* 1001 */ char debug_position[] = " absafv_x = %d,  abafvs_y = %d\r"; /* Diagnostic text for position */
+/* 1021 */ char debug_last_attacker[] = "  whohitu = %d\r"; /* Diagnostic text for last attacker */
+/* 1031 */ char debug_incoming_head[] = "  homing\r"; /* Diagnostic text for incoming head */
+/* 103b */ char debug_incoming[] = "    %d) wpnidx=%d  whofired=%d  dist2imp=%d\r"; /* Diagnostic text for incoming */
+/* 1068 */ char debug_outgoing_head[] = "  guided\r"; /* Diagnostic text for outgoing head */
+/* 1072 */ char debug_outgoing[] = "    %d) wpnidx=%d  dist2imp=%d\r"; /* Diagnostic text for outgoing */
+/* 1092 */ char word_people[] = "PEOPLE"; /* Word people */
+/* 1099 */ char word_agg[] = "AGG"; /* Word agg */
+/* 109d */ char word_score[] = "score"; /* Word score */
+/* 10a3 */ char word_super[] = "super"; /* Word super */

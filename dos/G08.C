@@ -13,13 +13,13 @@
 #undef usrnum
 
 /* variables of the BBS (MAJORBBS) */
-extern int far nterms;
-extern int far usrnum;
+extern int far nterms;            /* Number of terminal slots */
+extern int far usrnum;            /* Current BBS channel number */
 
 /* data segment 23 */
-extern ActivationRecord activation_records[12];
-extern char decoded_activation[9];
-extern ActivationRecord far *found_record;
+extern ActivationRecord activation_records[12]; /* Activation records */
+extern char decoded_activation[9]; /* Decoded activation */
+extern ActivationRecord far *found_record; /* Found record */
 
 /* 8:0000  (part07) */
 #pragma option -Od -O1 -Z-
@@ -41,8 +41,8 @@ int far _loadds check_activation(char far *name, char far *password)
 char far * far _loadds decode_activation(ActivationRecord far *record,
                                   unsigned char far *key)
 {
-    int digit;
-    int row;
+    int digit;                    /* Digit */
+    int row;                      /* Vertical map coordinate */
     int i;
     row = key[7] - '0';
     for (i = 0; i < 8; ++i) {
@@ -60,10 +60,10 @@ char far * far _loadds decode_activation(ActivationRecord far *record,
 ActivationRecord far * far _loadds find_activation(char far *name,
                                     ActivationRecord far *records, int count)
 {
-    int order;
-    ActivationRecord far *low;
-    ActivationRecord far *middle;
-    ActivationRecord far *high;
+    int order;                    /* Result from strcmp */
+    ActivationRecord far *low;    /* Low */
+    ActivationRecord far *middle; /* Middle */
+    ActivationRecord far *high;   /* High */
     low = records;
     high = records + (count - 1);
     while (low <= high) {

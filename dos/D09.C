@@ -7,20 +7,20 @@
 #include "majorbbs.h"
 #include "cybtank.h"
 
-extern char terrain_grasslands[10];
-extern char color_green[6];
-extern char terrain_desert[4];
-extern char color_yellow[6];
-extern char terrain_forest[7];
-extern char terrain_swamps[7];
-extern char color_cyan[6];
-extern char terrain_brokenlands[12];
-extern char terrain_water[6];
-extern char color_blue[6];
-extern char terrain_mountains[10];
-extern char color_magenta[6];
+extern char terrain_grasslands[10]; /* Terrain grasslands label */
+extern char color_green[6];       /* Color green label */
+extern char terrain_desert[4];    /* Terrain desert label */
+extern char color_yellow[6];      /* Color yellow label */
+extern char terrain_forest[7];    /* Terrain forest label */
+extern char terrain_swamps[7];    /* Terrain swamps label */
+extern char color_cyan[6];        /* Color cyan label */
+extern char terrain_brokenlands[12]; /* Terrain brokenlands label */
+extern char terrain_water[6];     /* Terrain water label */
+extern char color_blue[6];        /* Color blue label */
+extern char terrain_mountains[10]; /* Terrain mountains label */
+extern char color_magenta[6];     /* Color magenta label */
 
-/* 0000 */ Terrain terrain_types[7] = {
+/* 0000 */ Terrain terrain_types[7] = { /* Terrain symbols and combat modifiers */
     {32, terrain_grasslands, 0, color_green},
     {46, terrain_desert, 10, color_yellow},
     {42, terrain_forest, -10, color_green},
@@ -29,139 +29,139 @@ extern char color_magenta[6];
     {126, terrain_water, -20, color_blue},
     {94, terrain_mountains, -5, color_magenta}
 };
-/* 004d */ struct module infct_module = {"", module_logon, module_input, module_status, 0, 0, module_hangup, module_midnight, module_delete_user, module_shutdown};
-/* 008a */ char daily_log_name[20] = "INFCTDAY.TXT";
-/* 009e */ int registered = 0;
-/* 00a0 */ int demo_expired = 0;
-/* 00a2 */ unsigned char logon_ad_counter = 0;
-/* 00a3 */ char *activation_code = 0;
-/* 00a7 */ char transfer_block[240] = {0};
-/* 0197 */ FILE *transfer_files[256] = {0};
-/* 0597 */ int module_number = 0;
-/* 0599 */ char scratch_text2[80] = {0};
-/* 05e9 */ char scratch_text[80] = {0};
-/* 0639 */ struct btvblk *tank_db = 0;
-/* 063d */ struct btvblk *province_db = 0;
-/* 0641 */ struct btvblk *account_db = 0;
-/* 0645 */ FILE *previous_report = 0;
-/* 0649 */ FILE *daily_log = 0;
-/* 064d */ FILE *infct_messages = 0;
-/* 0651 */ char *heroes_file_name = 0;
-/* 0655 */ char *nation_report_name = 0;
-/* 0659 */ int neutral_zone_col = 0;
-/* 065b */ int neutral_zone_row = 0;
-/* 065d */ int neutral_zone_enabled = 0;
-/* 065f */ int color_maps = 0;
-/* 0661 */ int minerals_per_nuke = 0;
-/* 0663 */ int antimissile_percent = 0;
-/* 0665 */ int screen_absorption = 0;
-/* 0667 */ int shield_absorption = 0;
-/* 0669 */ long capital_cost = 0;
-/* 066d */ long factory_cost = 0;
-/* 0671 */ int max_factories = 0;
-/* 0673 */ int allow_gang_up = 0;
-/* 0675 */ int allow_hunting_packs = 0;
-/* 0677 */ int min_kills_hunted = 0;
-/* 0679 */ int hunting_range = 0;
-/* 067b */ int mechanoid_count = 0;
-/* 067d */ long superpower_population = 0;
-/* 0681 */ int top_player_count = 0;
-/* 0683 */ int max_user_tanks = 0;
-/* 0685 */ long default_debt = 0;
-/* 0689 */ int loan_interest = 0;
-/* 068b */ long max_total_loans = 0;
-/* 068f */ long max_single_loan = 0;
-/* 0693 */ long min_balance_to_give = 0;
-/* 0697 */ long starting_cash = 0;
-/* 069b */ int game_credit_rate = 0;
-/* 069d */ int logon_top_players = 0;
-/* 069f */ int logon_ad_frequency = 0;
-/* 06a1 */ int logon_ads = 0;
-/* 06a3 */ Session *other_session = 0;
-/* 06a7 */ Session *current_session = 0;
-/* 06ab */ Session *sessions = 0;
-/* 06af */ int map_size = 0;
-/* 06b1 */ char terrain_grasslands[10] = "grasslands";
-/* 06bb */ char empty_text[] = "";
-/* 06bc */ char color_green[] = "\033[32m";
-/* 06c2 */ char terrain_desert[4] = "dese";
-/* 06c6 */ char mode_read_text[] = "rt";
-/* 06c9 */ char color_yellow[] = "\033[33m";
-/* 06cf */ char terrain_forest[] = "forest";
-/* 06d6 */ char terrain_swamps[] = "swamps";
-/* 06dd */ char color_cyan[] = "\033[36m";
-/* 06e3 */ char terrain_brokenlands[] = "brokenlands";
-/* 06ef */ char terrain_water[] = "water";
-/* 06f5 */ char color_blue[] = "\033[34m";
-/* 06fb */ char terrain_mountains[] = "mountains";
-/* 0705 */ char color_magenta[] = "\033[35m";
-/* 070b */ char module_file[] = "INFCT.MDF";
-/* 0715 */ char message_file[] = "INFCTMSG.MCV";
-/* 0722 */ char account_file[] = "INFCTUSR.DAT";
-/* 072f */ char province_file[] = "INFCTMAP.DAT";
-/* 073c */ char tank_file[] = "INFCTAFV.DAT";
-/* 0749 */ char memory_warning[] = "INFCT *WARNING*";
-/* 0759 */ char memory_warning_detail[] = "LOW MEMORY WARNING";
-/* 076c */ char mode_write_text[] = "wt";
-/* 076f */ char log_open_error[20] = "INFCT - cannot open ";
-/* 0783 */ char transfer_format[] = "%s";
-/* 0786 */ char report_title[] = "                 State of the Nations Report    \n";
-/* 07b8 */ char report_date_format[] = "                          %s             \n";
-/* 07e3 */ char report_rule[] = 
+/* 004d */ struct module infct_module = {"", module_logon, module_input, module_status, 0, 0, module_hangup, module_midnight, module_delete_user, module_shutdown}; /* Module callback table */
+/* 008a */ char daily_log_name[20] = "INFCTDAY.TXT"; /* Filename for the daily activity log */
+/* 009e */ int registered = 0;    /* Module registration status */
+/* 00a0 */ int demo_expired = 0;  /* Demo time limit reached */
+/* 00a2 */ unsigned char logon_ad_counter = 0; /* Logon ad counter */
+/* 00a3 */ char *activation_code = 0; /* Module registration text */
+/* 00a7 */ char transfer_block[240] = {0}; /* File transfer buffer */
+/* 0197 */ FILE *transfer_files[256] = {0}; /* Open transfer streams by channel */
+/* 0597 */ int module_number = 0; /* Host-assigned module identifier */
+/* 0599 */ char scratch_text2[80] = {0}; /* Scratch text2 */
+/* 05e9 */ char scratch_text[80] = {0}; /* Shared by attack_troops and destroy_tank */
+/* 0639 */ struct btvblk *tank_db = 0; /* Btrieve handle for tank records */
+/* 063d */ struct btvblk *province_db = 0; /* Btrieve handle for map provinces */
+/* 0641 */ struct btvblk *account_db = 0; /* Btrieve handle for player accounts */
+/* 0645 */ FILE *previous_report = 0; /* Previous report */
+/* 0649 */ FILE *daily_log = 0;   /* Daily activity log stream */
+/* 064d */ FILE *infct_messages = 0; /* Game message catalog */
+/* 0651 */ char *heroes_file_name = 0; /* Heroes file name */
+/* 0655 */ char *nation_report_name = 0; /* Nation report name */
+/* 0659 */ int neutral_zone_col = 0; /* Neutral zone col */
+/* 065b */ int neutral_zone_row = 0; /* Neutral zone row */
+/* 065d */ int neutral_zone_enabled = 0; /* Neutral zone enabled */
+/* 065f */ int color_maps = 0;    /* Color maps label */
+/* 0661 */ int minerals_per_nuke = 0; /* Minerals per nuke */
+/* 0663 */ int antimissile_percent = 0; /* Antimissile percent */
+/* 0665 */ int screen_absorption = 0; /* Screen absorption */
+/* 0667 */ int shield_absorption = 0; /* Shield absorption */
+/* 0669 */ long capital_cost = 0; /* Capital cost */
+/* 066d */ long factory_cost = 0; /* Factory cost */
+/* 0671 */ int max_factories = 0; /* Maximum factories */
+/* 0673 */ int allow_gang_up = 0; /* Allow gang up */
+/* 0675 */ int allow_hunting_packs = 0; /* Allow hunting packs */
+/* 0677 */ int min_kills_hunted = 0; /* Minimum kills hunted */
+/* 0679 */ int hunting_range = 0; /* Hunting range */
+/* 067b */ int mechanoid_count = 0; /* Mechanoid count */
+/* 067d */ long superpower_population = 0; /* Superpower population */
+/* 0681 */ int top_player_count = 0; /* Top player count */
+/* 0683 */ int max_user_tanks = 0; /* Maximum user tanks */
+/* 0685 */ long default_debt = 0; /* Default debt */
+/* 0689 */ int loan_interest = 0; /* Loan interest */
+/* 068b */ long max_total_loans = 0; /* Maximum total loans */
+/* 068f */ long max_single_loan = 0; /* Maximum single loan */
+/* 0693 */ long min_balance_to_give = 0; /* Minimum balance to give */
+/* 0697 */ long starting_cash = 0; /* Starting cash */
+/* 069b */ int game_credit_rate = 0; /* Game credit rate */
+/* 069d */ int logon_top_players = 0; /* Logon top players */
+/* 069f */ int logon_ad_frequency = 0; /* Logon ad frequency */
+/* 06a1 */ int logon_ads = 0;     /* Logon ads */
+/* 06a3 */ Session *other_session = 0; /* Target channel state */
+/* 06a7 */ Session *current_session = 0; /* Active channel state */
+/* 06ab */ Session *sessions = 0; /* Session table indexed by channel */
+/* 06af */ int map_size = 0;      /* Map size */
+/* 06b1 */ char terrain_grasslands[10] = "grasslands"; /* Terrain grasslands label */
+/* 06bb */ char empty_text[] = ""; /* Shared by init__infct and module_midnight */
+/* 06bc */ char color_green[] = "\033[32m"; /* Color green label */
+/* 06c2 */ char terrain_desert[4] = "dese"; /* Terrain desert label */
+/* 06c6 */ char mode_read_text[] = "rt"; /* Shared by module_input and module_midnight */
+/* 06c9 */ char color_yellow[] = "\033[33m"; /* Color yellow label */
+/* 06cf */ char terrain_forest[] = "forest"; /* Terrain forest label */
+/* 06d6 */ char terrain_swamps[] = "swamps"; /* Terrain swamps label */
+/* 06dd */ char color_cyan[] = "\033[36m"; /* Color cyan label */
+/* 06e3 */ char terrain_brokenlands[] = "brokenlands"; /* Terrain brokenlands label */
+/* 06ef */ char terrain_water[] = "water"; /* Terrain water label */
+/* 06f5 */ char color_blue[] = "\033[34m"; /* Color blue label */
+/* 06fb */ char terrain_mountains[] = "mountains"; /* Terrain mountains label */
+/* 0705 */ char color_magenta[] = "\033[35m"; /* Color magenta label */
+/* 070b */ char module_file[] = "INFCT.MDF"; /* Module file */
+/* 0715 */ char message_file[] = "INFCTMSG.MCV"; /* Message file */
+/* 0722 */ char account_file[] = "INFCTUSR.DAT"; /* Account file */
+/* 072f */ char province_file[] = "INFCTMAP.DAT"; /* Province file */
+/* 073c */ char tank_file[] = "INFCTAFV.DAT"; /* Tank file */
+/* 0749 */ char memory_warning[] = "INFCT *WARNING*"; /* Memory warning */
+/* 0759 */ char memory_warning_detail[] = "LOW MEMORY WARNING"; /* Memory warning detail */
+/* 076c */ char mode_write_text[] = "wt"; /* Used by init__infct */
+/* 076f */ char log_open_error[20] = "INFCT - cannot open "; /* Log open error */
+/* 0783 */ char transfer_format[] = "%s"; /* Transfer format */
+/* 0786 */ char report_title[] = "                 State of the Nations Report    \n"; /* Report title */
+/* 07b8 */ char report_date_format[] = "                          %s             \n"; /* Report date format */
+/* 07e3 */ char report_rule[] =   /* Report rule */
     "               -------------------------------- \n"
     "\n";
-/* 0816 */ char report_military[] = 
+/* 0816 */ char report_military[] =  /* Report military */
     "\n"
     "Military Intelligence\n"
     "\n";
-/* 082f */ char module_id[] = "INFCT";
-/* 0835 */ char demo_record_userid[] = "*INFCT PARAMETER RECORD*";
-/* 084e */ char demo_warning[] = "CYBERTANK - DEMO VERSION";
-/* 0867 */ char expired_warning[] = "CYBERTANK - EXPIRED";
-/* 087b */ char module_version[] = "1.2";
-/* 087f */ char no_report_text[] = "\rNothing to report at this time.\r";
-/* 08a1 */ char clear_screen_text[] = "\f";
-/* 08a3 */ char no_heroes_file_text[] = "WINRPT report not found - inform sysop\r";
-/* 08cb */ char exit_word[] = "x";
-/* 08cd */ char custom_model_text[] = "(custom)";
-/* 08d6 */ char no_province_text[] = "map record not found. inform sysop\r";
-/* 08fa */ char midnight_begin_log[] = "INFCT - Begin mcu";
-/* 090c */ char midnight_reset_log[] = "INFCT - reset players";
-/* 0922 */ char midnight_provinces_log[] = "INFCT - Process prov";
-/* 0937 */ char report_affairs[] = 
+/* 082f */ char module_id[] = "INFCT"; /* Module id */
+/* 0835 */ char demo_record_userid[] = "*INFCT PARAMETER RECORD*"; /* Demo record userid */
+/* 084e */ char demo_warning[] = "CYBERTANK - DEMO VERSION"; /* Demo warning */
+/* 0867 */ char expired_warning[] = "CYBERTANK - EXPIRED"; /* Expired warning */
+/* 087b */ char module_version[] = "1.2"; /* Module version */
+/* 087f */ char no_report_text[] = "\rNothing to report at this time.\r"; /* Used by module_input */
+/* 08a1 */ char clear_screen_text[] = "\f"; /* Used by module_input */
+/* 08a3 */ char no_heroes_file_text[] = "WINRPT report not found - inform sysop\r"; /* Used by module_input */
+/* 08cb */ char exit_word[] = "x"; /* Used by module_input */
+/* 08cd */ char custom_model_text[] = "(custom)"; /* Used by list_user_tanks */
+/* 08d6 */ char no_province_text[] = "map record not found. inform sysop\r"; /* Used by reset_session */
+/* 08fa */ char midnight_begin_log[] = "INFCT - Begin mcu"; /* Midnight begin log */
+/* 090c */ char midnight_reset_log[] = "INFCT - reset players"; /* Midnight reset log */
+/* 0922 */ char midnight_provinces_log[] = "INFCT - Process prov"; /* Midnight provinces log */
+/* 0937 */ char report_affairs[] =  /* Report affairs */
     "\n"
     "Affairs of State\n"
     "\n";
-/* 094b */ char midnight_players_log[] = "INFCT - update players";
-/* 0962 */ double one_percent = 0.01;
-/* 096a */ char report_diplomatic[] = 
+/* 094b */ char midnight_players_log[] = "INFCT - update players"; /* Midnight players log */
+/* 0962 */ double one_percent = 0.01; /* One percent */
+/* 096a */ char report_diplomatic[] =  /* Report diplomatic */
     "\n"
     "Diplomatic Intelligence\n"
     "\n";
-/* 0985 */ char superpower_gained_log[] = 
+/* 0985 */ char superpower_gained_log[] =  /* Superpower gained log */
     "\n"
     "  %s has become a Superpower!\n";
-/* 09a5 */ char superpower_lost_log[] = 
+/* 09a5 */ char superpower_lost_log[] =  /* Superpower lost log */
     "\n"
     "  %s has lost the status of Superpower!\n";
-/* 09cf */ char loan_default_log[] = 
+/* 09cf */ char loan_default_log[] =  /* Loan default log */
     "\n"
     "  %s is in default on loans from the Global Bank!\n";
-/* 0a03 */ char midnight_end_log[] = "INFCT - end mcu";
-/* 0a13 */ float one_million = 1000000.0f;
-/* 0a17 */ float one_quarter = 0.25f;
-/* 0a1b */ double five_percent = 0.05;
-/* 0a23 */ char starvation_log[] = " %s people starved in %s under rule of %s\n";
-/* 0a4e */ char unnamed_province[] = "a province";
-/* 0a59 */ double fifteen_percent = 0.15;
-/* 0a61 */ char unrest_log[] = " The people grow restless in %s under rule of %s\n";
-/* 0a93 */ float ten = 10.0f;
-/* 0a97 */ char revolt_log[] = " The people of %s have revolted against %s!\n";
-/* 0ac4 */ float revenue_divisor = 2.0f;
-/* 0ac8 */ char demo_reset_log[] = 
+/* 0a03 */ char midnight_end_log[] = "INFCT - end mcu"; /* Midnight end log */
+/* 0a13 */ float one_million = 1000000.0f; /* One million */
+/* 0a17 */ float one_quarter = 0.25f; /* One quarter */
+/* 0a1b */ double five_percent = 0.05; /* Five percent */
+/* 0a23 */ char starvation_log[] = " %s people starved in %s under rule of %s\n"; /* Starvation log */
+/* 0a4e */ char unnamed_province[] = "a province"; /* Unnamed province */
+/* 0a59 */ double fifteen_percent = 0.15; /* Fifteen percent */
+/* 0a61 */ char unrest_log[] = " The people grow restless in %s under rule of %s\n"; /* Unrest log */
+/* 0a93 */ float ten = 10.0f;     /* Ten */
+/* 0a97 */ char revolt_log[] = " The people of %s have revolted against %s!\n"; /* Revolt log */
+/* 0ac4 */ float revenue_divisor = 2.0f; /* Revenue divisor */
+/* 0ac8 */ char demo_reset_log[] =  /* Demo reset log */
     "\n"
     "***\n"
     "THIS UNREGISTERED VERSION IS RESET ONCE A WEEK\n";
-/* 0afd */ char demo_contact_log[] = "CONTACT ONE OF THESE COMPANIES TO REGISTER:\n";
-/* 0b2a */ char demo_publisher_log[] = "Infinetwork (301) 498-6352\n";
-/* 0b46 */ char demo_vendor_log[] = "Jabberwocky (410) 945-4845\n";
+/* 0afd */ char demo_contact_log[] = "CONTACT ONE OF THESE COMPANIES TO REGISTER:\n"; /* Demo contact log */
+/* 0b2a */ char demo_publisher_log[] = "Infinetwork (301) 498-6352\n"; /* Demo publisher log */
+/* 0b46 */ char demo_vendor_log[] = "Jabberwocky (410) 945-4845\n"; /* Demo vendor log */

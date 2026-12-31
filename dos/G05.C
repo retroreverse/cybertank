@@ -35,75 +35,75 @@
 #undef usrptr
 
 /* variables of the BBS (MAJORBBS) */
-extern unsigned char far _ctype[];
-extern char far *far margv[];
-extern int far nterms;
-extern struct usracc far *far othuap;
-extern int far othusn;
-extern struct sdk_user far *far othusp;
-extern struct usracc far *far usaptr;
-extern struct sdk_user far *far user;
-extern int far usrnum;
-extern struct sdk_user far *far usrptr;
+extern unsigned char far _ctype[]; /* Ctype */
+extern char far *far margv[]; /* Command arguments supplied by the host */
+extern int far nterms;            /* Number of terminal slots */
+extern struct usracc far *far othuap; /* Other player account pointer */
+extern int far othusn;            /* Other user's channel number */
+extern struct sdk_user far *far othusp; /* Other channel session pointer */
+extern struct usracc far *far usaptr; /* Current caller's account record */
+extern struct sdk_user far *far user; /* Host user record */
+extern int far usrnum;            /* Current BBS channel number */
+extern struct sdk_user far *far usrptr; /* Current channel's session record */
 
 /* data segment 9 */
-extern Terrain far terrain_types[7];
-extern char far scratch_text[80];
-extern struct btvblk far *far tank_db;
-extern struct btvblk far *far province_db;
-extern FILE *far daily_log;
-extern int far neutral_zone_col;
-extern int far neutral_zone_row;
-extern int far neutral_zone_enabled;
-extern int far screen_absorption;
-extern int far shield_absorption;
-extern int far mechanoid_count;
-extern Session far *far other_session;
-extern Session far *far current_session;
-extern Session far *far sessions;
-extern int far map_size;
+extern Terrain far terrain_types[7]; /* Terrain symbols and combat modifiers */
+extern char far scratch_text[80]; /* Shared by attack_troops and destroy_tank */
+extern struct btvblk far *far tank_db; /* Btrieve handle for tank records */
+extern struct btvblk far *far province_db; /* Btrieve handle for map provinces */
+extern FILE *far daily_log; /* Daily activity log stream */
+extern int far neutral_zone_col;  /* Neutral zone col */
+extern int far neutral_zone_row;  /* Neutral zone row */
+extern int far neutral_zone_enabled; /* Neutral zone enabled */
+extern int far screen_absorption; /* Screen absorption */
+extern int far shield_absorption; /* Shield absorption */
+extern int far mechanoid_count;   /* Mechanoid count */
+extern Session far *far other_session; /* Target channel state */
+extern Session far *far current_session; /* Active channel state */
+extern Session far *far sessions; /* Session table indexed by channel */
+extern int far map_size;          /* Map size */
 
 /* data segment 10 */
-extern WeaponType far weapon_types[16];
+extern WeaponType far weapon_types[16]; /* Weapon types */
 
 /* data segment 11 */
-extern ChassisType far chassis_types[5];
-extern FireControlType far fire_control_types[5];
-extern SystemType far system_types[5];
-extern TankModel far tank_models[14];
+extern ChassisType far chassis_types[5]; /* Chassis types */
+extern FireControlType far fire_control_types[5]; /* Fire control types */
+extern SystemType far system_types[5]; /* System types */
+extern TankModel far tank_models[14]; /* Tank models */
 
 /* data segment 12 */
-extern char number_texts[4][15];
-extern int number_text_index;
-extern int load_key[2];
-extern float exponent_two;
-extern float half_circle;
-extern double pi;
-extern char north_text[];
-extern char northeast_text[];
-extern char east_text[];
-extern char southeast_text[];
-extern char south_text[];
-extern char southwest_text[];
-extern char west_text[];
-extern char northwest_text[];
-extern char no_heading_text[];
-extern double victim_score_share;
-extern double victim_cash_share;
-extern char combat_log[];
-extern char province_number_format[];
-extern char province_text_format[];
-extern char guard_won_log[];
-extern char army_won_log[];
-extern float one_hundred;
-extern char effortlessly_text[];
-extern char defeated_text[];
-extern char easily_text[];
-extern char handily_text[];
-extern char narrowly_text[];
-extern char barely_text[];
-extern char miraculously_text[];
-extern char province_read_error[];
+extern char number_texts[4][15];  /* Number texts */
+extern int number_text_index;     /* Used by format_number */
+extern int load_key[2];           /* Load key */
+extern float exponent_two;        /* Exponent two */
+extern float half_circle;         /* Half circle */
+extern double pi;                 /* Pi */
+extern char north_text[];         /* Used by heading_name */
+extern char northeast_text[];     /* Used by heading_name */
+extern char east_text[];          /* Used by heading_name */
+extern char southeast_text[];     /* Used by heading_name */
+extern char south_text[];         /* Used by heading_name */
+extern char southwest_text[];     /* Used by heading_name */
+extern char west_text[];          /* Used by heading_name */
+extern char northwest_text[];     /* Used by heading_name */
+extern char no_heading_text[];    /* Used by heading_name */
+extern double victim_score_share; /* Victim score share */
+extern double victim_cash_share;  /* Victim cash share */
+extern char combat_log[];         /* Combat log */
+extern char province_number_format[]; /* Province number format */
+extern char province_text_format[]; /* Used by destroy_tank */
+extern char guard_won_log[];      /* Guard won log */
+extern char army_won_log[];       /* Army won log */
+extern float one_hundred;         /* One hundred */
+extern char effortlessly_text[];  /* Used by victory_text */
+extern char defeated_text[];      /* Used by victory_text */
+extern char easily_text[];        /* Used by victory_text */
+extern char handily_text[];       /* Used by victory_text */
+extern char narrowly_text[];      /* Used by victory_text */
+extern char barely_text[];        /* Used by victory_text */
+extern char miraculously_text[];  /* Used by victory_text */
+extern char province_read_error[]; /* Province read error */
 
 /* macros of the shards */
 #define SESSION_AT(offset) ((Session far *)((char far *)sessions + (offset)))
@@ -175,7 +175,7 @@ void far _loadds send_to_user(char far *name)
 void far _loadds send_to_province(int x, int y)
 {
     int i;
-    Session far *user;
+    Session far *user;            /* Host user record */
     for (i=0,user=sessions; i<nterms; ++i,++user) {
         if ((sessions[i].flags&1) && sessions[i].tank->prov_row==x && sessions[i].tank->prov_col==y)
             outprf(i);
@@ -190,7 +190,7 @@ void far _loadds send_to_province(int x, int y)
 void far _loadds send_to_others_in_province(int x, int y)
 {
     int i;
-    Session far *user;
+    Session far *user;            /* Host user record */
     for (i=0,user=sessions; i<nterms; ++i,++user) {
         if (i!=usrnum && (sessions[i].flags&1) && sessions[i].tank->prov_row==x && sessions[i].tank->prov_col==y)
             outprf(i);
@@ -204,7 +204,7 @@ void far _loadds send_to_others_in_province(int x, int y)
  */
 int far _loadds find_online_user(char far *name)
 {
-    int count=0, found;
+    int count=0, found;           /* Count */
     for (othusn=0,othusp=user; othusn<nterms; ++othusn,++othusp) {
         othuap=uacoff(othusn);
         if (othusp->class>=4 && othusn!=usrnum && (sessions[othusn].flags&1) && sameto(name,othuap->userid)) {
@@ -227,8 +227,8 @@ int far _loadds find_online_user(char far *name)
  */
 char far * far _loadds format_number(long value)
 {
-    char far *text, far *src, far *dst;
-    int length, groups, i;
+    char far *text, far *src, far *dst; /* Display text, Far, Far */
+    int length, groups, i;        /* Result from strlen, Groups */
     number_text_index=(number_text_index+1)&3;
     text=l2as(value);
     src=text;
@@ -257,7 +257,7 @@ char far * far _loadds format_number(long value)
 int far _loadds find_session_by_letter(char far *letter)
 {
     register int i;
-    volatile int offset;
+    volatile int offset;          /* Byte position */
     for (i=0;i<nterms+mechanoid_count;++i) {
         if ((SESSION_AT(offset=i*sizeof(Session))->flags&1) && SESSION_AT(offset)->letter==*letter) {
             othusn=i;
@@ -280,7 +280,7 @@ int far _loadds find_session_by_letter(char far *letter)
  */
 int far _loadds count_hunters(int team)
 {
-    int count=0, i;
+    int count=0, i;               /* Count */
     for (i=nterms;i<nterms+mechanoid_count;++i) {
         if (sessions[i].target_type==2 && sessions[i].target==team) ++count;
     }
@@ -293,7 +293,7 @@ int far _loadds count_hunters(int team)
  */
 int far _loadds tank_distance(Tank far *a, Tank far *b)
 {
-    int result;
+    int result;                   /* Result from zone_distance */
     result=zone_distance(a->prov_col*30+a->zone_col,map_size*15-(a->prov_row*15+a->zone_row),
                       b->prov_col*30+b->zone_col,map_size*15-(b->prov_row*15+b->zone_row));
     return result;
@@ -317,7 +317,7 @@ int far _loadds zone_distance(int x1,int y1,int x2,int y2)
  */
 int far _loadds tank_bearing(Tank far *a,Tank far *b)
 {
-    int result;
+    int result;                   /* Result from zone_bearing */
     result=zone_bearing(a->prov_col*30+a->zone_col,
         map_size*15-(a->prov_row*15+a->zone_row),
         b->prov_col*30+b->zone_col,
@@ -331,9 +331,9 @@ int far _loadds tank_bearing(Tank far *a,Tank far *b)
  */
 int far _loadds zone_bearing(int x1,int y1,int x2,int y2)
 {
-    int result;
-    int dx=x2-x1,dy=y2-y1;
-    double distance,ratio,angle;
+    int result;                   /* Result */
+    int dx=x2-x1,dy=y2-y1;        /* Dx */
+    double distance,ratio,angle;  /* Result from sqrt, Ratio, Result from asin */
     distance=sqrt(pow(dx,exponent_two)+pow(dy,exponent_two));
     if(distance==0) return 0;
     ratio=dx/distance;
@@ -356,7 +356,7 @@ int far _loadds zone_bearing(int x1,int y1,int x2,int y2)
  */
 char far * far _loadds heading_name(int heading)
 {
-    char far *name;
+    char far *name;               /* Display name */
     switch(heading) {
     case 0:name=north_text;break;
     case 45:name=northeast_text;break;
@@ -401,7 +401,7 @@ int far _loadds nearest_heading(int angle)
  */
 int far _loadds count_buildings(int mask)
 {
-    int count=0,row,column;
+    int count=0,row,column;       /* Count */
     for(row=0;row<15;row++)
         for(column=0;column<30;column++)
             if(mask & current_session->province->buildings[row * 30 + column]) count++;
@@ -414,7 +414,7 @@ int far _loadds count_buildings(int mask)
  */
 short far _loadds terrain_cover(Session far *actor)
 {
-    short terrain,result;
+    short terrain,result;         /* Terrain, Result */
     terrain=actor->province->terrain[actor->tank->zone_row*30+actor->tank->zone_col];
     result=terrain_types[terrain].cover;
     return result;
@@ -469,8 +469,8 @@ void far _loadds damage_tank(Session far *actor,int damage,int attacker)
  */
 void far _loadds damage_component(Session far *actor,int damage)
 {
-    int slot;
-    int roll=rand()%101;
+    int slot;                     /* Result from rand */
+    int roll=rand()%101;          /* Roll */
     if(roll<30) {
         slot=rand()%10;
         if(actor->tank->weapons[slot].flags&1) {
@@ -514,9 +514,9 @@ void far _loadds damage_component(Session far *actor,int damage)
  */
 void far _loadds destroy_tank(Session far *actor)
 {
-    Session far *attacker;
-    long cash,points;
-    int victim,killer;
+    Session far *attacker;        /* Attacker */
+    long cash,points;             /* Money carried, Points */
+    int victim,killer;            /* Victim, Killer */
     victim=actor->channel;
     killer=actor->last_attacker;
     if(killer>=0 && killer<=nterms+mechanoid_count && (sessions[killer].flags&1)) {
@@ -576,8 +576,8 @@ void far _loadds destroy_tank(Session far *actor)
  */
 char far * far _loadds victory_text(int strength,int resistance)
 {
-    char far *description;
-    int percent=(double)strength/(double)resistance*one_hundred;
+    char far *description;        /* Description */
+    int percent=(double)strength/(double)resistance*one_hundred; /* Percent */
     if(percent<5) description=effortlessly_text;
     else if(percent>=20) {
         if(percent<40) description=handily_text;
@@ -596,7 +596,7 @@ char far * far _loadds victory_text(int strength,int resistance)
  */
 int far _loadds load_province(int x,int y)
 {
-    int found;
+    int found;                    /* Result from obtbtv */
     setbtv(province_db);
     load_key[0]=x;
     load_key[1]=y;

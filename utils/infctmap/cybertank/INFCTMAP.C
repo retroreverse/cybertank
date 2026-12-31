@@ -21,44 +21,44 @@ char *msgscan(char *msgfil, char *vblnam);     /* Galacticomm LGCOMM     */
 #define A_TITLE  (F_YELLOW + F_INTENSE)
 
 struct provkey {                    /* INFCTMAP.DAT key 0                  */
-    int row, col;
+    int row, col;                 /* Vertical map coordinate, Horizontal map coordinate */
 };
 
 struct prov {                       /* INFCTMAP.DAT, 1026 bytes            */
-    int row, col;
-    char name[30];
-    char owner[30];
+    int row, col;                 /* Vertical map coordinate, Horizontal map coordinate */
+    char name[30];                /* Display name */
+    char owner[30];               /* Owner */
     char map[PROWS][PCOLS];         /* terrain type of every site          */
-    char site[PROWS][PCOLS];
-    int loyalty, education, aggression;
-    int farming, refining, mining;
-    int grain, oil, minerals;
-    int grainmu, oilmu, minmu;
-    long popul;
-    long troops;
-    long maxres;
-    int popgrow;
-    int trpgrow;
-    int taxrate;
-    int spare1;
-    int nukes;
-    char spare2[16];
+    char site[PROWS][PCOLS];      /* Site */
+    int loyalty, education, aggression; /* Loyalty, Education, Aggression */
+    int farming, refining, mining; /* Farming, Refining, Mining */
+    int grain, oil, minerals;     /* Grain, Oil, Minerals */
+    int grainmu, oilmu, minmu;    /* Grainmu, Oilmu, Minmu */
+    long popul;                   /* Popul */
+    long troops;                  /* Troops */
+    long maxres;                  /* Maxres */
+    int popgrow;                  /* Popgrow */
+    int trpgrow;                  /* Trpgrow */
+    int taxrate;                  /* Taxrate */
+    int spare1;                   /* Spare1 */
+    int nukes;                    /* Nukes */
+    char spare2[16];              /* Spare2 */
 };
 
 struct terr {                       /* terrain type, 11 bytes              */
     char ch;                        /* character on the map                */
-    char *name;
-    int property;
-    char *color;
+    char *name;                   /* Display name */
+    int property;                 /* Property */
+    char *color;                  /* Color */
 };
 
 int unused = 0;                     /* never referenced; real name unknown */
-FILE *rptfp = stdout;
-char rptnam[129] = "";
-char lndnam[129] = "";
+FILE *rptfp = stdout;             /* Rptfp */
+char rptnam[129] = "";            /* Rptnam */
+char lndnam[129] = "";            /* Lndnam */
 int startt = 0;                     /* starting terrain type               */
 
-struct terr terrain[NTERR] = {
+struct terr terrain[NTERR] = {    /* Terrain */
     { ' ',  "grasslands",    0, "\x1b[32m" },
     { '.',  "desert",       10, "\x1b[33m" },
     { '*',  "forest",      -10, "\x1b[32m" },
@@ -80,12 +80,12 @@ int pcts[NTERR][NTERR] = {          /* % chance of the next site's terrain */
 int prob[NTERR][NTERR] = { 0 };     /* the same, accumulated               */
 
 int worldsz;                        /* world is worldsz x worldsz provinces */
-int bldwin;
-BTVFILE *mapbb;
-FILE *lndfp;
-int seed;
-char buf[80];
-struct prov prov;
+int bldwin;                       /* Bldwin */
+BTVFILE *mapbb;                   /* Mapbb */
+FILE *lndfp;                      /* Lndfp */
+int seed;                         /* Shared by generate and build */
+char buf[80];                     /* Buffer */
+struct prov prov;                 /* Prov */
 char map[PROWS][MAXCOLS];           /* one row of provinces                */
 int spare[4];                       /* 8 bytes nothing refers to; the real
                                        name and type are not known        */
@@ -115,6 +115,7 @@ void dmpmap(int, int);
 void dmpprov(void);
 void shwprov(void);
 
+/* Initialize INFCTMAP and run its command loop. */
 void main(int argc, char *argv[])
 {
     int w;
@@ -142,10 +143,11 @@ void main(int argc, char *argv[])
     w4exit(0);
 }
 
+/* Dispatch the map utility's menu selection. */
 int mainmenu(int parm)
 {
     int w;
-    int genwin, rptwin, edtwin;
+    int genwin, rptwin, edtwin;   /* Result from w4define, Result from w4define, Edtwin */
 
     n4key_special(ESC, 3, 256, 32767);
     w = w4define(-1, -1, -1, -1);
@@ -179,10 +181,11 @@ int mainmenu(int parm)
     return 0;
 }
 
+/* Collect generation settings and build a new world map. */
 int generate(int parm)
 {
-    int terwin, w;
-    int key;
+    int terwin, w;                /* Result from w4define */
+    int key;                      /* Keyboard code including extended keys */
 
     seed = 0;
     startt = 0;
@@ -241,10 +244,11 @@ int generate(int parm)
     return 0;
 }
 
+/* Produce a report for the selected map. */
 int report(int parm)
 {
     int w;
-    int key;
+    int key;                      /* Keyboard code including extended keys */
 
     w = w4define(5, 10, 21, 70);
     w4border(SINGLE, F_BLUE);
@@ -307,12 +311,13 @@ int report(int parm)
     return 0;
 }
 
+/* Open a province for terrain editing. */
 int edit(int parm)
 {
-    int w, key;
-    int row = 0, col = 0;
-    struct provkey pkey;
-    char text[PROWS][PCOLS];
+    int w, key;                   /* Keyboard code including extended keys */
+    int row = 0, col = 0;         /* Vertical map coordinate */
+    struct provkey pkey;          /* Pkey */
+    char text[PROWS][PCOLS];      /* Display text */
 
     mapbb = opnbtv("INFCTMAP.DAT", sizeof(struct prov));
     setbtv(mapbb);
@@ -370,10 +375,11 @@ int edit(int parm)
     return 0;
 }
 
+/* Reject symbols outside the terrain alphabet. */
 int valmap(GET *get)                /* only terrain characters are allowed */
 {
     int n;
-    char msg[80];
+    char msg[80];                 /* Message */
 
     strncpy(buf, get->data, PCOLS);
     buf[PCOLS] = '\0';
@@ -387,6 +393,7 @@ int valmap(GET *get)                /* only terrain characters are allowed */
     return 0;
 }
 
+/* Report the contents of a province. */
 void provrpt(void)
 {
     int c, r;
@@ -434,11 +441,12 @@ void provrpt(void)
     clsbtv(mapbb);
 }
 
+/* Report terrain distribution across the world. */
 void landrpt(void)
 {
-    int pc, pr;
+    int pc, pr;                   /* Pr */
     int i, j;
-    struct provkey pkey;
+    struct provkey pkey;          /* Pkey */
 
     mapbb = opnbtv("INFCTMAP.DAT", sizeof(struct prov));
     setbtv(mapbb);
@@ -464,9 +472,10 @@ void landrpt(void)
     clsbtv(mapbb);
 }
 
+/* Generate the world one strip of provinces at a time. */
 void build(void)
 {
-    int pr;
+    int pr;                       /* Pr */
 
     srand(seed);
     bldwin = w4define(7, 5, 15, 75);
@@ -489,9 +498,10 @@ void build(void)
     clsbtv(mapbb);
 }
 
+/* Generate terrain for one row of provinces. */
 void genrow(int pr)                 /* make up the terrain of one row      */
 {
-    int t, d, prev, i;
+    int t, d, prev, i;            /* Previous */
     int r, c;
 
     if (pr == 0) {
@@ -522,6 +532,7 @@ void genrow(int pr)                 /* make up the terrain of one row      */
     smooth();
 }
 
+/* Split the row into province records and store them. */
 void saverow(int pr)                /* cut one row into provinces          */
 {
     int r, c;
@@ -555,6 +566,7 @@ void saverow(int pr)                /* cut one row into provinces          */
     }
 }
 
+/* Process a row of terrain for the land report. */
 void landrow(void)
 {
     int r, c;
@@ -575,6 +587,7 @@ void landrow(void)
     fprintf(lndfp, "\n");
 }
 
+/* Roll the starting statistics for a province. */
 void rndprov(void)                  /* random statistics for a province    */
 {
     prov.loyalty = rand() % 4;
@@ -593,6 +606,7 @@ void rndprov(void)                  /* random statistics for a province    */
     prov.maxres = 500000L;
 }
 
+/* Choose a neighboring terrain using the transition table. */
 int nextterr(int from)              /* pick a neighbour for this terrain   */
 {
     int t;
@@ -607,6 +621,7 @@ int nextterr(int from)              /* pick a neighbour for this terrain   */
     return t;
 }
 
+/* Look up the terrain index for a map character. */
 int chr2ter(char ch)
 {
     int t;
@@ -617,6 +632,7 @@ int chr2ter(char ch)
     return 0;
 }
 
+/* Remove isolated terrain cells from the map. */
 void smooth(void)                   /* remove single odd sites             */
 {
     int r, c;
@@ -627,6 +643,7 @@ void smooth(void)                   /* remove single odd sites             */
                 map[r][c] = map[r][c - 1];
 }
 
+/* Turn a numeric rating into a printable description. */
 char *rating(int n)
 {
     char *s;
@@ -651,11 +668,12 @@ char *rating(int n)
     return s;
 }
 
+/* Read custom terrain percentages for map generation. */
 void loadpct(void)                  /* optional replacement percentages    */
 {
     int i;
-    FILE *fp;
-    char line[80];
+    FILE *fp;                     /* Result from fopen */
+    char line[80];                /* Line */
 
     if ((fp = fopen("INFCTMAP.PCT", "rt")) == NULL)
         return;
@@ -669,9 +687,10 @@ void loadpct(void)                  /* optional replacement percentages    */
     fclose(fp);
 }
 
+/* Build the terrain transition probabilities. */
 void setprob(void)
 {
-    int i, low, j;
+    int i, low, j;                /* Low */
 
     for (i = 0; i < NTERR; i++) {
         low = 1;
@@ -687,6 +706,7 @@ void setprob(void)
     }
 }
 
+/* Print the terrain probability table. */
 void dmpprob(void)
 {
     int i, j;
@@ -700,6 +720,7 @@ void dmpprob(void)
     }
 }
 
+/* Print the terrain percentages. */
 void dmppcts(void)
 {
     int i, j;
@@ -713,6 +734,7 @@ void dmppcts(void)
     }
 }
 
+/* Print the terrain legend. */
 void dmpterr(void)
 {
     int i;
@@ -722,6 +744,7 @@ void dmpterr(void)
         printf("terrain[%d] = %c\n", i, terrain[i].ch);
 }
 
+/* Print the requested region of the world map. */
 void dmpmap(int rows, int cols)
 {
     int r, c;
@@ -735,6 +758,7 @@ void dmpmap(int rows, int cols)
     }
 }
 
+/* Print the current province. */
 void dmpprov(void)
 {
     int r, c;
@@ -750,12 +774,13 @@ void dmpprov(void)
     }
 }
 
+/* Display the current province in the editor. */
 void shwprov(void)
 {
     int w;
-    int key;
+    int key;                      /* Keyboard code including extended keys */
     int r = 0, c = 0;
-    char text[PROWS][PCOLS];
+    char text[PROWS][PCOLS];      /* Display text */
 
     w = w4define(4, 12, 22, 67);
     w4border(SINGLE, F_BLUE);

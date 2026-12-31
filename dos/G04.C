@@ -36,56 +36,56 @@
 #undef usrptr
 
 /* variables of the BBS (MAJORBBS) */
-extern unsigned char far _ctype[];
-extern int far margc;
-extern char far *far margv[];
-extern int far nterms;
-extern struct usracc far *far othuap;
-extern int far othusn;
-extern struct sdk_user far *far othusp;
-extern struct usracc far *far usaptr;
-extern struct sdk_user far *far user;
-extern int far usrnum;
-extern struct sdk_user far *far usrptr;
+extern unsigned char far _ctype[]; /* Ctype */
+extern int far margc;             /* Number of parsed command arguments */
+extern char far *far margv[]; /* Command arguments supplied by the host */
+extern int far nterms;            /* Number of terminal slots */
+extern struct usracc far *far othuap; /* Other player account pointer */
+extern int far othusn;            /* Other user's channel number */
+extern struct sdk_user far *far othusp; /* Other channel session pointer */
+extern struct usracc far *far usaptr; /* Current caller's account record */
+extern struct sdk_user far *far user; /* Host user record */
+extern int far usrnum;            /* Current BBS channel number */
+extern struct sdk_user far *far usrptr; /* Current channel's session record */
 
 /* data segment 9 */
-extern struct btvblk far *far tank_db;
-extern struct btvblk far *far account_db;
-extern long far default_debt;
-extern long far starting_cash;
-extern Session far *far current_session;
-extern Session far *far sessions;
-extern int far map_size;
+extern struct btvblk far *far tank_db; /* Btrieve handle for tank records */
+extern struct btvblk far *far account_db; /* Btrieve handle for player accounts */
+extern long far default_debt;     /* Default debt */
+extern long far starting_cash;    /* Starting cash */
+extern Session far *far current_session; /* Active channel state */
+extern Session far *far sessions; /* Session table indexed by channel */
+extern int far map_size;          /* Map size */
 
 /* data segment 10 */
-extern WeaponType far weapon_types[16];
-extern int far weapon_type_count;
+extern WeaponType far weapon_types[16]; /* Weapon types */
+extern int far weapon_type_count; /* Weapon type count */
 
 /* data segment 11 */
-extern HullType hull_types[6];
-extern ChassisType chassis_types[5];
-extern ArmorType armor_types[7];
-extern FireControlType fire_control_types[5];
-extern SystemType system_types[5];
-extern TankModel tank_models[14];
-extern char shop_state_error[];
-extern char question_mark[];
-extern char help_word[];
-extern char hidden_model_text[];
-extern char banks_line_end[];
-extern char hull_error[];
-extern char armor_error[];
-extern char chassis_error[];
-extern char weapon_error[];
-extern char bank_format[];
-extern char empty_bank_text[];
-extern char system_format[];
-extern char system_error[];
-extern char system_installed_format[];
-extern char fire_control_error[];
-extern char mechanoid_userid[];
-extern char letter_open[];
-extern char letter_close[];
+extern HullType hull_types[6];    /* Hull types */
+extern ChassisType chassis_types[5]; /* Chassis types */
+extern ArmorType armor_types[7];  /* Armor types */
+extern FireControlType fire_control_types[5]; /* Fire control types */
+extern SystemType system_types[5]; /* System types */
+extern TankModel tank_models[14]; /* Tank models */
+extern char shop_state_error[];   /* Shop state error */
+extern char question_mark[];      /* Question mark */
+extern char help_word[];          /* Shared by shop_model and shop_hull */
+extern char hidden_model_text[];  /* Used by shop_model */
+extern char banks_line_end[];     /* Banks line end */
+extern char hull_error[];         /* Hull error */
+extern char armor_error[];        /* Armor error */
+extern char chassis_error[];      /* Chassis error */
+extern char weapon_error[];       /* Weapon error */
+extern char bank_format[];        /* Bank format */
+extern char empty_bank_text[];    /* Used by show_weapon_banks */
+extern char system_format[];      /* System format */
+extern char system_error[];       /* System error */
+extern char system_installed_format[]; /* System installed format */
+extern char fire_control_error[]; /* Fire control error */
+extern char mechanoid_userid[];   /* Mechanoid userid */
+extern char letter_open[];        /* Letter open */
+extern char letter_close[];       /* Letter close */
 
 /* 4:0000  (part02) */
 #pragma option -Od -O1 -Z-
@@ -129,7 +129,7 @@ void far _loadds shop_input(void)
  */
 void far _loadds shop_start(void)
 {
-    int slot;
+    int slot;                     /* Slot */
     switch (toupper((unsigned char)*margv[0])) {
     case '1':
         setmem(current_session->tank,350,0);
@@ -158,7 +158,7 @@ void far _loadds shop_start(void)
  */
 void far _loadds shop_model(void)
 {
-    int item, slot;
+    int item, slot;               /* Item, Slot */
     if (margc == 1 && sameas(margv[0],question_mark)) {
         shop_message(usrptr->substt); return;
     }
@@ -201,7 +201,7 @@ void far _loadds shop_model(void)
  */
 void far _loadds shop_hull(void)
 {
-    int item;
+    int item;                     /* Item */
     if (sameas(margv[0], help_word) || sameas(margv[0], question_mark))
         shop_message(374);
     else if (isalpha((unsigned char)*margv[0])) shop_message(269,6);
@@ -253,7 +253,7 @@ void far _loadds install_hull(int item)
  */
 void far _loadds shop_armor(void)
 {
-    int item;
+    int item;                     /* Item */
     if (sameas(margv[0], help_word) || sameas(margv[0], question_mark))
         shop_message(375);
     else if (isalpha((unsigned char)*margv[0])) shop_message(269,7);
@@ -304,7 +304,7 @@ void far _loadds install_armor(int item)
  */
 void far _loadds shop_chassis(void)
 {
-    int item;
+    int item;                     /* Item */
     if (sameas(margv[0], help_word) || sameas(margv[0], question_mark))
         shop_message(376);
     else if (isalpha((unsigned char)*margv[0])) shop_message(269,5);
@@ -362,7 +362,7 @@ void far _loadds install_chassis(int item)
  */
 void far _loadds shop_weapon(void)
 {
-    int item, slot;
+    int item, slot;               /* Item, Slot */
     if (margc == 0) { prfmsg(usrptr->substt); show_weapon_banks(); }
     else if (sameas(margv[0], help_word) || sameas(margv[0], question_mark)) {
         shop_message(377); return;
@@ -389,7 +389,7 @@ void far _loadds shop_weapon(void)
  */
 int far _loadds can_buy_weapon(int item)
 {
-    int slot;
+    int slot;                     /* Slot */
     if (item >= weapon_type_count || item < 0) { prfmsg(INVNUM, weapon_type_count); return 0; }
     if (weapon_types[item].price > current_session->account->cash) {
         prfmsg(NOTENUF); return 0;
@@ -424,7 +424,7 @@ void far _loadds install_weapon(register int item, int slot)
  */
 void far _loadds show_weapon_banks(void)
 {
-    int slot;
+    int slot;                     /* Slot */
     prfmsg(BANKSARE);
     for (slot = 0; slot < hull_types[current_session->tank->hull].weapon_banks; ++slot) {
         if (current_session->tank->weapons[slot].flags & 1)
@@ -444,7 +444,7 @@ void far _loadds show_weapon_banks(void)
  */
 void far _loadds shop_system(void)
 {
-    int item, count;
+    int item, count;              /* Item, Count */
     if(sameas(margv[0],help_word) || sameas(margv[0],question_mark)) shop_message(378);
     else if(toupper((unsigned char)*margv[0])=='D') {
         prfmsg(usrptr->substt=288); shop_prompt();
@@ -505,7 +505,7 @@ void far _loadds install_system(int weapon)
  */
 void far _loadds shop_fire_control(void)
 {
-    int armor;
+    int armor;                    /* Equipped armor */
     if (sameas(margv[0],help_word) || sameas(margv[0],question_mark))
         shop_message(379);
     else if (isalpha((unsigned char)*margv[0])) shop_message(269,5);
@@ -581,8 +581,8 @@ void far _loadds save_new_tank(void)
  */
 void far _loadds create_mechanoid(int channel)
 {
-    int i, chassis;
-    int chance;
+    int i, chassis;               /* Chassis */
+    int chance;                   /* Chance */
     Session far *saved;
     saved=current_session;
     current_session=sessions+channel;

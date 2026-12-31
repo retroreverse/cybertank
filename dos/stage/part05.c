@@ -1,3 +1,5 @@
+/* part05.c - DOS Cybertank routines from run_hologram through cmd_who. */
+
 #include <stddef.h>
 #include "gcomm.h"
 #include "majorbbs.h"
@@ -5,18 +7,18 @@
 #include "../INFCTMSG.H"
 /* Cybertank part05. Recovered field names describe observed use. */
 
-extern Terrain far terrain_types[7];
+extern Terrain far terrain_types[7]; /* Terrain symbols and combat modifiers */
 
-extern int far neutral_zone_col;
+extern int far neutral_zone_col;  /* Neutral zone col */
 
-extern int far neutral_zone_row;
+extern int far neutral_zone_row;  /* Neutral zone row */
 
-extern int far neutral_zone_enabled;
+extern int far neutral_zone_enabled; /* Neutral zone enabled */
 
  /* 0009:06ab, stride 0xd9 */
-extern int far nterms;
+extern int far nterms;            /* Number of terminal slots */
  /* MAJORBBS ordinal 437 */
-extern int far usrnum;
+extern int far usrnum;            /* Current BBS channel number */
  /* MAJORBBS ordinal 628 */
  /* MAJORBBS ordinal 463 */
  /* MAJORBBS ordinal 113 */
@@ -40,99 +42,99 @@ extern int far usrnum;
  /* NE 0018:0000 */
  /* NE 0019:0000 */
 
-extern Session far *far current_session;
+extern Session far *far current_session; /* Active channel state */
 
-extern Session far *far sessions;
+extern Session far *far sessions; /* Session table indexed by channel */
 
-extern SystemType far system_types[5];
+extern SystemType far system_types[5]; /* System types */
 
-extern long far max_single_loan;
+extern long far max_single_loan;  /* Maximum single loan */
 
-extern long far max_total_loans;
+extern long far max_total_loans;  /* Maximum total loans */
 
-extern unsigned char far _ctype[];
+extern unsigned char far _ctype[]; /* Ctype */
 
-extern char far *far margv[];
+extern char far *far margv[]; /* Command arguments supplied by the host */
 
-extern FILE *far infct_messages;
+extern FILE *far infct_messages; /* Game message catalog */
 
-extern int ground_fire_count;
+extern int ground_fire_count;     /* Ground fire count */
 
-extern Command commands[52];
+extern Command commands[52];      /* Commands */
 
-extern Command far *current_command;
+extern Command far *current_command; /* Current command */
 
-extern HelpTopic help_topics[113];
+extern HelpTopic help_topics[113]; /* Help topics */
 
-extern long far superpower_population;
+extern long far superpower_population; /* Superpower population */
 
-extern struct user far *far usrptr;
+extern struct user far *far usrptr; /* Current channel's session record */
 
-extern int far mmucrr;
+extern int far mmucrr;            /* Host menu context */
 
-extern struct btvblk far *far tank_db;
+extern struct btvblk far *far tank_db; /* Btrieve handle for tank records */
 
-extern struct btvblk far *far account_db;
+extern struct btvblk far *far account_db; /* Btrieve handle for player accounts */
 
-extern int far top_player_count;
+extern int far top_player_count;  /* Top player count */
 
-extern char word_afv[];
+extern char word_afv[];           /* Word afv */
 
-extern char word_province[];
+extern char word_province[];      /* Word province */
 
-extern char word_nation[];
+extern char word_nation[];        /* Word nation */
 
-extern char word_account[];
+extern char word_account[];       /* Word account */
 
-extern char word_borrow[];
+extern char word_borrow[];        /* Word borrow */
 
-extern char word_repay[];
+extern char word_repay[];         /* Word repay */
 
-extern char word_provinces[];
+extern char word_provinces[];     /* Word provinces */
 
-extern char superpower_text[];
+extern char superpower_text[];    /* Used by cmd_report */
 
-extern char minor_power_text[];
+extern char minor_power_text[];   /* Used by cmd_report */
 
-extern char word_start[];
+extern char word_start[];         /* Word start */
 
-extern char word_stop[];
+extern char word_stop[];          /* Word stop */
 
-extern struct btvblk far *far province_db;
+extern struct btvblk far *far province_db; /* Btrieve handle for map provinces */
 
-extern long far min_balance_to_give;
+extern long far min_balance_to_give; /* Minimum balance to give */
 
-extern long far default_debt;
+extern long far default_debt;     /* Default debt */
 
-extern int far loan_interest;
+extern int far loan_interest;     /* Loan interest */
 
-extern int far othusn;
+extern int far othusn;            /* Other user's channel number */
 
-extern struct usracc far *far usaptr;
+extern struct usracc far *far usaptr; /* Current caller's account record */
 
-extern volatile int far p05_channel;
+extern volatile int far p05_channel; /* P05 channel */
 
-extern int province_key[2];
+extern int province_key[2];       /* Province key */
 
-extern int far mechanoid_count;
+extern int far mechanoid_count;   /* Mechanoid count */
 
-extern int far allow_gang_up;
+extern int far allow_gang_up;     /* Allow gang up */
 
-extern int far min_kills_hunted;
+extern int far min_kills_hunted;  /* Minimum kills hunted */
 
-extern int far hunting_range;
+extern int far hunting_range;     /* Hunting range */
 
-extern Session far *far other_session;
+extern Session far *far other_session; /* Target channel state */
 
-extern int mechanoid_headings[8];
+extern int mechanoid_headings[8]; /* Mechanoid headings */
 
-extern char no_session_error[];
+extern char no_session_error[];   /* No session error */
 
-extern char saved_target_error[];
+extern char saved_target_error[]; /* Saved target error */
 
-extern WeaponType far weapon_types[16];
+extern WeaponType far weapon_types[16]; /* Weapon types */
 
-extern FireControlType far fire_control_types[5];
+extern FireControlType far fire_control_types[5]; /* Fire control types */
 
 /* Compile-time checks for the recovered 16-bit packed layouts. */
 
@@ -142,6 +144,7 @@ extern FireControlType far fire_control_types[5];
 
 #pragma option -O-g
 /* NE 0006:1356. */
+/* Run hologram. */
 void far _loadds run_hologram(void)
 {
     if (current_session->tank->systems[4].flags & 2) {
@@ -165,6 +168,7 @@ void far _loadds run_hologram(void)
 
 #pragma option -O-g
 /* NE 0006:145f. */
+/* Count down self destruct. */
 void far _loadds count_down_self_destruct(void)
 {
     if (--current_session->self_destruct == 0) {
@@ -179,6 +183,7 @@ void far _loadds count_down_self_destruct(void)
 
 #pragma option -O-g
 /* NE 0006:14d0. */
+/* Advance the automated opponents for this tick. */
 void far _loadds mechanoid_tick(void)
 {
     setmbk(infct_messages);
@@ -192,16 +197,17 @@ void far _loadds mechanoid_tick(void)
 
 #pragma option -Og
 /* NE 0006:1580. */
+/* Run mechanoid. */
 void far _loadds run_mechanoid(void)
 {
-    Session far *scan;
-    int bearing;
-    int distance;
-    int saved_target;
+    Session far *scan;            /* Scan */
+    int bearing;                  /* Bearing */
+    int distance;                 /* Distance */
+    int saved_target;             /* Saved target */
     register int i;
     register int j;
 
-    int kind;
+    int kind;                     /* Kind */
     if (find_target() == -1)
         current_session->target_type = 1;
     if (current_session->target_type == 1) {
@@ -287,9 +293,10 @@ void far _loadds run_mechanoid(void)
 
 #pragma option -O-g
 /* NE 0006:1bdd. */
+/* Advance the province ground forces for this tick. */
 void far _loadds ground_forces_tick(void)
 {
-    int divisor = 2;
+    int divisor = 2;              /* Divisor */
     setmbk(infct_messages);
     current_session = sessions;
     for (usrnum = 0; usrnum < nterms; ++current_session, ++usrnum) {
@@ -305,10 +312,11 @@ void far _loadds ground_forces_tick(void)
 
 #pragma option -O-g
 /* NE 0006:1cd5. */
+/* Resolve fire from the province ground forces. */
 void far _loadds ground_forces_fire(void)
 {
-    int damage;
-    int chance;
+    int damage;                   /* Base damage per hit */
+    int chance;                   /* Chance */
     damage = 4 * ((current_session->province->orders & 1) ? 2 : 1) *
         (current_session->province->loyalty == 0 ? 1 : current_session->province->loyalty) +
         current_session->province->aggression;
@@ -340,13 +348,14 @@ void far _loadds ground_forces_fire(void)
 
 #pragma option -Og
 /* NE 0007:0000. */
+/* Find command. */
 Command far * far _loadds find_command(char far *text, Command far *table, int count)
 {
-    int result;
-    Command far *low;
-    Command far *middle;
-    Command far *high;
-    int length;
+    int result;                   /* Result from strncmp */
+    Command far *low;             /* Low */
+    Command far *middle;          /* Middle */
+    Command far *high;            /* High */
+    int length;                   /* Result from strlen */
     low = table;
     high = table + (count - 1);
     if ((length = strlen(text)) < 3)
@@ -370,9 +379,10 @@ Command far * far _loadds find_command(char far *text, Command far *table, int c
 
 #pragma option -O-g
 /* NE 0007:00ff. */
+/* Find and dispatch a game command. */
 void far _loadds game_input(void)
 {
-    char far *text;
+    char far *text;               /* Display text */
     if (margc != 0) {
         text = margv[0];
         while (*text) {
@@ -404,6 +414,7 @@ void far _loadds game_input(void)
 
 #pragma option -Og
 /* NE 0007:0218. */
+/* Handle the HELP command. */
 void far _loadds cmd_help(void)
 {
     int i;
@@ -427,6 +438,7 @@ void far _loadds cmd_help(void)
 
 #pragma option -O-g
 /* NE 0007:02c6. */
+/* Handle the QUIT command. */
 void far _loadds cmd_quit(void)
 {
     if (current_session->combat_timer > 0) {
@@ -448,10 +460,11 @@ void far _loadds cmd_quit(void)
 
 #pragma option -O-g
 /* NE 0007:03c4. */
+/* Handle the TOP command. */
 void far _loadds cmd_top(void)
 {
-    Account account;
-    int count = 0;
+    Account account;              /* Current player account */
+    int count = 0;                /* Count */
     setbtv(account_db);
     prfmsg(TOPHEAD);
     if (qrybtv(0, 1, 63)) {
@@ -472,6 +485,7 @@ void far _loadds cmd_top(void)
 
 #pragma option -O-g
 /* NE 0007:04a6. */
+/* Handle the NAME command. */
 void far _loadds cmd_name(void)
 {
     if (margc >= 3) {
@@ -511,11 +525,12 @@ void far _loadds cmd_name(void)
 
 #pragma option -Og
 /* NE 0007:0744. */
+/* Handle the GIVE command. */
 void far _loadds cmd_give(void)
 {
-    int found;
-    Session far *recipient;
-    long amount;
+    int found;                    /* Result from find_online_user */
+    Session far *recipient;       /* Recipient */
+    long amount;                  /* Result from atol */
     if (margc != 3) {
         prfmsg(HELPGIVE);
     } else if (!strncmp(margv[2], usaptr->userid, 30)) {
@@ -555,9 +570,10 @@ void far _loadds cmd_give(void)
 
 #pragma option -O-g
 /* NE 0007:09a6. */
+/* Handle the BANK command. */
 void far _loadds cmd_bank(void)
 {
-    long amount;
+    long amount;                  /* Result from atol */
     if (margc != 1) {
         if (sameto(margv[1], word_account)) {
             prfmsg(BANKACCT, format_number(current_session->account->debt), loan_interest,
@@ -584,6 +600,7 @@ void far _loadds cmd_bank(void)
 
 #pragma option -O-g
 /* NE 0007:0b60. */
+/* Apply a bank loan to the account. */
 void far _loadds bank_borrow(long amount)
 {
     if (amount <= 0L) {
@@ -602,6 +619,7 @@ void far _loadds bank_borrow(long amount)
 
 #pragma option -O-g
 /* NE 0007:0c89. */
+/* Repay the account loan from its cash. */
 void far _loadds bank_repay(long amount)
 {
     if (amount <= 0L) {
@@ -619,6 +637,7 @@ void far _loadds bank_repay(long amount)
 
 #pragma option -O-g
 /* NE 0007:0d85. */
+/* Handle the REPORT command. */
 void far _loadds cmd_report(void)
 {
     if (margc == 2) {
@@ -640,11 +659,12 @@ void far _loadds cmd_report(void)
 
 #pragma option -O-g
 /* NE 0007:0eaf. */
+/* List provinces. */
 void far _loadds list_provinces(char far *owner)
 {
-    long total_score = 0L;
-    long total_cash = 0L;
-    Province record;
+    long total_score = 0L;        /* Total score */
+    long total_cash = 0L;         /* Total cash */
+    Province record;              /* Record */
     setbtv(province_db);
     stzcpy(record.owner, owner, 30);
     prfmsg(PVLHEAD, owner);
@@ -666,10 +686,11 @@ void far _loadds list_provinces(char far *owner)
 
 #pragma option -O-g
 /* NE 0007:0fef. */
+/* Handle the SELF DESTRUCT command. */
 void far _loadds cmd_self_destruct(void)
 {
-    int distance;
-    Session far *user;
+    int distance;                 /* Result from tank_distance */
+    Session far *user;            /* Host user record */
     int i;
     if (margc == 2) {
         if (sameas(margv[1], word_start)) {
@@ -699,6 +720,7 @@ void far _loadds cmd_self_destruct(void)
 
 #pragma option -Og
 /* NE 0007:1121. */
+/* Handle the SEND command. */
 void far _loadds cmd_send(void)
 {
     int i;
@@ -727,6 +749,7 @@ void far _loadds cmd_send(void)
 
 #pragma option -O-g
 /* NE 0007:12c2. */
+/* Handle the ENCRYPT command. */
 void far _loadds cmd_encrypt(void)
 {
     if (margc == 1) {
@@ -742,6 +765,7 @@ void far _loadds cmd_encrypt(void)
 
 #pragma option -O-g
 /* NE 0007:136c. */
+/* Handle the SILENCE command. */
 void far _loadds cmd_silence(void)
 {
     current_session->flags |= 8;
@@ -751,6 +775,7 @@ void far _loadds cmd_silence(void)
 
 #pragma option -Og
 /* NE 0007:139b. */
+/* Handle the WHO command. */
 void far _loadds cmd_who(void)
 {
     register int i;

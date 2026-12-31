@@ -1,3 +1,5 @@
+/* part07.c - DOS Cybertank routines from damage_text through find_activation. */
+
 #include <stddef.h>
 #include "gcomm.h"
 #include "majorbbs.h"
@@ -9,16 +11,16 @@
  * Validation is recorded in build/part07/verification.json; all 24 routines match.
  */
 
-extern int far neutral_zone_col;
+extern int far neutral_zone_col;  /* Neutral zone col */
 
-extern int far neutral_zone_row;
+extern int far neutral_zone_row;  /* Neutral zone row */
 
-extern int far neutral_zone_enabled;
+extern int far neutral_zone_enabled; /* Neutral zone enabled */
 
  /* 0009:06ab, stride 0xd9 */
-extern int far nterms;
+extern int far nterms;            /* Number of terminal slots */
  /* MAJORBBS ordinal 437 */
-extern int far usrnum;
+extern int far usrnum;            /* Current BBS channel number */
  /* MAJORBBS ordinal 628 */
  /* MAJORBBS ordinal 463 */
  /* MAJORBBS ordinal 113 */
@@ -42,9 +44,10 @@ extern int far usrnum;
  /* NE 0018:0000 */
  /* NE 0019:0000 */
 #ifndef PART07_SEGMENT8
+/* Damage text. */
 char far * far _loadds damage_text(int value)
 {
-    char far *description;
+    char far *description;        /* Description */
     if (value < 5) description = "light";
     else if (value < 10) description = "moderate";
     else if (value < 15) description = "heavy";
@@ -52,11 +55,12 @@ char far * far _loadds damage_text(int value)
     else description = "critical";
     return description;
 }
-extern char critical_text[];
+extern char critical_text[];      /* Shared by damage_text and heat_text */
 
+/* Choose the description for a heat level. */
 char far * far _loadds heat_text(int value)
 {
-    char far *description;
+    char far *description;        /* Description */
     if (value < 5) description = "cool";
     else if (value < 10) description = "normal";
     else if (value < 15) description = "warm";
@@ -67,40 +71,41 @@ char far * far _loadds heat_text(int value)
 }
 /* Packed fields are named only where this shard establishes their use. */
 
-extern Terrain far terrain_types[7];
+extern Terrain far terrain_types[7]; /* Terrain symbols and combat modifiers */
 
-extern char far scratch_text[80];
+extern char far scratch_text[80]; /* Shared by attack_troops and destroy_tank */
 
-extern char far scratch_text2[80];
+extern char far scratch_text2[80]; /* Scratch text2 */
 
-extern int province_key[2];
+extern int province_key[2];       /* Province key */
 
-extern char turning_format[];
-extern char accelerating_format[];
-extern char decelerating_format[];
-extern char under_repair_text[];
+extern char turning_format[];     /* Turning format */
+extern char accelerating_format[]; /* Accelerating format */
+extern char decelerating_format[]; /* Decelerating format */
+extern char under_repair_text[];  /* Used by cmd_helm */
 
-extern char province_not_found[];
+extern char province_not_found[]; /* Province not found */
 
-extern struct btvblk far *far province_db;
+extern struct btvblk far *far province_db; /* Btrieve handle for map provinces */
 
-extern struct usracc far *far usaptr;
+extern struct usracc far *far usaptr; /* Current caller's account record */
 
-extern Session far *far current_session;
+extern Session far *far current_session; /* Active channel state */
 
-extern char far *far margv[];
+extern char far *far margv[]; /* Command arguments supplied by the host */
 
-extern WeaponType far weapon_types[16];
+extern WeaponType far weapon_types[16]; /* Weapon types */
 
-extern SystemType far system_types[5];
+extern SystemType far system_types[5]; /* System types */
 
 /* Keep repeated array products in the original temporary locations. */
 #pragma option -Og
+/* Handle the INCOMING REPORT command. */
 void far _loadds cmd_incoming_report(void)
 {
-    int type;
+    int type;                     /* Type */
     int i;
-    int any;
+    int any;                      /* Any */
     prfmsg(ICR1);
     i = 0;
     any = 0;
@@ -116,9 +121,10 @@ void far _loadds cmd_incoming_report(void)
     send_to_channel(usrnum);
 }
 
+/* Handle the HELM command. */
 void far _loadds cmd_helm(void)
 {
-    unsigned char terrain;
+    unsigned char terrain;        /* Terrain */
     setmem(scratch_text, 80, 0);
     setmem(scratch_text2, 80, 0);
     if (current_session->tank->heading != current_session->tank->new_heading)
@@ -137,6 +143,7 @@ void far _loadds cmd_helm(void)
            terrain_types[terrain].name, terrain_cover(current_session));
     send_to_channel(usrnum);
 }
+/* Handle the REPAIR command. */
 void far _loadds cmd_repair(void)
 {
     int i;
@@ -154,10 +161,11 @@ void far _loadds cmd_repair(void)
     } else prfmsg(DISMNOT);
     send_to_channel(usrnum);
 }
+/* Handle the LOAD command. */
 void far _loadds cmd_load(void)
 {
-    int type;
-    int slot;
+    int type;                     /* Type */
+    int slot;                     /* Result from atoi */
     if (margc != 3 || isalpha((unsigned char)margv[2][0])) prfmsg(HELPLOAD);
     else if (!(current_session->tank->flags & 1)) prfmsg(ADDNOPE);
     else {
@@ -184,6 +192,7 @@ void far _loadds cmd_load(void)
     send_to_channel(usrnum);
 }
 
+/* Handle the LIST command. */
 void far _loadds cmd_list(void)
 {
     if (margc != 2) prfmsg(HELPLIST);
@@ -201,20 +210,21 @@ void far _loadds cmd_list(void)
     send_to_channel(usrnum);
 }
 
-extern HullType far hull_types[6];
+extern HullType far hull_types[6]; /* Hull types */
 
-extern ArmorType far armor_types[7];
+extern ArmorType far armor_types[7]; /* Armor types */
 
-extern ChassisType far chassis_types[5];
+extern ChassisType far chassis_types[5]; /* Chassis types */
 
-extern FireControlType far fire_control_types[5];
+extern FireControlType far fire_control_types[5]; /* Fire control types */
 
-extern long far default_debt;
+extern long far default_debt;     /* Default debt */
 
+/* Handle the ADD command. */
 void far _loadds cmd_add(void)
 {
-    int type;
-    int slot;
+    int type;                     /* Result from atoi */
+    int slot;                     /* Slot */
     if (margc != 3 || isalpha((unsigned char)margv[2][0])) prfmsg(HELPADD);
     else if (!(current_session->tank->flags & 1)) prfmsg(ADDNOPE);
     else if (current_session->account->debt >= default_debt)
@@ -269,9 +279,10 @@ void far _loadds cmd_add(void)
     send_to_channel(usrnum);
 }
 
+/* Handle the DROP command. */
 void far _loadds cmd_drop(void)
 {
-    int slot;
+    int slot;                     /* Result from atoi */
     if (margc != 2 || isalpha((unsigned char)margv[1][0]))
         prfmsg(HELPDROP);
     else if (!(current_session->tank->flags & 1)) {
@@ -289,6 +300,7 @@ void far _loadds cmd_drop(void)
 
 /* Preserve the three distinct diagnostic exits in this routine. */
 #pragma option -Od
+/* Handle the ECM command. */
 void far _loadds cmd_ecm(void)
 {
     if (!(current_session->tank->systems[3].flags & 1)) {
@@ -320,6 +332,7 @@ void far _loadds cmd_ecm(void)
 #pragma option -O1
 #pragma option -Z-
 #pragma option -Og
+/* Handle the ANTIMISSILE command. */
 void far _loadds cmd_antimissile(void)
 {
     if (!(current_session->tank->systems[2].flags & 1)) prfmsg(SYSNOTIN);
@@ -335,6 +348,7 @@ void far _loadds cmd_antimissile(void)
     }
     send_to_channel(usrnum);
 }
+/* Handle the HOLOGRAM command. */
 void far _loadds cmd_hologram(void)
 {
     if (!(current_session->tank->systems[4].flags & 1)) prfmsg(SYSNOTIN);
@@ -353,6 +367,7 @@ void far _loadds cmd_hologram(void)
     send_to_channel(usrnum);
 }
 
+/* Handle the SHIELD command. */
 void far _loadds cmd_shield(void)
 {
     if (!(current_session->tank->systems[0].flags & 1)) prfmsg(SYSNOTIN);
@@ -367,6 +382,7 @@ void far _loadds cmd_shield(void)
     }
     send_to_channel(usrnum);
 }
+/* Handle the SCREEN command. */
 void far _loadds cmd_screen(void)
 {
     if (!(current_session->tank->systems[1].flags & 1)) prfmsg(SYSNOTIN);
@@ -384,16 +400,17 @@ void far _loadds cmd_screen(void)
 
 #define CURRENT_CELL (current_session->province->buildings[current_session->tank->zone_row * 30 + current_session->tank->zone_col])
 
-extern long far capital_cost;
+extern long far capital_cost;     /* Capital cost */
 
-extern long far factory_cost;
+extern long far factory_cost;     /* Factory cost */
 
-extern int far max_factories;
+extern int far max_factories;     /* Maximum factories */
 
-extern char word_capital[];
-extern char word_factory[];
-extern char free_capital_text[];
+extern char word_capital[];       /* Word capital */
+extern char word_factory[];       /* Word factory */
+extern char free_capital_text[];  /* Used by cmd_build */
 
+/* Handle the BUILD command. */
 void far _loadds cmd_build(void)
 {
     setbtv(province_db);
@@ -438,6 +455,7 @@ void far _loadds cmd_build(void)
     send_to_channel(usrnum);
 }
 
+/* Handle the REMOVE command. */
 void far _loadds cmd_remove(void)
 {
     setbtv(province_db);
@@ -457,23 +475,24 @@ void far _loadds cmd_remove(void)
     } else prfmsg(DISMNOT);
     send_to_channel(usrnum);
 }
-extern char word_troopmax[];
-extern char word_farming[];
-extern char word_refining[];
-extern char word_mine[];
+extern char word_troopmax[];      /* Word troopmax */
+extern char word_farming[];       /* Word farming */
+extern char word_refining[];      /* Word refining */
+extern char word_mine[];          /* Word mine */
 
-extern char word_population[];
-extern char word_levy[];
-extern char word_tax[];
-extern char word_guard[];
+extern char word_population[];    /* Word population */
+extern char word_levy[];          /* Word levy */
+extern char word_tax[];           /* Word tax */
+extern char word_guard[];         /* Word guard */
 
-extern char word_formation[];
-extern char word_attack[];
+extern char word_formation[];     /* Word formation */
+extern char word_attack[];        /* Word attack */
 
+/* Handle the SET command. */
 void far _loadds cmd_set(void)
 {
-    long amount;
-    int value;
+    long amount;                  /* Result from atol */
+    int value;                    /* Result from atoi */
     setbtv(province_db);
     province_key[0] = current_session->tank->prov_row;
     province_key[1] = current_session->tank->prov_col;
@@ -527,15 +546,16 @@ void far _loadds cmd_set(void)
     send_to_channel(usrnum);
 }
 
-extern char word_people[];
-extern char word_agg[];
-extern char word_score[];
-extern char word_super[];
+extern char word_people[];        /* Word people */
+extern char word_agg[];           /* Word agg */
+extern char word_score[];         /* Word score */
+extern char word_super[];         /* Word super */
 
+/* Handle the SYSOP SET command. */
 void far _loadds cmd_sysop_set(void)
 {
-    int value;
-    long amount;
+    int value;                    /* Result from atoi */
+    long amount;                  /* Result from atol */
     setbtv(province_db);
     province_key[0] = current_session->tank->prov_row;
     province_key[1] = current_session->tank->prov_col;
@@ -575,94 +595,95 @@ void far _loadds cmd_sysop_set(void)
     send_to_channel(usrnum);
 }
 
-extern struct user far *far usrptr;
+extern struct user far *far usrptr; /* Current channel's session record */
 
-extern Session far *far sessions;
+extern Session far *far sessions; /* Session table indexed by channel */
 
-extern int far mechanoid_count;
+extern int far mechanoid_count;   /* Mechanoid count */
 
-extern int far map_size;
+extern int far map_size;          /* Map size */
 
-extern char line_end[];
+extern char line_end[];           /* Line end */
 
-extern char debug_refused[];
+extern char debug_refused[];      /* Diagnostic text for refused */
 
-extern char debug_usage[];
+extern char debug_usage[];        /* Diagnostic text for usage */
 
-extern char debug_mechanoid[];
+extern char debug_mechanoid[];    /* Diagnostic text for mechanoid */
 
-extern char debug_player_head[];
+extern char debug_player_head[];  /* Diagnostic text for player head */
 
-extern char debug_userid[];
+extern char debug_userid[];       /* Diagnostic text for userid */
 
-extern char debug_nation[];
+extern char debug_nation[];       /* Diagnostic text for nation */
 
-extern char debug_score[];
+extern char debug_score[];        /* Diagnostic text for score */
 
-extern char debug_ruler_score[];
+extern char debug_ruler_score[];  /* Diagnostic text for ruler score */
 
-extern char debug_combat_score[];
+extern char debug_combat_score[]; /* Diagnostic text for combat score */
 
-extern char debug_cash[];
+extern char debug_cash[];         /* Diagnostic text for cash */
 
-extern char debug_kills[];
+extern char debug_kills[];        /* Diagnostic text for kills */
 
-extern char debug_population[];
+extern char debug_population[];   /* Diagnostic text for population */
 
-extern char debug_flags[];
+extern char debug_flags[];        /* Diagnostic text for flags */
 
-extern char debug_last_tank_id[];
+extern char debug_last_tank_id[]; /* Diagnostic text for last tank id */
 
-extern char debug_tank_head[];
+extern char debug_tank_head[];    /* Diagnostic text for tank head */
 
-extern char debug_tank_id[];
+extern char debug_tank_id[];      /* Diagnostic text for tank id */
 
-extern char debug_tank_name[];
+extern char debug_tank_name[];    /* Diagnostic text for tank name */
 
-extern char debug_tank_model[];
+extern char debug_tank_model[];   /* Diagnostic text for tank model */
 
-extern char debug_tank_hull[];
+extern char debug_tank_hull[];    /* Diagnostic text for tank hull */
 
-extern char debug_tank_chassis[];
+extern char debug_tank_chassis[]; /* Diagnostic text for tank chassis */
 
-extern char debug_tank_fire_control[];
+extern char debug_tank_fire_control[]; /* Diagnostic text for tank fire control */
 
-extern char debug_tank_armor[];
+extern char debug_tank_armor[];   /* Diagnostic text for tank armor */
 
-extern char debug_tank_heading[];
+extern char debug_tank_heading[]; /* Diagnostic text for tank heading */
 
-extern char debug_tank_speed[];
+extern char debug_tank_speed[];   /* Diagnostic text for tank speed */
 
-extern char debug_tank_top_speed[];
+extern char debug_tank_top_speed[]; /* Diagnostic text for tank top speed */
 
-extern char debug_tank_max_damage[];
+extern char debug_tank_max_damage[]; /* Diagnostic text for tank maximum damage */
 
-extern char debug_tank_damage[];
+extern char debug_tank_damage[];  /* Diagnostic text for tank damage */
 
-extern char debug_tank_province[];
+extern char debug_tank_province[]; /* Diagnostic text for tank province */
 
-extern char debug_tank_zone[];
+extern char debug_tank_zone[];    /* Diagnostic text for tank zone */
 
-extern char debug_weapons_head[];
+extern char debug_weapons_head[]; /* Diagnostic text for weapons head */
 
-extern char debug_weapon[];
+extern char debug_weapon[];       /* Diagnostic text for weapon */
 
-extern char debug_systems_head[];
+extern char debug_systems_head[]; /* Diagnostic text for systems head */
 
-extern char debug_system[];
+extern char debug_system[];       /* Diagnostic text for system */
 
-extern char debug_position[];
+extern char debug_position[];     /* Diagnostic text for position */
 
-extern char debug_last_attacker[];
+extern char debug_last_attacker[]; /* Diagnostic text for last attacker */
 
-extern char debug_incoming_head[];
+extern char debug_incoming_head[]; /* Diagnostic text for incoming head */
 
-extern char debug_incoming[];
+extern char debug_incoming[];     /* Diagnostic text for incoming */
 
-extern char debug_outgoing_head[];
+extern char debug_outgoing_head[]; /* Diagnostic text for outgoing head */
 
-extern char debug_outgoing[];
+extern char debug_outgoing[];     /* Diagnostic text for outgoing */
 
+/* Handle the DEBUG command. */
 void far _loadds cmd_debug(void)
 {
     int i;
@@ -692,6 +713,7 @@ void far _loadds cmd_debug(void)
     send_to_channel(usrnum);
 }
 
+/* Display the tank record for sysop inspection. */
 void far _loadds debug_tank(void)
 {
     int i;
@@ -732,18 +754,20 @@ void far _loadds debug_tank(void)
     }
 }
 
+/* Select province db. */
 void far _loadds select_province_db(void)
 {
     setbtv(province_db);
 }
 #else
 
-extern ActivationRecord far *found_record;
+extern ActivationRecord far *found_record; /* Found record */
 
-extern char decoded_activation[9];
+extern char decoded_activation[9]; /* Decoded activation */
 
-extern ActivationRecord activation_records[12];
+extern ActivationRecord activation_records[12]; /* Activation records */
 
+/* Check activation. */
 int far _loadds check_activation(char far *name, char far *password)
 {
     if ((found_record = find_activation(name, activation_records, 12)) != 0 &&
@@ -751,11 +775,12 @@ int far _loadds check_activation(char far *name, char far *password)
         return 1;
     return 0;
 }
+/* Decode activation. */
 char far * far _loadds decode_activation(ActivationRecord far *record,
                                   unsigned char far *key)
 {
-    int digit;
-    int row;
+    int digit;                    /* Digit */
+    int row;                      /* Vertical map coordinate */
     int i;
     row = key[7] - '0';
     for (i = 0; i < 8; ++i) {
@@ -765,13 +790,14 @@ char far * far _loadds decode_activation(ActivationRecord far *record,
     decoded_activation[8] = 0;
     return decoded_activation;
 }
+/* Find activation. */
 ActivationRecord far * far _loadds find_activation(char far *name,
                                     ActivationRecord far *records, int count)
 {
-    int order;
-    ActivationRecord far *low;
-    ActivationRecord far *middle;
-    ActivationRecord far *high;
+    int order;                    /* Result from strcmp */
+    ActivationRecord far *low;    /* Low */
+    ActivationRecord far *middle; /* Middle */
+    ActivationRecord far *high;   /* High */
     low = records;
     high = records + (count - 1);
     while (low <= high) {

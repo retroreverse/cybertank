@@ -36,125 +36,125 @@
 #undef usrptr
 
 /* variables of the BBS (MAJORBBS) */
-extern unsigned char far _ctype[];
-extern struct btvblk far *far genbb;
-extern char far input[];
-extern int far margc;
-extern char far *far margv[];
-extern int far mmucrr;
-extern int far nterms;
-extern int far othusn;
-extern int far status;
-extern struct sysvbl far sv;
-extern struct usracc far *far usaptr;
-extern int far usrnum;
-extern struct user far *far usrptr;
+extern unsigned char far _ctype[]; /* Ctype */
+extern struct btvblk far *far genbb; /* Host database control block */
+extern char far input[];          /* Current line of caller input */
+extern int far margc;             /* Number of parsed command arguments */
+extern char far *far margv[]; /* Command arguments supplied by the host */
+extern int far mmucrr;            /* Host menu context */
+extern int far nterms;            /* Number of terminal slots */
+extern int far othusn;            /* Other user's channel number */
+extern int far status;            /* Status */
+extern struct sysvbl far sv;      /* Host system variables */
+extern struct usracc far *far usaptr; /* Current caller's account record */
+extern int far usrnum;            /* Current BBS channel number */
+extern struct user far *far usrptr; /* Current channel's session record */
 
 /* data segment 9 */
-extern struct module infct_module;
-extern char daily_log_name[];
-extern int registered;
-extern int demo_expired;
-extern unsigned char logon_ad_counter;
-extern char far *activation_code;
-extern char transfer_block[240];
-extern FILE *transfer_files[256];
-extern int module_number;
-extern struct btvblk far *tank_db;
-extern struct btvblk far *province_db;
-extern struct btvblk far *account_db;
-extern FILE *previous_report;
-extern FILE *daily_log;
-extern FILE *infct_messages;
-extern char far *heroes_file_name;
-extern char far *nation_report_name;
-extern int neutral_zone_col;
-extern int neutral_zone_row;
-extern int neutral_zone_enabled;
-extern int color_maps;
-extern int minerals_per_nuke;
-extern int antimissile_percent;
-extern int screen_absorption;
-extern int shield_absorption;
-extern long capital_cost;
-extern long factory_cost;
-extern int max_factories;
-extern int allow_gang_up;
-extern int allow_hunting_packs;
-extern int min_kills_hunted;
-extern int hunting_range;
-extern int mechanoid_count;
-extern long superpower_population;
-extern int top_player_count;
-extern int max_user_tanks;
-extern long default_debt;
-extern int loan_interest;
-extern long max_total_loans;
-extern long max_single_loan;
-extern long min_balance_to_give;
-extern long starting_cash;
-extern int game_credit_rate;
-extern int logon_top_players;
-extern int logon_ad_frequency;
-extern int logon_ads;
-extern Session far *current_session;
-extern Session far *sessions;
-extern int map_size;
-extern char empty_text[];
-extern char mode_read_text[];
-extern char module_file[];
-extern char message_file[];
-extern char account_file[];
-extern char province_file[];
-extern char tank_file[];
-extern char memory_warning[];
-extern char memory_warning_detail[];
-extern char mode_write_text[];
-extern char log_open_error[];
-extern char transfer_format[];
-extern char report_title[];
-extern char report_date_format[];
-extern char report_rule[];
-extern char report_military[];
-extern char module_id[];
-extern char demo_record_userid[];
-extern char demo_warning[];
-extern char expired_warning[];
-extern char module_version[];
-extern char no_report_text[];
-extern char clear_screen_text[];
-extern char no_heroes_file_text[];
-extern char exit_word[];
-extern char custom_model_text[];
-extern char no_province_text[];
-extern char midnight_begin_log[];
-extern char midnight_reset_log[];
-extern char midnight_provinces_log[];
-extern char report_affairs[];
-extern char midnight_players_log[];
-extern double one_percent;
-extern char report_diplomatic[];
-extern char superpower_gained_log[];
-extern char superpower_lost_log[];
-extern char loan_default_log[];
-extern char midnight_end_log[];
-extern float one_million;
-extern float one_quarter;
-extern double five_percent;
-extern char starvation_log[];
-extern char unnamed_province[];
-extern double fifteen_percent;
-extern char unrest_log[];
-extern float ten;
-extern char revolt_log[];
-extern float revenue_divisor;
-extern char demo_reset_log[];
-extern char demo_contact_log[];
-extern char demo_publisher_log[];
-extern char demo_vendor_log[];
+extern struct module infct_module; /* Module callback table */
+extern char daily_log_name[];     /* Filename for the daily activity log */
+extern int registered;            /* Module registration status */
+extern int demo_expired;          /* Demo time limit reached */
+extern unsigned char logon_ad_counter; /* Logon ad counter */
+extern char far *activation_code; /* Module registration text */
+extern char transfer_block[240];  /* File transfer buffer */
+extern FILE *transfer_files[256]; /* Open transfer streams by channel */
+extern int module_number;         /* Host-assigned module identifier */
+extern struct btvblk far *tank_db; /* Btrieve handle for tank records */
+extern struct btvblk far *province_db; /* Btrieve handle for map provinces */
+extern struct btvblk far *account_db; /* Btrieve handle for player accounts */
+extern FILE *previous_report;     /* Previous report */
+extern FILE *daily_log;           /* Daily activity log stream */
+extern FILE *infct_messages;      /* Game message catalog */
+extern char far *heroes_file_name; /* Heroes file name */
+extern char far *nation_report_name; /* Nation report name */
+extern int neutral_zone_col;      /* Neutral zone col */
+extern int neutral_zone_row;      /* Neutral zone row */
+extern int neutral_zone_enabled;  /* Neutral zone enabled */
+extern int color_maps;            /* Color maps label */
+extern int minerals_per_nuke;     /* Minerals per nuke */
+extern int antimissile_percent;   /* Antimissile percent */
+extern int screen_absorption;     /* Screen absorption */
+extern int shield_absorption;     /* Shield absorption */
+extern long capital_cost;         /* Capital cost */
+extern long factory_cost;         /* Factory cost */
+extern int max_factories;         /* Maximum factories */
+extern int allow_gang_up;         /* Allow gang up */
+extern int allow_hunting_packs;   /* Allow hunting packs */
+extern int min_kills_hunted;      /* Minimum kills hunted */
+extern int hunting_range;         /* Hunting range */
+extern int mechanoid_count;       /* Mechanoid count */
+extern long superpower_population; /* Superpower population */
+extern int top_player_count;      /* Top player count */
+extern int max_user_tanks;        /* Maximum user tanks */
+extern long default_debt;         /* Default debt */
+extern int loan_interest;         /* Loan interest */
+extern long max_total_loans;      /* Maximum total loans */
+extern long max_single_loan;      /* Maximum single loan */
+extern long min_balance_to_give;  /* Minimum balance to give */
+extern long starting_cash;        /* Starting cash */
+extern int game_credit_rate;      /* Game credit rate */
+extern int logon_top_players;     /* Logon top players */
+extern int logon_ad_frequency;    /* Logon ad frequency */
+extern int logon_ads;             /* Logon ads */
+extern Session far *current_session; /* Active channel state */
+extern Session far *sessions;     /* Session table indexed by channel */
+extern int map_size;              /* Map size */
+extern char empty_text[];         /* Shared by init__infct and module_midnight */
+extern char mode_read_text[];     /* Shared by module_input and module_midnight */
+extern char module_file[];        /* Module file */
+extern char message_file[];       /* Message file */
+extern char account_file[];       /* Account file */
+extern char province_file[];      /* Province file */
+extern char tank_file[];          /* Tank file */
+extern char memory_warning[];     /* Memory warning */
+extern char memory_warning_detail[]; /* Memory warning detail */
+extern char mode_write_text[];    /* Used by init__infct */
+extern char log_open_error[];     /* Log open error */
+extern char transfer_format[];    /* Transfer format */
+extern char report_title[];       /* Report title */
+extern char report_date_format[]; /* Report date format */
+extern char report_rule[];        /* Report rule */
+extern char report_military[];    /* Report military */
+extern char module_id[];          /* Module id */
+extern char demo_record_userid[]; /* Demo record userid */
+extern char demo_warning[];       /* Demo warning */
+extern char expired_warning[];    /* Expired warning */
+extern char module_version[];     /* Module version */
+extern char no_report_text[];     /* Used by module_input */
+extern char clear_screen_text[];  /* Used by module_input */
+extern char no_heroes_file_text[]; /* Used by module_input */
+extern char exit_word[];          /* Used by module_input */
+extern char custom_model_text[];  /* Used by list_user_tanks */
+extern char no_province_text[];   /* Used by reset_session */
+extern char midnight_begin_log[]; /* Midnight begin log */
+extern char midnight_reset_log[]; /* Midnight reset log */
+extern char midnight_provinces_log[]; /* Midnight provinces log */
+extern char report_affairs[];     /* Report affairs */
+extern char midnight_players_log[]; /* Midnight players log */
+extern double one_percent;        /* One percent */
+extern char report_diplomatic[];  /* Report diplomatic */
+extern char superpower_gained_log[]; /* Superpower gained log */
+extern char superpower_lost_log[]; /* Superpower lost log */
+extern char loan_default_log[];   /* Loan default log */
+extern char midnight_end_log[];   /* Midnight end log */
+extern float one_million;         /* One million */
+extern float one_quarter;         /* One quarter */
+extern double five_percent;       /* Five percent */
+extern char starvation_log[];     /* Starvation log */
+extern char unnamed_province[];   /* Unnamed province */
+extern double fifteen_percent;    /* Fifteen percent */
+extern char unrest_log[];         /* Unrest log */
+extern float ten;                 /* Ten */
+extern char revolt_log[];         /* Revolt log */
+extern float revenue_divisor;     /* Revenue divisor */
+extern char demo_reset_log[];     /* Demo reset log */
+extern char demo_contact_log[];   /* Demo contact log */
+extern char demo_publisher_log[]; /* Demo publisher log */
+extern char demo_vendor_log[];    /* Demo vendor log */
 
 /* data segment 11 */
-extern TankModel far tank_models[14];
+extern TankModel far tank_models[14]; /* Tank models */
 #undef setmem
 
 /* 2:0000  (part01) */
@@ -165,10 +165,10 @@ extern TankModel far tank_models[14];
  */
 void far _loadds init__infct(void)
 {
-    unsigned size;
-    long memory;
-    int terminal_count;
-    DemoRecord general;
+    unsigned size;                /* Size */
+    long memory;                  /* Memory */
+    int terminal_count;           /* Terminal count */
+    DemoRecord general;           /* General */
     register int i;
     stzcpy(infct_module.descrp, gmdnam(module_file), 25);
     module_number = register_module(&infct_module);
@@ -437,7 +437,7 @@ int far _loadds module_input(void)
  */
 int far _loadds count_user_tanks(void)
 {
-    int count = 0;
+    int count = 0;                /* Count */
     setbtv(tank_db);
     stzcpy(current_session->tank->userid, usaptr->userid, 30);
     current_session->tank->id = 0;
@@ -458,7 +458,7 @@ int far _loadds count_user_tanks(void)
  */
 int far _loadds list_user_tanks(void)
 {
-    int count = 0;
+    int count = 0;                /* Count */
     setbtv(tank_db);
     stzcpy(current_session->tank->userid, usaptr->userid, 30);
     current_session->tank->id = 0;
@@ -487,8 +487,8 @@ int far _loadds list_user_tanks(void)
  */
 int far _loadds module_logon(void)
 {
-    Account account;
-    int count = 0;
+    Account account;              /* Current player account */
+    int count = 0;                /* Count */
     if (logon_ads || logon_top_players) {
         setmbk(infct_messages);
         if (logon_ads && ++logon_ad_counter % logon_ad_frequency == 0) {
@@ -539,9 +539,9 @@ void far _loadds create_account(void)
  */
 void far _loadds reset_session(int channel)
 {
-    short map_key[2];
-    Session far *session;
-    int row, column, found;
+    short map_key[2];             /* Map key */
+    Session far *session;         /* Session */
+    int row, column, found;       /* Vertical map coordinate, Column, Found */
     session = &sessions[channel];
     /* The session keeps the base array's selector. */
     ((Session far *)MK_FP(FP_SEG(sessions), FP_OFF(session)))->letter = channel + 'A';
@@ -652,9 +652,9 @@ void far _loadds module_delete_user(char far *key)
  */
 void far _loadds module_midnight(void)
 {
-    float interest;
-    Province world;
-    Account account;
+    float interest;               /* Interest */
+    Province world;               /* World */
+    Account account;              /* Current player account */
     usrnum = -1;
     shocst(midnight_begin_log, empty_text);
     shocst(midnight_reset_log, empty_text);
@@ -739,12 +739,12 @@ void far _loadds module_midnight(void)
  */
 void far _loadds update_province(Province far *world)
 {
-    long investment;
-    float funds, capacity, excess;
-    long lost;
-    float fraction;
-    int old_status;
-    int chance, row, column;
+    long investment;              /* Investment */
+    float funds, capacity, excess; /* Funds, Capacity, Excess */
+    long lost;                    /* Lost */
+    float fraction;               /* Fraction */
+    int old_status;               /* Old status */
+    int chance, row, column;      /* Chance, Vertical map coordinate, Column */
     world->grain += world->farming_labor * one_percent * world->grain_quality + world->grain_quality;
     world->oil += world->refining_labor * one_percent * world->oil_quality + world->oil_quality;
     world->minerals += world->mining_labor * one_percent * world->mineral_quality + world->mineral_quality;
@@ -837,7 +837,7 @@ void far _loadds update_province(Province far *world)
  */
 long far _loadds tax_revenue(long amount, int percentage)
 {
-    long result;
+    long result;                  /* Result */
     result = percentage * one_percent * amount / revenue_divisor;
     return result;
 }
@@ -902,7 +902,7 @@ void far _loadds module_status(void)
 int far _loadds read_transfer_block(void)
 {
     int i;
-    register int character;
+    register int character;       /* Result from fgetc */
     setmem(transfer_block, 239, 0);
     for (i = 0; i < 239; ++i) {
         if ((character = fgetc(transfer_files[usrnum])) == EOF) {
@@ -920,8 +920,8 @@ int far _loadds read_transfer_block(void)
  */
 void far _loadds count_demo_day(void)
 {
-    Account account;
-    DemoRecord general;
+    Account account;              /* Current player account */
+    DemoRecord general;           /* General */
     stzcpy(general.userid, demo_record_userid, 30);
     stzcpy(general.module, module_id, 25);
     setbtv(genbb);

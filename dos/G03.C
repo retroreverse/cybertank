@@ -36,51 +36,51 @@
 #undef usrptr
 
 /* variables of the BBS (MAJORBBS) */
-extern unsigned char far _ctype[];
-extern struct btvblk far *far genbb;
-extern char far input[];
-extern int far margc;
-extern char far *far margv[];
-extern int far mmucrr;
-extern int far nterms;
-extern int far othusn;
-extern int far status;
-extern struct sysvbl far sv;
-extern struct usracc far *far usaptr;
-extern int far usrnum;
-extern struct user far *far usrptr;
+extern unsigned char far _ctype[]; /* Ctype */
+extern struct btvblk far *far genbb; /* Host database control block */
+extern char far input[];          /* Current line of caller input */
+extern int far margc;             /* Number of parsed command arguments */
+extern char far *far margv[]; /* Command arguments supplied by the host */
+extern int far mmucrr;            /* Host menu context */
+extern int far nterms;            /* Number of terminal slots */
+extern int far othusn;            /* Other user's channel number */
+extern int far status;            /* Status */
+extern struct sysvbl far sv;      /* Host system variables */
+extern struct usracc far *far usaptr; /* Current caller's account record */
+extern int far usrnum;            /* Current BBS channel number */
+extern struct user far *far usrptr; /* Current channel's session record */
 
 /* data segment 9 */
-extern char far scratch_text[80];
-extern struct btvblk far *far province_db;
-extern FILE *far daily_log;
-extern int far mechanoid_count;
-extern Session far *far other_session;
-extern Session far *far current_session;
-extern Session far *far sessions;
-extern int far map_size;
+extern char far scratch_text[80]; /* Shared by attack_troops and destroy_tank */
+extern struct btvblk far *far province_db; /* Btrieve handle for map provinces */
+extern FILE *far daily_log; /* Daily activity log stream */
+extern int far mechanoid_count;   /* Mechanoid count */
+extern Session far *far other_session; /* Target channel state */
+extern Session far *far current_session; /* Active channel state */
+extern Session far *far sessions; /* Session table indexed by channel */
+extern int far map_size;          /* Map size */
 
 /* data segment 10 */
-extern WeaponType weapon_types[16];
-extern int attack_key[2];
-extern int fire_bearing;
-extern int fire_distance;
-extern int fire_type;
-extern int fire_bank;
-extern char impact_error[];
-extern char nuclear_blast_log[];
-extern char coordinates_format[];
-extern char province_name_format[];
-extern char capture_log[];
-extern char factory_destroyed_log[];
-extern char grain_text[];
-extern char oil_text[];
-extern char minerals_text[];
+extern WeaponType weapon_types[16]; /* Weapon types */
+extern int attack_key[2];         /* Attack key */
+extern int fire_bearing;          /* Fire bearing */
+extern int fire_distance;         /* Fire distance */
+extern int fire_type;             /* Fire type */
+extern int fire_bank;             /* Fire bank */
+extern char impact_error[];       /* Impact error */
+extern char nuclear_blast_log[];  /* Nuclear blast log */
+extern char coordinates_format[]; /* Coordinates format */
+extern char province_name_format[]; /* Province name format */
+extern char capture_log[];        /* Capture log */
+extern char factory_destroyed_log[]; /* Factory destroyed log */
+extern char grain_text[];         /* Used by attack_resources */
+extern char oil_text[];           /* Used by attack_resources */
+extern char minerals_text[];      /* Used by attack_resources */
 
 /* data segment 11 */
-extern ArmorType far armor_types[7];
-extern FireControlType far fire_control_types[5];
-extern SystemType far system_types[5];
+extern ArmorType far armor_types[7]; /* Armor types */
+extern FireControlType far fire_control_types[5]; /* Fire control types */
+extern SystemType far system_types[5]; /* System types */
 #undef setmem
 
 /* 3:0000  (part01) */
@@ -211,8 +211,8 @@ failed:
  */
 int far _loadds find_target(void)
 {
-    int result;
-    int target = current_session->target;
+    int result;                   /* Result */
+    int target = current_session->target; /* Target */
     if (current_session->target_type == 2 && target >= 0 &&
         target < nterms + mechanoid_count &&
         (sessions[target].flags & 1) &&
@@ -234,7 +234,7 @@ int far _loadds find_target(void)
  */
 void far _loadds fire_direct(void)
 {
-    Session far *target;
+    Session far *target;          /* Target */
     int i;
     if (current_session->target_type == 2) {
         if (armor_types[other_session->tank->armor].immunity & weapon_types[fire_type].flags) {
@@ -299,7 +299,7 @@ void far _loadds fire_direct(void)
  */
 void far _loadds launch_missile(void)
 {
-    int i, map_height;
+    int i, map_height;            /* Map height */
     if (current_session->target_type == 2) {
         for (i = 0; i < 10; ++i)
             if (other_session->incoming[i].weapon == 0) {
@@ -368,7 +368,7 @@ void far _loadds launch_missile(void)
  */
 void far _loadds missile_impact(int item,int owner,int sx,int sy,int row,int column)
 {
-    int distance, channel, x, y;
+    int distance, channel, x, y;  /* Result from zone_distance, Channel */
     Session far *p;
     x=sy*30+column;
     y=map_size*15-(sx*15+row);
@@ -398,7 +398,7 @@ void far _loadds missile_impact(int item,int owner,int sx,int sy,int row,int col
  */
 void far _loadds nuclear_impact(int item,int owner,int sx,int sy,int row,int column)
 {
-    int distance, channel, x, y;
+    int distance, channel, x, y;  /* Result from zone_distance, Channel */
     Session far *p;
     x=sy*30+column;
     y=map_size*15-(sx*15+row);
@@ -431,7 +431,7 @@ void far _loadds nuclear_impact(int item,int owner,int sx,int sy,int row,int col
  */
 void far _loadds devastate_zone(int sx,int sy,int row,int column)
 {
-    Province sector;
+    Province sector;              /* Sector */
     setbtv(province_db);
     sector.row=sx; sector.col=sy;
     if(obtbtv(&sector,&sector,0,5)) {
@@ -459,7 +459,7 @@ void far _loadds devastate_zone(int sx,int sy,int row,int column)
  */
 void far _loadds launch_antiradar(void)
 {
-    int slot, channel;
+    int slot, channel;            /* Slot, Channel */
     Session far *p;
     slot=0;
     for(channel=0,p=sessions;channel<nterms+mechanoid_count;++channel,++p) {
@@ -493,7 +493,7 @@ void far _loadds launch_antiradar(void)
  */
 void far _loadds attack_troops(void)
 {
-    long damage;
+    long damage;                  /* Base damage per hit */
     setbtv(province_db);
     attack_key[0]=current_session->tank->prov_row;
     attack_key[1]=current_session->tank->prov_col;
@@ -564,7 +564,7 @@ void far _loadds attack_troops(void)
  */
 void far _loadds attack_resources(void)
 {
-    int chance, kind;
+    int chance, kind;             /* Chance, Result from rand */
     setbtv(province_db);
     attack_key[0]=current_session->tank->prov_row;
     attack_key[1]=current_session->tank->prov_col;

@@ -7,24 +7,24 @@
 #include "majorbbs.h"
 #include "cybtank.h"
 
-extern char weapon_lb_autocannon[14];
-extern char weapon_lb_x_autocannon[16];
-extern char weapon_gauss_rifle[12];
-extern char weapon_laser[6];
-extern char weapon_gatling_laser[14];
-extern char weapon_pulse_laser[12];
-extern char weapon_fusion_gun[11];
-extern char weapon_mauler[7];
-extern char weapon_lrm[4];
-extern char weapon_swarm_lrm[10];
-extern char weapon_streak_lrm[11];
-extern char weapon_fascam_lrm[11];
-extern char weapon_inferno_lrm[12];
-extern char weapon_lrm_harm[11];
-extern char weapon_streak_lrm_harm[18];
-extern char weapon_nuclear_warhead[16];
+extern char weapon_lb_autocannon[14]; /* Weapon lb autocannon */
+extern char weapon_lb_x_autocannon[16]; /* Weapon lb x autocannon */
+extern char weapon_gauss_rifle[12]; /* Weapon gauss rifle */
+extern char weapon_laser[6];      /* Weapon laser */
+extern char weapon_gatling_laser[14]; /* Weapon gatling laser */
+extern char weapon_pulse_laser[12]; /* Weapon pulse laser */
+extern char weapon_fusion_gun[11]; /* Weapon fusion gun */
+extern char weapon_mauler[7];     /* Weapon mauler */
+extern char weapon_lrm[4];        /* Weapon lrm */
+extern char weapon_swarm_lrm[10]; /* Weapon swarm lrm */
+extern char weapon_streak_lrm[11]; /* Weapon streak lrm */
+extern char weapon_fascam_lrm[11]; /* Weapon fascam lrm */
+extern char weapon_inferno_lrm[12]; /* Weapon inferno lrm */
+extern char weapon_lrm_harm[11];  /* Weapon lrm harm */
+extern char weapon_streak_lrm_harm[18]; /* Weapon streak lrm harm */
+extern char weapon_nuclear_warhead[16]; /* Weapon nuclear warhead */
 
-/* 0000 */ WeaponType weapon_types[16] = {
+/* 0000 */ WeaponType weapon_types[16] = { /* Weapon types */
     {weapon_lb_autocannon, fire_direct, impact_not_a_missile, 500, 2, 0, 0, 0, 1, 1, 5000},
     {weapon_lb_x_autocannon, fire_direct, impact_not_a_missile, 500, 4, 0, 0, 0, 1, 1, 15000},
     {weapon_gauss_rifle, fire_direct, impact_not_a_missile, 300, 8, 2, 0, 0, 1, 8, 25000},
@@ -42,34 +42,34 @@ extern char weapon_nuclear_warhead[16];
     {weapon_streak_lrm_harm, launch_antiradar, missile_impact, 200, 30, 5, 15, 3, 1, 10, 20000},
     {weapon_nuclear_warhead, launch_missile, nuclear_impact, 0, 60, 20, 1, 50, 20, 250, 1000000L}
 };
-/* 01e0 */ int weapon_type_count = 16;
-/* 01e2 */ int attack_key[2] = {0};
-/* 01e6 */ int fire_bearing = 0;
-/* 01e8 */ int fire_distance = 0;
-/* 01ea */ int fire_type = 0;
-/* 01ec */ int fire_bank = 0;
-/* 01ee */ char weapon_lb_autocannon[] = "LB Autocannon";
-/* 01fc */ char weapon_lb_x_autocannon[] = "LB-X Autocannon";
-/* 020c */ char weapon_gauss_rifle[] = "Gauss Rifle";
-/* 0218 */ char weapon_laser[] = "Laser";
-/* 021e */ char weapon_gatling_laser[] = "Gatling laser";
-/* 022c */ char weapon_pulse_laser[] = "Pulse Laser";
-/* 0238 */ char weapon_fusion_gun[] = "Fusion Gun";
-/* 0243 */ char weapon_mauler[] = "Mauler";
-/* 024a */ char weapon_lrm[] = "LRM";
-/* 024e */ char weapon_swarm_lrm[] = "Swarm LRM";
-/* 0258 */ char weapon_streak_lrm[] = "Streak LRM";
-/* 0263 */ char weapon_fascam_lrm[] = "FASCAM LRM";
-/* 026e */ char weapon_inferno_lrm[] = "Inferno LRM";
-/* 027a */ char weapon_lrm_harm[] = "LRM (HARM)";
-/* 0285 */ char weapon_streak_lrm_harm[] = "Streak LRM (HARM)";
-/* 0297 */ char weapon_nuclear_warhead[] = "Nuclear Warhead";
-/* 02a7 */ char impact_error[] = "SOMETHING CRAZY";
-/* 02b7 */ char nuclear_blast_log[] = "  Nuclear blast reported in province %d-%d, %s\n";
-/* 02e7 */ char coordinates_format[] = "%d-%d";
-/* 02ed */ char province_name_format[] = "%s";
-/* 02f0 */ char capture_log[] = "  Province %s was captured by %s.\n";
-/* 0313 */ char factory_destroyed_log[] = "  A factory in province %s was destroyed by %s.\n";
-/* 0344 */ char grain_text[] = "grain";
-/* 034a */ char oil_text[] = "oil";
-/* 034e */ char minerals_text[] = "minerals";
+/* 01e0 */ int weapon_type_count = 16; /* Weapon type count */
+/* 01e2 */ int attack_key[2] = {0}; /* Attack key */
+/* 01e6 */ int fire_bearing = 0;  /* Fire bearing */
+/* 01e8 */ int fire_distance = 0; /* Fire distance */
+/* 01ea */ int fire_type = 0;     /* Fire type */
+/* 01ec */ int fire_bank = 0;     /* Fire bank */
+/* 01ee */ char weapon_lb_autocannon[] = "LB Autocannon"; /* Weapon lb autocannon */
+/* 01fc */ char weapon_lb_x_autocannon[] = "LB-X Autocannon"; /* Weapon lb x autocannon */
+/* 020c */ char weapon_gauss_rifle[] = "Gauss Rifle"; /* Weapon gauss rifle */
+/* 0218 */ char weapon_laser[] = "Laser"; /* Weapon laser */
+/* 021e */ char weapon_gatling_laser[] = "Gatling laser"; /* Weapon gatling laser */
+/* 022c */ char weapon_pulse_laser[] = "Pulse Laser"; /* Weapon pulse laser */
+/* 0238 */ char weapon_fusion_gun[] = "Fusion Gun"; /* Weapon fusion gun */
+/* 0243 */ char weapon_mauler[] = "Mauler"; /* Weapon mauler */
+/* 024a */ char weapon_lrm[] = "LRM"; /* Weapon lrm */
+/* 024e */ char weapon_swarm_lrm[] = "Swarm LRM"; /* Weapon swarm lrm */
+/* 0258 */ char weapon_streak_lrm[] = "Streak LRM"; /* Weapon streak lrm */
+/* 0263 */ char weapon_fascam_lrm[] = "FASCAM LRM"; /* Weapon fascam lrm */
+/* 026e */ char weapon_inferno_lrm[] = "Inferno LRM"; /* Weapon inferno lrm */
+/* 027a */ char weapon_lrm_harm[] = "LRM (HARM)"; /* Weapon lrm harm */
+/* 0285 */ char weapon_streak_lrm_harm[] = "Streak LRM (HARM)"; /* Weapon streak lrm harm */
+/* 0297 */ char weapon_nuclear_warhead[] = "Nuclear Warhead"; /* Weapon nuclear warhead */
+/* 02a7 */ char impact_error[] = "SOMETHING CRAZY"; /* Impact error */
+/* 02b7 */ char nuclear_blast_log[] = "  Nuclear blast reported in province %d-%d, %s\n"; /* Nuclear blast log */
+/* 02e7 */ char coordinates_format[] = "%d-%d"; /* Coordinates format */
+/* 02ed */ char province_name_format[] = "%s"; /* Province name format */
+/* 02f0 */ char capture_log[] = "  Province %s was captured by %s.\n"; /* Capture log */
+/* 0313 */ char factory_destroyed_log[] = "  A factory in province %s was destroyed by %s.\n"; /* Factory destroyed log */
+/* 0344 */ char grain_text[] = "grain"; /* Used by attack_resources */
+/* 034a */ char oil_text[] = "oil"; /* Used by attack_resources */
+/* 034e */ char minerals_text[] = "minerals"; /* Used by attack_resources */

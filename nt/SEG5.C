@@ -1,22 +1,24 @@
-extern unsigned char armors[];
-extern unsigned char ct_cloak[];
-extern unsigned char ct_current[];
-extern unsigned char ct_extra_sessions[];
-extern unsigned char ct_log[];
-extern unsigned char ct_maps[];
-extern unsigned char ct_screen_absorption[];
-extern unsigned char ct_shield_absorption[];
-extern unsigned char ct_other[];
-extern unsigned char ct_sessions[];
-extern unsigned char ct_skills[];
-extern unsigned char ct_spawn_enabled[];
-extern unsigned char ct_spawn_x[];
-extern unsigned char ct_spawn_y[];
-extern unsigned char ct_tank_types[];
-extern unsigned char ct_tanks[];
-extern unsigned char ct_weapons[];
-extern unsigned char ct_world_size[];
-extern unsigned char event_text[];
+/* SEG5.C - NT Cybertank routines from has_prefix through run_antimissile. */
+
+extern unsigned char armors[];    /* Armors */
+extern unsigned char ct_cloak[];  /* Cloak */
+extern unsigned char ct_current[]; /* Current */
+extern unsigned char ct_extra_sessions[]; /* Extra sessions */
+extern unsigned char ct_log[];    /* Activity log stream */
+extern unsigned char ct_maps[];   /* Province database handle */
+extern unsigned char ct_screen_absorption[]; /* Screen absorption */
+extern unsigned char ct_shield_absorption[]; /* Shield absorption */
+extern unsigned char ct_other[];  /* Other */
+extern unsigned char ct_sessions[]; /* Session table indexed by channel */
+extern unsigned char ct_skills[]; /* Skills */
+extern unsigned char ct_spawn_enabled[]; /* Spawn enabled */
+extern unsigned char ct_spawn_x[]; /* Spawn x */
+extern unsigned char ct_spawn_y[]; /* Spawn y */
+extern unsigned char ct_tank_types[]; /* Tank types */
+extern unsigned char ct_tanks[];  /* Tank database handle */
+extern unsigned char ct_weapons[]; /* Weapons */
+extern unsigned char ct_world_size[]; /* World size */
+extern unsigned char event_text[]; /* Shared by attack_troops and destroy_tank */
 #include "CODE_ALIASES.H"
 #include "IMPORT_ALIASES.H"
 #define PART03_SEGMENT 5
@@ -48,85 +50,85 @@ extern unsigned char event_text[];
 #undef othuap
 #undef user
 #undef _ctype
-extern __declspec(dllimport) char  *  margv[];
-extern __declspec(dllimport) struct p3_header_user  *  usrptr;
-extern struct p3_header_user  *  user;
-extern __declspec(dllimport) struct p3_header_user  *  othusp;
-extern __declspec(dllimport) struct usracc  *  usaptr;
-extern __declspec(dllimport) struct usracc  *  othuap;
-extern __declspec(dllimport) int  othusn;
-extern __declspec(dllimport) char _ctype[];
+extern __declspec(dllimport) char  *  margv[]; /* Command arguments supplied by the host */
+extern __declspec(dllimport) struct p3_header_user  *  usrptr; /* Current channel's session record */
+extern struct p3_header_user  *  user; /* Host user record */
+extern __declspec(dllimport) struct p3_header_user  *  othusp; /* Other channel session pointer */
+extern __declspec(dllimport) struct usracc  *  usaptr; /* Current caller's account record */
+extern __declspec(dllimport) struct usracc  *  othuap; /* Other player account pointer */
+extern __declspec(dllimport) int  othusn; /* Other user's channel number */
+extern __declspec(dllimport) char _ctype[]; /* Ctype */
 
 
 #pragma pack(4)
 typedef struct {
-    char /* +0x00 */ userid[30];
-    long /* +0x20 */ score, /* +0x24 */ ruler_score, /* +0x28 */ combat_score, /* +0x2C */ cash;
-    short /* +0x30 */ kills;
-    long /* +0x34 */ population;
-    short /* +0x38 */ flags, /* +0x3A */ last_tank_id;
+    char /* +0x00 */ userid[30];  /* BBS account identifier */
+    long /* +0x20 */ score, /* +0x24 */ ruler_score, /* +0x28 */ combat_score, /* +0x2C */ cash; /* Accumulated points, Ruler score, Combat score, Money carried */
+    short /* +0x30 */ kills;      /* Kills */
+    long /* +0x34 */ population;  /* Population */
+    short /* +0x38 */ flags, /* +0x3A */ last_tank_id; /* Flags, Last tank id */
 } P3Account;
 typedef struct { int /* +0x00 */ flags, /* +0x04 */ type, /* +0x08 */ damage, /* +0x0C */ reload_time, /* +0x10 */ load_timer, /* +0x14 */ ammo; } P3Weapon;
 typedef struct {
-    char /* +0x00 */ userid[30];
-    short /* +0x1E */ id;
-    char /* +0x20 */ name[30];
-    short /* +0x3E */ model, /* +0x40 */ hull, /* +0x42 */ chassis, /* +0x44 */ chassis_damage, /* +0x46 */ fire_control, /* +0x48 */ fire_control_damage, /* +0x4A */ armor;
-    short /* +0x4C */ heading, /* +0x4E */ new_heading, /* +0x50 */ top_speed, /* +0x52 */ terrain_limit, /* +0x54 */ speed, /* +0x56 */ new_speed;
-    short /* +0x58 */ prov_row, /* +0x5A */ prov_col, /* +0x5C */ zone_row, /* +0x5E */ zone_col;
-    short /* +0x60 */ max_damage, /* +0x62 */ damage, /* +0x64 */ kills;
-    short /* +0x66 */ flags;
-    P3Weapon /* +0x68 */ weapons[10], /* +0x158 */ systems[5];
+    char /* +0x00 */ userid[30];  /* BBS account identifier */
+    short /* +0x1E */ id;         /* Id */
+    char /* +0x20 */ name[30];    /* Display name */
+    short /* +0x3E */ model, /* +0x40 */ hull, /* +0x42 */ chassis, /* +0x44 */ chassis_damage, /* +0x46 */ fire_control, /* +0x48 */ fire_control_damage, /* +0x4A */ armor; /* Model, Hull, Chassis, Chassis damage, Fire control, Fire control damage, Equipped armor */
+    short /* +0x4C */ heading, /* +0x4E */ new_heading, /* +0x50 */ top_speed, /* +0x52 */ terrain_limit, /* +0x54 */ speed, /* +0x56 */ new_speed; /* Heading, New heading, Maximum movement speed, Terrain limit, Speed, New speed */
+    short /* +0x58 */ prov_row, /* +0x5A */ prov_col, /* +0x5C */ zone_row, /* +0x5E */ zone_col; /* Prov row, Prov col, Zone row, Zone col */
+    short /* +0x60 */ max_damage, /* +0x62 */ damage, /* +0x64 */ kills; /* Damage the hull can withstand, Base damage per hit, Kills */
+    short /* +0x66 */ flags;      /* Flags */
+    P3Weapon /* +0x68 */ weapons[10], /* +0x158 */ systems[5]; /* Weapons, Systems */
 } P3Tank;
 typedef struct {
-    short /* +0x00 */ channel;
-    char /* +0x02 */ letter;
-    unsigned /* +0x04 */ flags;
-    int /* +0x08 */ encrypt_key, /* +0x0C */ target, /* +0x10 */ target_type;
-    int /* +0x14 */ aim_prov_row, /* +0x18 */ aim_prov_col, /* +0x1C */ aim_zone_row, /* +0x20 */ aim_zone_col;
-    int /* +0x24 */ last_attacker, /* +0x28 */ self_destruct, /* +0x2C */ combat_timer;
+    short /* +0x00 */ channel;    /* Channel */
+    char /* +0x02 */ letter;      /* Letter */
+    unsigned /* +0x04 */ flags;   /* Flags */
+    int /* +0x08 */ encrypt_key, /* +0x0C */ target, /* +0x10 */ target_type; /* Encrypt key, Target, Target type */
+    int /* +0x14 */ aim_prov_row, /* +0x18 */ aim_prov_col, /* +0x1C */ aim_zone_row, /* +0x20 */ aim_zone_col; /* Aim prov row, Aim prov col, Aim zone row, Aim zone col */
+    int /* +0x24 */ last_attacker, /* +0x28 */ self_destruct, /* +0x2C */ combat_timer; /* Last attacker, Self destruct, Combat timer */
     struct { int /* +0x00 */ type, /* +0x04 */ source, /* +0x08 */ distance; } /* +0x30 */ incoming[10];
-    int /* +0xA8 */ outgoing[60];
-    P3Account * /* +0x198 */ account;
-    short * /* +0x19C */ province;
-    P3Tank * /* +0x1A0 */ tank;
+    int /* +0xA8 */ outgoing[60]; /* Outgoing */
+    P3Account * /* +0x198 */ account; /* Current player account */
+    short * /* +0x19C */ province; /* Current map province */
+    P3Tank * /* +0x1A0 */ tank;   /* Active tank record */
 } P3User;
 typedef struct {
-    int /* +0x00 */ accuracy, /* +0x04 */ target_range, /* +0x08 */ sight_range, /* +0x0C */ reliability;
-    long /* +0x10 */ price;
-    char * /* +0x14 */ next_name;
+    int /* +0x00 */ accuracy, /* +0x04 */ target_range, /* +0x08 */ sight_range, /* +0x0C */ reliability; /* Accuracy, Target range, Sight range, Reliability */
+    long /* +0x10 */ price;       /* Purchase price */
+    char * /* +0x14 */ next_name; /* Next name */
 } P3Armor;
 typedef struct {
-    char * /* +0x00 */ name;
-    int /* +0x04 */ timer, /* +0x08 */ counter, /* +0x0C */ unk_0x10;
-    long /* +0x10 */ price;
-    char * /* +0x14 */ next_code;
+    char * /* +0x00 */ name;      /* Display name */
+    int /* +0x04 */ timer, /* +0x08 */ counter, /* +0x0C */ unk_0x10; /* Timer, Counter, Unk 0x10 */
+    long /* +0x10 */ price;       /* Purchase price */
+    char * /* +0x14 */ next_code; /* Next code */
 } P3WeaponType;
 typedef struct {
-    char * /* +0x00 */ name;
-    int /* +0x04 */ hull, /* +0x08 */ chassis, /* +0x0C */ fire_control, /* +0x10 */ armor;
-    int /* +0x14 */ weapons[10], /* +0x3C */ systems[10];
-    long /* +0x64 */ price;
-    int /* +0x68 */ spawn_chance, /* +0x6C */ kill_score;
+    char * /* +0x00 */ name;      /* Display name */
+    int /* +0x04 */ hull, /* +0x08 */ chassis, /* +0x0C */ fire_control, /* +0x10 */ armor; /* Hull, Chassis, Fire control, Equipped armor */
+    int /* +0x14 */ weapons[10], /* +0x3C */ systems[10]; /* Weapons, Systems */
+    long /* +0x64 */ price;       /* Purchase price */
+    int /* +0x68 */ spawn_chance, /* +0x6C */ kill_score; /* Spawn chance, Kill score */
 } P3Chassis;
 #pragma pack()
-extern P3User  *  p3_current;
-extern P3User  *  p3_users;
+extern P3User  *  p3_current;     /* P3 current */
+extern P3User  *  p3_users;       /* P3 users */
 typedef P3User  * AliasType_p3_users;
-extern P3User  *  p3_other;
-extern int  p3_bots;
-extern int  p3_map_size;
-extern long  p3_initial_credits;
-extern void  *  p3_tank_file;
-extern void  *  p3_account_file;
-extern P3Armor  p3_armor[];
-extern P3WeaponType  p3_weapon_types[];
-extern P3Chassis  p3_chassis[];
-extern char  p3_bad_weapon[], p3_weapon_format[], p3_bad_armor[];
-extern char  p3_empty[], p3_name_open[], p3_name_close[];
-extern char  p3_help[], p3_question[];
-extern char  p3_buffers[4][15];
-extern int  p3_buffer_index;
+extern P3User  *  p3_other;       /* P3 other */
+extern int  p3_bots;              /* P3 bots */
+extern int  p3_map_size;          /* P3 map size */
+extern long  p3_initial_credits;  /* P3 initial credits */
+extern void  *  p3_tank_file;     /* P3 tank file */
+extern void  *  p3_account_file;  /* P3 account file */
+extern P3Armor  p3_armor[];       /* P3 armor */
+extern P3WeaponType  p3_weapon_types[]; /* P3 weapon types */
+extern P3Chassis  p3_chassis[];   /* P3 chassis */
+extern char  p3_bad_weapon[], p3_weapon_format[], p3_bad_armor[]; /* P3 bad weapon, P3 weapon format, P3 bad armor */
+extern char  p3_empty[], p3_name_open[], p3_name_close[]; /* P3 empty, P3 name open, P3 name close */
+extern char  p3_help[], p3_question[]; /* P3 help, P3 question */
+extern char  p3_buffers[4][15];   /* P3 buffers */
+extern int  p3_buffer_index;      /* Used by format_number */
 
 int   can_buy_system(int);
 void   install_system(int);
@@ -243,7 +245,7 @@ void send_to_province(int x, int y)
     typedef P3User  * AliasType_p3_users;
 
     int i;
-    P3User *user;
+    P3User *user;                 /* Host user record */
     for (i=0,user=(*(AliasType_p3_users *)&ct_sessions); i<nterms; ++i,++user) {
         if (((*(AliasType_p3_users *)&ct_sessions)[i].flags&1) && (*(AliasType_p3_users *)&ct_sessions)[i].tank->prov_row==x && (*(AliasType_p3_users *)&ct_sessions)[i].tank->prov_col==y)
             outprf(i);
@@ -258,7 +260,7 @@ void send_to_others_in_province(int x, int y)
     typedef P3User  * AliasType_p3_users;
 
     int i;
-    P3User *user;
+    P3User *user;                 /* Host user record */
     for (i=0,user=(*(AliasType_p3_users *)&ct_sessions); i<nterms; ++i,++user) {
         if (i!=usrnum && ((*(AliasType_p3_users *)&ct_sessions)[i].flags&1) && (*(AliasType_p3_users *)&ct_sessions)[i].tank->prov_row==x && (*(AliasType_p3_users *)&ct_sessions)[i].tank->prov_col==y)
             outprf(i);
@@ -272,7 +274,7 @@ int find_online_user(char *name)
 {
     typedef P3User  * AliasType_p3_users;
 
-    int count=0, found;
+    int count=0, found;           /* Count */
     for (othusn=0; othusn<nterms; ++othusn) {
         othusp=usroff(othusn);
         othuap=uacoff(othusn);
@@ -294,8 +296,8 @@ int find_online_user(char *name)
  */
 char *format_number(long value)
 {
-    char *text, *src, *dst;
-    int length, groups, i;
+    char *text, *src, *dst;       /* Display text, Src, Dst */
+    int length, groups, i;        /* Result from strlen, Groups */
     (void)&length;
     p3_buffer_index=(p3_buffer_index+1)&3;
     text=l2as(value);
@@ -342,7 +344,7 @@ int   count_hunters(int team)
     typedef int AliasType_p3_bots;
     typedef P3User  * AliasType_p3_users;
 
-    int count=0, i;
+    int count=0, i;               /* Count */
     for (i=nterms;i<nterms+(*(AliasType_p3_bots *)&ct_extra_sessions);++i) {
         if ((*(AliasType_p3_users *)&ct_sessions)[i].target_type==2 && (*(AliasType_p3_users *)&ct_sessions)[i].target==team) ++count;
     }
@@ -359,7 +361,7 @@ int   tank_distance(P3Tank  *a, P3Tank  *b)
 {
     typedef int AliasType_p3_map_size;
 
-    int result;
+    int result;                   /* Result from zone_distance */
     result=zone_distance(a->prov_col*30+a->zone_col,(*(AliasType_p3_map_size *)&ct_world_size)*15-(a->prov_row*15+a->zone_row),
                       b->prov_col*30+b->zone_col,(*(AliasType_p3_map_size *)&ct_world_size)*15-(b->prov_row*15+b->zone_row));
     return result;
@@ -418,7 +420,7 @@ void   install_system(int weapon);
  */
 void   shop_fire_control(void)
 {
-    int armor;
+    int armor;                    /* Equipped armor */
     if (sameas(margv[0],p3_question) || sameas(margv[0],p3_help))
         shop_message(380,-1);
     else if (isalpha((unsigned char)*margv[0])) shop_message(270,5);
@@ -504,8 +506,8 @@ void   save_new_tank(void);
  */
 void   create_mechanoid(int channel)
 {
-    int i, chassis;
-    int chance;
+    int i, chassis;               /* Chassis */
+    int chance;                   /* Chance */
     P3User  *saved;
     saved=p3_current;
     p3_current=p3_users+channel;
@@ -613,136 +615,136 @@ void   shop_prompt(void);
 #endif
 #pragma pack(4)
 typedef struct {
-    short /* +0x00 */ row, /* +0x02 */ col;
-    char /* +0x04 */ owner[30], /* +0x22 */ name[30];
+    short /* +0x00 */ row, /* +0x02 */ col; /* Vertical map coordinate, Horizontal map coordinate */
+    char /* +0x04 */ owner[30], /* +0x22 */ name[30]; /* Owner, Display name */
     unsigned char /* +0x40 */ terrain[15][30], /* +0x202 */ buildings[15][30];
 } P4Map;
 typedef struct { int /* +0x00 */ flags, /* +0x04 */ type, /* +0x08 */ damage, /* +0x0C */ reload_time, /* +0x10 */ load_timer, /* +0x14 */ ammo; } P4Equipment;
 typedef struct {
-    char /* +0x00 */ userid[30];
-    short /* +0x1E */ id;
-    char /* +0x20 */ name[30];
-    short /* +0x3E */ model, /* +0x40 */ hull, /* +0x42 */ chassis, /* +0x44 */ chassis_damage, /* +0x46 */ fire_control, /* +0x48 */ fire_control_damage, /* +0x4A */ armor;
-    short /* +0x4C */ heading, /* +0x4E */ new_heading, /* +0x50 */ top_speed, /* +0x52 */ terrain_limit, /* +0x54 */ speed, /* +0x56 */ new_speed;
-    short /* +0x58 */ prov_row, /* +0x5A */ prov_col, /* +0x5C */ zone_row, /* +0x5E */ zone_col;
-    short /* +0x60 */ max_damage, /* +0x62 */ damage, /* +0x64 */ kills, /* +0x66 */ flags;
-    P4Equipment /* +0x68 */ weapons[10], /* +0x158 */ systems[10];
+    char /* +0x00 */ userid[30];  /* BBS account identifier */
+    short /* +0x1E */ id;         /* Id */
+    char /* +0x20 */ name[30];    /* Display name */
+    short /* +0x3E */ model, /* +0x40 */ hull, /* +0x42 */ chassis, /* +0x44 */ chassis_damage, /* +0x46 */ fire_control, /* +0x48 */ fire_control_damage, /* +0x4A */ armor; /* Model, Hull, Chassis, Chassis damage, Fire control, Fire control damage, Equipped armor */
+    short /* +0x4C */ heading, /* +0x4E */ new_heading, /* +0x50 */ top_speed, /* +0x52 */ terrain_limit, /* +0x54 */ speed, /* +0x56 */ new_speed; /* Heading, New heading, Maximum movement speed, Terrain limit, Speed, New speed */
+    short /* +0x58 */ prov_row, /* +0x5A */ prov_col, /* +0x5C */ zone_row, /* +0x5E */ zone_col; /* Prov row, Prov col, Zone row, Zone col */
+    short /* +0x60 */ max_damage, /* +0x62 */ damage, /* +0x64 */ kills, /* +0x66 */ flags; /* Damage the hull can withstand, Base damage per hit, Kills, Flags */
+    P4Equipment /* +0x68 */ weapons[10], /* +0x158 */ systems[10]; /* Weapons, Systems */
 } P4Position;
 typedef struct {
-    int /* +0x00 */ type, /* +0x04 */ target, /* +0x08 */ countdown;
+    int /* +0x00 */ type, /* +0x04 */ target, /* +0x08 */ countdown; /* Type, Target, Countdown */
 } P4Shot;
 typedef struct {
-    int /* +0x00 */ type, /* +0x04 */ prov_row, /* +0x08 */ prov_col, /* +0x0C */ zone_row, /* +0x10 */ zone_col, /* +0x14 */ countdown;
+    int /* +0x00 */ type, /* +0x04 */ prov_row, /* +0x08 */ prov_col, /* +0x0C */ zone_row, /* +0x10 */ zone_col, /* +0x14 */ countdown; /* Type, Prov row, Prov col, Zone row, Zone col, Countdown */
 } P4AreaShot;
 typedef struct {
-    char /* +0x00 */ userid[30];
-    long /* +0x20 */ score, /* +0x24 */ ruler_score, /* +0x28 */ combat_score, /* +0x2C */ cash;
-    short /* +0x30 */ kills;
-    long /* +0x34 */ population;
-    short /* +0x38 */ flags, /* +0x3A */ last_tank_id;
-    char /* +0x3C */ nation[1];
+    char /* +0x00 */ userid[30];  /* BBS account identifier */
+    long /* +0x20 */ score, /* +0x24 */ ruler_score, /* +0x28 */ combat_score, /* +0x2C */ cash; /* Accumulated points, Ruler score, Combat score, Money carried */
+    short /* +0x30 */ kills;      /* Kills */
+    long /* +0x34 */ population;  /* Population */
+    short /* +0x38 */ flags, /* +0x3A */ last_tank_id; /* Flags, Last tank id */
+    char /* +0x3C */ nation[1];   /* Nation */
 } P4Profile;
 typedef struct {
-    short /* +0x00 */ channel;
-    char /* +0x02 */ letter;
-    int /* +0x04 */ flags, /* +0x08 */ encrypt_key, /* +0x0C */ target, /* +0x10 */ target_type;
-    int /* +0x14 */ aim_prov_row, /* +0x18 */ aim_prov_col, /* +0x1C */ aim_zone_row, /* +0x20 */ aim_zone_col;
-    int /* +0x24 */ last_attacker, /* +0x28 */ self_destruct, /* +0x2C */ combat_timer;
-    P4Shot /* +0x30 */ incoming[10];
-    P4AreaShot /* +0xA8 */ outgoing[10];
-    P4Profile * /* +0x198 */ account;
-    P4Map * /* +0x19C */ province;
-    P4Position * /* +0x1A0 */ tank;
+    short /* +0x00 */ channel;    /* Channel */
+    char /* +0x02 */ letter;      /* Letter */
+    int /* +0x04 */ flags, /* +0x08 */ encrypt_key, /* +0x0C */ target, /* +0x10 */ target_type; /* Flags, Encrypt key, Target, Target type */
+    int /* +0x14 */ aim_prov_row, /* +0x18 */ aim_prov_col, /* +0x1C */ aim_zone_row, /* +0x20 */ aim_zone_col; /* Aim prov row, Aim prov col, Aim zone row, Aim zone col */
+    int /* +0x24 */ last_attacker, /* +0x28 */ self_destruct, /* +0x2C */ combat_timer; /* Last attacker, Self destruct, Combat timer */
+    P4Shot /* +0x30 */ incoming[10]; /* Incoming */
+    P4AreaShot /* +0xA8 */ outgoing[10]; /* Outgoing */
+    P4Profile * /* +0x198 */ account; /* Current player account */
+    P4Map * /* +0x19C */ province; /* Current map province */
+    P4Position * /* +0x1A0 */ tank; /* Active tank record */
 } P4Actor;
 typedef struct {
-    char * /* +0x00 */ name;
-    void (* /* +0x04 */ fire)(void);
-    void (* /* +0x08 */ impact)(int, int, int, int, int, int);
+    char * /* +0x00 */ name;      /* Display name */
+    void (* /* +0x04 */ fire)(void); /* Weapon firing callback */
+    void (* /* +0x08 */ impact)(int, int, int, int, int, int); /* Handler invoked when the shot lands */
     int /* +0x0C */ max_ammo, /* +0x10 */ range, /* +0x14 */ reload_time, /* +0x18 */ speed, /* +0x1C */ blast_radius, /* +0x20 */ flags, /* +0x24 */ damage;
-    long /* +0x28 */ price;
+    long /* +0x28 */ price;       /* Purchase price */
 } P4Weapon;
 typedef struct {
-    char * /* +0x00 */ code, * /* +0x04 */ name;
-    int /* +0x08 */ timer, /* +0x0C */ counter, /* +0x10 */ unk_0x10;
-    long /* +0x14 */ price;
+    char * /* +0x00 */ code, * /* +0x04 */ name; /* Code, */
+    int /* +0x08 */ timer, /* +0x0C */ counter, /* +0x10 */ unk_0x10; /* Timer, Counter, Unk 0x10 */
+    long /* +0x14 */ price;       /* Purchase price */
 } P4System;
 typedef struct { char * /* +0x00 */ name; int /* +0x04 */ terrain_limit, /* +0x08 */ top_speed; long /* +0x0C */ price; } P4Engine;
 typedef struct {
-    char * /* +0x00 */ name;
-    int /* +0x04 */ accuracy, /* +0x08 */ target_range, /* +0x0C */ sight_range, /* +0x10 */ reliability;
-    long /* +0x14 */ price;
+    char * /* +0x00 */ name;      /* Display name */
+    int /* +0x04 */ accuracy, /* +0x08 */ target_range, /* +0x0C */ sight_range, /* +0x10 */ reliability; /* Accuracy, Target range, Sight range, Reliability */
+    long /* +0x14 */ price;       /* Purchase price */
 } P4Drive;
 #pragma pack()
-extern P4Actor  *  p4_current;
-extern char p4_north[];
-extern char p4_northeast[];
-extern char p4_east[];
-extern char p4_southeast[];
-extern char p4_south[];
-extern char p4_southwest[];
-extern char p4_west[];
-extern char p4_northwest[];
-extern char p4_unknown[];
-extern char p4_effortlessly[];
-extern char p4_handily[];
-extern char p4_defeated[];
-extern char p4_narrowly[];
-extern char p4_barely[];
-extern char p4_easily[];
-extern char p4_miraculously[];
-extern int  p4_map_height;
-extern int  p4_weapon_count;
-extern int  p4_deflection;
-extern char p4_direct_error[];
-extern char p4_area_error[];
-extern char p4_dispatch_error[];
+extern P4Actor  *  p4_current;    /* P4 current */
+extern char p4_north[];           /* P4 north */
+extern char p4_northeast[];       /* P4 northeast */
+extern char p4_east[];            /* P4 east */
+extern char p4_southeast[];       /* P4 southeast */
+extern char p4_south[];           /* P4 south */
+extern char p4_southwest[];       /* P4 southwest */
+extern char p4_west[];            /* P4 west */
+extern char p4_northwest[];       /* P4 northwest */
+extern char p4_unknown[];         /* P4 unknown */
+extern char p4_effortlessly[];    /* P4 effortlessly */
+extern char p4_handily[];         /* P4 handily */
+extern char p4_defeated[];        /* P4 defeated */
+extern char p4_narrowly[];        /* P4 narrowly */
+extern char p4_barely[];          /* P4 barely */
+extern char p4_easily[];          /* P4 easily */
+extern char p4_miraculously[];    /* P4 miraculously */
+extern int  p4_map_height;        /* P4 map height */
+extern int  p4_weapon_count;      /* P4 weapon count */
+extern int  p4_deflection;        /* P4 deflection */
+extern char p4_direct_error[];    /* P4 direct error */
+extern char p4_area_error[];      /* P4 area error */
+extern char p4_dispatch_error[];  /* P4 dispatch error */
 void   send_to_others_in_province(int x,int y);
-extern int  p4_npcs;
-extern P4Actor  *  p4_actors;
-extern void  *  p4_messages;
-extern P4Weapon  p4_weapons[];
-extern P4System  p4_systems[];
+extern int  p4_npcs;              /* P4 npcs */
+extern P4Actor  *  p4_actors;     /* P4 actors */
+extern void  *  p4_messages;      /* P4 messages */
+extern P4Weapon  p4_weapons[];    /* P4 weapons */
+extern P4System  p4_systems[];    /* P4 systems */
 #pragma pack(4)
 typedef struct {
-    unsigned char /* +0x00 */ symbol;
-    char * /* +0x04 */ name;
-    int /* +0x08 */ cover;
-    char * /* +0x0C */ color;
+    unsigned char /* +0x00 */ symbol; /* Symbol */
+    char * /* +0x04 */ name;      /* Display name */
+    int /* +0x08 */ cover;        /* Cover */
+    char * /* +0x0C */ color;     /* Color */
 } P4Terrain;
 #pragma pack()
-extern P4Terrain  p4_terrains[];
+extern P4Terrain  p4_terrains[];  /* P4 terrains */
 #pragma pack(4)
 typedef struct {
-    char * /* +0x00 */ name;
-    int /* +0x04 */ hull, /* +0x08 */ chassis, /* +0x0C */ fire_control, /* +0x10 */ armor;
-    int /* +0x14 */ weapons[10], /* +0x3C */ systems[10];
-    long /* +0x64 */ price;
-    int /* +0x68 */ spawn_chance, /* +0x6C */ kill_score;
+    char * /* +0x00 */ name;      /* Display name */
+    int /* +0x04 */ hull, /* +0x08 */ chassis, /* +0x0C */ fire_control, /* +0x10 */ armor; /* Hull, Chassis, Fire control, Equipped armor */
+    int /* +0x14 */ weapons[10], /* +0x3C */ systems[10]; /* Weapons, Systems */
+    long /* +0x64 */ price;       /* Purchase price */
+    int /* +0x68 */ spawn_chance, /* +0x6C */ kill_score; /* Spawn chance, Kill score */
 } P4Model;
 #pragma pack()
-extern P4Model  p4_models[];
-extern FILE  *  p4_log;
-extern void  *  p4_tank_db;
-extern char p4_combat_line[];
-extern char p4_province_format[];
-extern char p4_string_format[];
-extern char p4_guard_line[];
-extern char p4_army_line[];
-extern char  p4_province_buffer[];
-extern struct user  *  p4_bbs_users;
+extern P4Model  p4_models[];      /* P4 models */
+extern FILE  *  p4_log;           /* P4 log */
+extern void  *  p4_tank_db;       /* P4 tank database */
+extern char p4_combat_line[];     /* P4 combat line */
+extern char p4_province_format[]; /* P4 province format */
+extern char p4_string_format[];   /* P4 string format */
+extern char p4_guard_line[];      /* P4 guard line */
+extern char p4_army_line[];       /* P4 army line */
+extern char  p4_province_buffer[]; /* Used by destroy_tank */
+extern struct user  *  p4_bbs_users; /* P4 BBS users */
 void   create_mechanoid(int channel);
 char  *   victory_text(int strength,int resistance);
 int   load_province(int x,int y);
-extern P4Engine  p4_engines[];
-extern P4Drive  p4_drives[];
-extern int  p4_shield_absorption;
-extern int  p4_armor_absorption;
+extern P4Engine  p4_engines[];    /* P4 engines */
+extern P4Drive  p4_drives[];      /* P4 drives */
+extern int  p4_shield_absorption; /* P4 shield absorption */
+extern int  p4_armor_absorption;  /* P4 armor absorption */
 void   destroy_tank(P4Actor  *actor);
 void   damage_component(P4Actor  *actor,int damage);
-extern void  *  p4_province_db;
-extern short p4_key[2];
-extern char p4_db_error[];
-extern char p4_armor_name[];
+extern void  *  p4_province_db;   /* P4 province database */
+extern short p4_key[2];           /* P4 key */
+extern char p4_db_error[];        /* P4 database error */
+extern char p4_armor_name[];      /* P4 armor name */
 void   repair_tank(void);
 void   run_antimissile(void);
 void   run_hologram(void);
@@ -769,7 +771,7 @@ int   tank_bearing(CtPosition  *a,CtPosition  *b)
 {
     typedef int AliasType_p4_map_height;
 
-    int result;
+    int result;                   /* Result from zone_bearing */
     result=zone_bearing(a->prov_col*30+a->zone_col,
         (*(AliasType_p4_map_height *)&ct_world_size)*15-(a->prov_row*15+a->zone_row),
         b->prov_col*30+b->zone_col,
@@ -785,9 +787,9 @@ int   tank_bearing(CtPosition  *a,CtPosition  *b);
  */
 int   zone_bearing(int x1,int y1,int x2,int y2)
 {
-    int result;
-    int dx=x2-x1,dy=y2-y1;
-    double distance,ratio,angle;
+    int result;                   /* Result */
+    int dx=x2-x1,dy=y2-y1;        /* Dx */
+    double distance,ratio,angle;  /* Result from sqrt, Ratio, Result from asin */
     distance=sqrt(pow(dx,2.0)+pow(dy,2.0));
     if(distance==0) return 0;
     ratio=dx/distance;
@@ -811,7 +813,7 @@ int   zone_bearing(int x1,int y1,int x2,int y2);
  */
 char  *   heading_name(int heading)
 {
-    char  *name;
+    char  *name;                  /* Display name */
     switch(heading) {
     case 0:name=p4_north;break;
     case 45:name=p4_northeast;break;
@@ -861,7 +863,7 @@ int   count_buildings(int mask)
 {
     typedef P4Actor  * AliasType_p4_current;
 
-    int count=0,row,column;
+    int count=0,row,column;       /* Count */
     for(row=0;row<15;row++)
         for(column=0;column<30;column++)
             if(mask & (*(AliasType_p4_current *)&ct_current)->province->buildings[row][column]) count++;
@@ -876,7 +878,7 @@ int   count_buildings(int mask);
  */
 int terrain_cover(CtActor  *actor)
 {
-    int terrain,result;
+    int terrain,result;           /* Terrain, Result */
     terrain=actor->province->terrain[actor->tank->zone_row*30+actor->tank->zone_col];
     result=ct_terrain[terrain].cover;
     return result;
@@ -948,8 +950,8 @@ void   damage_component(P4Actor  *actor,int damage)
     typedef P4System AliasType_p4_systems;
     typedef P4Weapon AliasType_p4_weapons;
 
-    int slot;
-    int roll=rand()%101;
+    int slot;                     /* Result from rand */
+    int roll=rand()%101;          /* Roll */
     if(roll<30) {
         slot=rand()%10;
         if(actor->tank->weapons[slot].flags&1) {
@@ -1002,10 +1004,10 @@ void   destroy_tank(P4Actor  *actor)
     typedef char AliasType_p4_province_buffer;
     typedef void  * AliasType_p4_tank_db;
 
-    P4Actor  *attacker;
-    volatile int victim;
-    long cash,points;
-    register int killer;
+    P4Actor  *attacker;           /* Attacker */
+    volatile int victim;          /* Victim */
+    long cash,points;             /* Money carried, Points */
+    register int killer;          /* Killer */
     victim=actor->channel;
     killer=actor->last_attacker;
     if(killer>=0 && killer<=nterms+(*(AliasType_p4_npcs *)&ct_extra_sessions) && ((*(AliasType_p4_actors *)&ct_sessions)[killer].flags&1)) {
@@ -1068,8 +1070,8 @@ void   destroy_tank(P4Actor  *actor);
  */
 char  *   victory_text(int strength,int resistance)
 {
-    char  *description;
-    int percent=(double)strength/(double)resistance*100.0;
+    char  *description;           /* Description */
+    int percent=(double)strength/(double)resistance*100.0; /* Percent */
     if(percent<5) description=p4_effortlessly;
     else if(percent<20) description=p4_easily;
     else if(percent<40) description=p4_handily;
@@ -1092,7 +1094,7 @@ int   load_province(int x,int y)
     typedef P4Actor  * AliasType_p4_current;
     typedef void  * AliasType_p4_province_db;
 
-    int found;
+    int found;                    /* Result from obtbtv */
     setbtv((*(AliasType_p4_province_db *)&ct_maps));
     p4_key[0]=x;
     p4_key[1]=y;
@@ -1136,7 +1138,7 @@ void   movement_tick(void);
  */
 void   move_tank(void)
 {
-    int row,column,x,y,changed,terrain;
+    int row,column,x,y,changed,terrain; /* Vertical map coordinate, Column, Changed, Terrain */
     row=p4_current->tank->zone_row;
     column=p4_current->tank->zone_col;
     x=p4_current->tank->prov_row;
@@ -1263,7 +1265,7 @@ void   change_speed(void);
  */
 void   advance_incoming(void)
 {
-    int type,slot,total;
+    int type,slot,total;          /* Type, Slot, Total */
     for(slot=0;slot<10;slot++) {
         type=p4_current->incoming[slot].type;
         if(type>0) {
@@ -1305,7 +1307,7 @@ void   advance_incoming(void);
  */
 void   advance_outgoing(void)
 {
-    int slot,type;
+    int slot,type;                /* Slot, Type */
     for(slot=0;slot<10;slot++) {
         type=p4_current->outgoing[slot].type;
         if(type>0) {
@@ -1363,8 +1365,8 @@ void   repair_tick(void);
  */
 void   repair_tank(void)
 {
-    int rate,i;
-    int equipment_type;
+    int rate,i;                   /* Rate */
+    int equipment_type;           /* Equipment type */
     if(p4_current->tank->flags&1) rate=10;
     else rate=2;
     for(i=0;i<10;i++) {

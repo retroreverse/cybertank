@@ -1,3 +1,5 @@
+/* part02.c - DOS Cybertank routines from can_buy_hull through attack_troops. */
+
 #include <stddef.h>
 #include "gcomm.h"
 #include "majorbbs.h"
@@ -12,18 +14,18 @@
  * instruction bytes, copied machine-code bodies, or post-build patches are used.
  */
 
-extern Terrain far terrain_types[7];
+extern Terrain far terrain_types[7]; /* Terrain symbols and combat modifiers */
 
-extern int far neutral_zone_col;
+extern int far neutral_zone_col;  /* Neutral zone col */
 
-extern int far neutral_zone_row;
+extern int far neutral_zone_row;  /* Neutral zone row */
 
-extern int far neutral_zone_enabled;
+extern int far neutral_zone_enabled; /* Neutral zone enabled */
 
  /* 0009:06ab, stride 0xd9 */
-extern int far nterms;
+extern int far nterms;            /* Number of terminal slots */
  /* MAJORBBS ordinal 437 */
-extern int far usrnum;
+extern int far usrnum;            /* Current BBS channel number */
  /* MAJORBBS ordinal 628 */
  /* MAJORBBS ordinal 463 */
  /* MAJORBBS ordinal 113 */
@@ -48,37 +50,38 @@ extern int far usrnum;
  /* NE 0019:0000 */
 
 #pragma option -Og -Z-
-extern int far margc;
+extern int far margc;             /* Number of parsed command arguments */
 
-extern char far *far margv[];
+extern char far *far margv[]; /* Command arguments supplied by the host */
 
-extern struct user far *far usrptr;
+extern struct user far *far usrptr; /* Current channel's session record */
 
 /* Local ABI recovered from segment 4 references. All layouts are packed. */
 
-extern HullType hull_types[6];
+extern HullType hull_types[6];    /* Hull types */
                   /* 000b:0000 */
-extern ChassisType chassis_types[5];
+extern ChassisType chassis_types[5]; /* Chassis types */
                 /* 000b:0078 */
-extern ArmorType armor_types[7];
+extern ArmorType armor_types[7];  /* Armor types */
              /* 000b:00b4 */
-extern WeaponType far weapon_types[16];
+extern WeaponType far weapon_types[16]; /* Weapon types */
               /* 000a:0000 */
-extern int far weapon_type_count;
+extern int far weapon_type_count; /* Weapon type count */
               /* 000a:01e0 */
-extern Session far *far current_session;
+extern Session far *far current_session; /* Active channel state */
     /* 0009:06a7 */
-extern char hull_error[];
-extern char armor_error[];
-extern char chassis_error[];
-extern char weapon_error[];
+extern char hull_error[];         /* Hull error */
+extern char armor_error[];        /* Armor error */
+extern char chassis_error[];      /* Chassis error */
+extern char weapon_error[];       /* Weapon error */
 
-extern char help_word[];
-extern char question_mark[];
-extern char bank_format[];
-extern char empty_bank_text[];
-extern char banks_line_end[];
+extern char help_word[];          /* Shared by shop_model and shop_hull */
+extern char question_mark[];      /* Question mark */
+extern char bank_format[];        /* Bank format */
+extern char empty_bank_text[];    /* Used by show_weapon_banks */
+extern char banks_line_end[];     /* Banks line end */
 
+/* Check whether the selected hull can be bought. */
 int far _loadds can_buy_hull(int item)
 {
     if (item >= 6 || item < 0) { prfmsg(INVNUM, 6); return 0; }
@@ -87,6 +90,7 @@ int far _loadds can_buy_hull(int item)
     }
     return 1;
 }
+/* Install hull. */
 void far _loadds install_hull(int item)
 {
     if (item >= 6) catastro(hull_error, item);
@@ -94,6 +98,7 @@ void far _loadds install_hull(int item)
     current_session->tank->max_damage = hull_types[item].max_damage;
     current_session->tank->damage = 0;
 }
+/* Check whether the selected armor can be bought. */
 int far _loadds can_buy_armor(int item)
 {
     if (item >= 7 || item < 0) { prfmsg(INVNUM, 7); return 0; }
@@ -102,12 +107,14 @@ int far _loadds can_buy_armor(int item)
     }
     return 1;
 }
+/* Install armor. */
 void far _loadds install_armor(int item)
 {
     if (item >= 7) catastro(armor_error, item);
     current_session->tank->armor = item;
     current_session->tank->max_damage = current_session->tank->max_damage + armor_types[item].damage_bonus;
 }
+/* Check whether the selected chassis can be bought. */
 int far _loadds can_buy_chassis(int item)
 {
     if (item >= 5 || item < 0) { prfmsg(INVNUM, 5); return 0; }
@@ -121,6 +128,7 @@ int far _loadds can_buy_chassis(int item)
     }
     return 1;
 }
+/* Install chassis. */
 void far _loadds install_chassis(int item)
 {
     if (item >= 5) catastro(chassis_error, item);
@@ -128,9 +136,10 @@ void far _loadds install_chassis(int item)
     current_session->tank->top_speed = chassis_types[item].top_speed;
     current_session->tank->terrain_limit = chassis_types[item].terrain_limit;
 }
+/* Check whether the selected weapon can be bought. */
 int far _loadds can_buy_weapon(int item)
 {
-    int slot;
+    int slot;                     /* Slot */
     if (item >= weapon_type_count || item < 0) { prfmsg(INVNUM, weapon_type_count); return 0; }
     if (weapon_types[item].price > current_session->account->cash) {
         prfmsg(NOTENUF); return 0;
@@ -142,6 +151,7 @@ int far _loadds can_buy_weapon(int item)
     }
     return 1;
 }
+/* Install weapon. */
 void far _loadds install_weapon(register int item, int slot)
 {
     if (item >= weapon_type_count) catastro(weapon_error, item);
@@ -153,9 +163,10 @@ void far _loadds install_weapon(register int item, int slot)
     current_session->tank->weapons[slot].load_timer = 0;
     prfmsg(BANKINST, weapon_types[item].name, slot + 1);
 }
+/* Show weapon banks. */
 void far _loadds show_weapon_banks(void)
 {
-    int slot;
+    int slot;                     /* Slot */
     prfmsg(BANKSARE);
     for (slot = 0; slot < hull_types[current_session->tank->hull].weapon_banks; ++slot) {
         if (current_session->tank->weapons[slot].flags & 1)
@@ -167,21 +178,22 @@ void far _loadds show_weapon_banks(void)
 
 /* Segment-local command dispatch and purchase flows. */
 
-extern char shop_state_error[];
+extern char shop_state_error[];   /* Shop state error */
 
-extern long far default_debt;
+extern long far default_debt;     /* Default debt */
 
-extern char hidden_model_text[];
-extern char system_format[];
+extern char hidden_model_text[];  /* Used by shop_model */
+extern char system_format[];      /* System format */
 
-extern SystemType system_types[5];
+extern SystemType system_types[5]; /* System types */
  /* 000b:0158 */
-extern TankModel tank_models[14];
+extern TankModel tank_models[14]; /* Tank models */
        /* 000b:01b2 */
 
 /* Check recovered offsets under the actual 16-bit compiler. */
 
 #pragma option -Od -O -k-
+/* Handle the tank shop input step. */
 void far _loadds shop_input(void)
 {
     if (margc == 0 && usrptr->substt != 284) {
@@ -208,9 +220,10 @@ void far _loadds shop_input(void)
 }
 #pragma option -O1 -Og -Z-
 
+/* Handle the tank shop hull step. */
 void far _loadds shop_hull(void)
 {
-    int item;
+    int item;                     /* Item */
     if (sameas(margv[0], help_word) || sameas(margv[0], question_mark))
         shop_message(374);
     else if (isalpha((unsigned char)*margv[0])) shop_message(269,6);
@@ -224,9 +237,10 @@ void far _loadds shop_hull(void)
         shop_prompt();
     }
 }
+/* Handle the tank shop armor step. */
 void far _loadds shop_armor(void)
 {
-    int item;
+    int item;                     /* Item */
     if (sameas(margv[0], help_word) || sameas(margv[0], question_mark))
         shop_message(375);
     else if (isalpha((unsigned char)*margv[0])) shop_message(269,7);
@@ -240,9 +254,10 @@ void far _loadds shop_armor(void)
         shop_prompt();
     }
 }
+/* Handle the tank shop chassis step. */
 void far _loadds shop_chassis(void)
 {
-    int item;
+    int item;                     /* Item */
     if (sameas(margv[0], help_word) || sameas(margv[0], question_mark))
         shop_message(376);
     else if (isalpha((unsigned char)*margv[0])) shop_message(269,5);
@@ -257,9 +272,10 @@ void far _loadds shop_chassis(void)
         shop_prompt();
     }
 }
+/* Handle the tank shop weapon step. */
 void far _loadds shop_weapon(void)
 {
-    int item, slot;
+    int item, slot;               /* Item, Slot */
     if (margc == 0) { prfmsg(usrptr->substt); show_weapon_banks(); }
     else if (sameas(margv[0], help_word) || sameas(margv[0], question_mark)) {
         shop_message(377); return;
@@ -277,9 +293,10 @@ void far _loadds shop_weapon(void)
     }
     shop_prompt();
 }
+/* Handle the tank shop start step. */
 void far _loadds shop_start(void)
 {
-    int slot;
+    int slot;                     /* Slot */
     switch (toupper((unsigned char)*margv[0])) {
     case '1':
         setmem(current_session->tank,350,0);
@@ -301,9 +318,10 @@ void far _loadds shop_start(void)
     }
     shop_prompt();
 }
+/* Handle the tank shop model step. */
 void far _loadds shop_model(void)
 {
-    int item, slot;
+    int item, slot;               /* Item, Slot */
     if (margc == 1 && sameas(margv[0],question_mark)) {
         shop_message(usrptr->substt); return;
     }
@@ -339,9 +357,10 @@ void far _loadds shop_model(void)
     clrprf();
     prfmsg(usrptr->substt=290);
 }
+/* Handle the tank shop system step. */
 void far _loadds shop_system(void)
 {
-    int item, count;
+    int item, count;              /* Item, Count */
     if(sameas(margv[0],help_word) || sameas(margv[0],question_mark)) shop_message(378);
     else if(toupper((unsigned char)*margv[0])=='D') {
         prfmsg(usrptr->substt=288); shop_prompt();
@@ -367,36 +386,37 @@ void far _loadds shop_system(void)
 
 /* Segment 3 uses the segment 10 local weapon catalog and map key. */
 
-extern int fire_type;
+extern int fire_type;             /* Fire type */
 
-extern int attack_key[2];
+extern int attack_key[2];         /* Attack key */
 
-extern int far map_size;
+extern int far map_size;          /* Map size */
 
-extern int far mechanoid_count;
+extern int far mechanoid_count;   /* Mechanoid count */
 
-extern Session far *far sessions;
+extern Session far *far sessions; /* Session table indexed by channel */
 
-extern struct btvblk far *far province_db;
+extern struct btvblk far *far province_db; /* Btrieve handle for map provinces */
 
-extern FILE *far daily_log;
+extern FILE *far daily_log; /* Daily activity log stream */
 
-extern char far scratch_text[80];
+extern char far scratch_text[80]; /* Shared by attack_troops and destroy_tank */
 
-extern char nuclear_blast_log[];
-extern char coordinates_format[];
-extern char province_name_format[];
+extern char nuclear_blast_log[];  /* Nuclear blast log */
+extern char coordinates_format[]; /* Coordinates format */
+extern char province_name_format[]; /* Province name format */
 
-extern char capture_log[];
-extern char factory_destroyed_log[];
+extern char capture_log[];        /* Capture log */
+extern char factory_destroyed_log[]; /* Factory destroyed log */
 
-extern char grain_text[];
-extern char oil_text[];
-extern char minerals_text[];
+extern char grain_text[];         /* Used by attack_resources */
+extern char oil_text[];           /* Used by attack_resources */
+extern char minerals_text[];      /* Used by attack_resources */
 
+/* Apply a missile hit to its target. */
 void far _loadds missile_impact(int item,int owner,int sx,int sy,int row,int column)
 {
-    int distance, channel, x, y;
+    int distance, channel, x, y;  /* Result from zone_distance, Channel */
     Session far *p;
     x=sy*30+column;
     y=map_size*15-(sx*15+row);
@@ -420,9 +440,10 @@ void far _loadds missile_impact(int item,int owner,int sx,int sy,int row,int col
     }
 }
 
+/* Apply the nuclear blast to the target area. */
 void far _loadds nuclear_impact(int item,int owner,int sx,int sy,int row,int column)
 {
-    int distance, channel, x, y;
+    int distance, channel, x, y;  /* Result from zone_distance, Channel */
     Session far *p;
     x=sy*30+column;
     y=map_size*15-(sx*15+row);
@@ -449,9 +470,10 @@ void far _loadds nuclear_impact(int item,int owner,int sx,int sy,int row,int col
     devastate_zone(sx,sy,row,column);
 }
 
+/* Destroy the buildings and forces in a zone. */
 void far _loadds devastate_zone(int sx,int sy,int row,int column)
 {
-    Province sector;
+    Province sector;              /* Sector */
     setbtv(province_db);
     sector.row=sx; sector.col=sy;
     if(obtbtv(&sector,&sector,0,5)) {
@@ -472,9 +494,10 @@ void far _loadds devastate_zone(int sx,int sy,int row,int column)
         fprintf(daily_log,nuclear_blast_log,sx,sy,sector.name);
     }
 }
+/* Launch antiradar. */
 void far _loadds launch_antiradar(void)
 {
-    int slot, channel;
+    int slot, channel;            /* Slot, Channel */
     Session far *p;
     slot=0;
     for(channel=0,p=sessions;channel<nterms+mechanoid_count;++channel,++p) {
@@ -501,9 +524,10 @@ void far _loadds launch_antiradar(void)
     }
     send_to_channel(usrnum);
 }
+/* Attack resources. */
 void far _loadds attack_resources(void)
 {
-    int chance, kind;
+    int chance, kind;             /* Chance, Result from rand */
     setbtv(province_db);
     attack_key[0]=current_session->tank->prov_row;
     attack_key[1]=current_session->tank->prov_col;
@@ -531,9 +555,10 @@ void far _loadds attack_resources(void)
     } else prfmsg(ATKNTNOW);
     send_to_channel(usrnum);
 }
+/* Attack troops. */
 void far _loadds attack_troops(void)
 {
-    long damage;
+    long damage;                  /* Base damage per hit */
     setbtv(province_db);
     attack_key[0]=current_session->tank->prov_row;
     attack_key[1]=current_session->tank->prov_col;

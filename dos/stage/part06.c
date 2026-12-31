@@ -1,19 +1,21 @@
+/* part06.c - DOS Cybertank routines from cmd_velocity through cmd_survey. */
+
 #include <stddef.h>
 #include "gcomm.h"
 #include "majorbbs.h"
 #include "cybtank.h"
 /* Cybertank part06: recovered structured C, original NE addresses below. */
 
-extern int far neutral_zone_col;
+extern int far neutral_zone_col;  /* Neutral zone col */
 
-extern int far neutral_zone_row;
+extern int far neutral_zone_row;  /* Neutral zone row */
 
-extern int far neutral_zone_enabled;
+extern int far neutral_zone_enabled; /* Neutral zone enabled */
 
  /* 0009:06ab, stride 0xd9 */
-extern int far nterms;
+extern int far nterms;            /* Number of terminal slots */
  /* MAJORBBS ordinal 437 */
-extern int far usrnum;
+extern int far usrnum;            /* Current BBS channel number */
  /* MAJORBBS ordinal 628 */
  /* MAJORBBS ordinal 463 */
  /* MAJORBBS ordinal 113 */
@@ -37,166 +39,166 @@ extern int far usrnum;
  /* NE 0018:0000 */
  /* NE 0019:0000 */
 
-extern int far margc;
+extern int far margc;             /* Number of parsed command arguments */
 
-extern char far *far margv[];
+extern char far *far margv[]; /* Command arguments supplied by the host */
 
-extern unsigned char far _ctype[];
+extern unsigned char far _ctype[]; /* Ctype */
 
 #include <ctype.h>
 #include "../INFCTMSG.H"
 
-extern Session far *far current_session;
+extern Session far *far current_session; /* Active channel state */
 
-extern ChassisType far chassis_types[5];
+extern ChassisType far chassis_types[5]; /* Chassis types */
 
-extern Session far *far other_session;
+extern Session far *far other_session; /* Target channel state */
 
-extern Session far *far sessions;
+extern Session far *far sessions; /* Session table indexed by channel */
 
-extern FireControlType far fire_control_types[5];
+extern FireControlType far fire_control_types[5]; /* Fire control types */
 
-extern Terrain far terrain_types[7];
+extern Terrain far terrain_types[7]; /* Terrain symbols and combat modifiers */
 
-extern int far mechanoid_count;
+extern int far mechanoid_count;   /* Mechanoid count */
 
-extern int far color_maps;
+extern int far color_maps;        /* Color maps label */
 
-extern struct btvblk far *far province_db;
+extern struct btvblk far *far province_db; /* Btrieve handle for map provinces */
 
-extern int province_key[2];
+extern int province_key[2];       /* Province key */
 
-extern unsigned char map_cells[450];
+extern unsigned char map_cells[450]; /* Map cells */
 
-extern ArmorType far armor_types[7];
+extern ArmorType far armor_types[7]; /* Armor types */
 
-extern HullType far hull_types[6];
+extern HullType far hull_types[6]; /* Hull types */
 
-extern TankModel far tank_models[14];
+extern TankModel far tank_models[14]; /* Tank models */
 
-extern WeaponType far weapon_types[16];
+extern WeaponType far weapon_types[16]; /* Weapon types */
 
-extern SystemType far system_types[5];
+extern SystemType far system_types[5]; /* System types */
 
-extern int far othusn;
+extern int far othusn;            /* Other user's channel number */
 
-extern struct usracc far *far usaptr;
+extern struct usracc far *far usaptr; /* Current caller's account record */
 
-extern char far scratch_text[80];
+extern char far scratch_text[80]; /* Shared by attack_troops and destroy_tank */
 
-extern char far scratch_text2[80];
+extern char far scratch_text2[80]; /* Scratch text2 */
 
-extern int far map_size;
+extern int far map_size;          /* Map size */
 
-extern int far minerals_per_nuke;
+extern int far minerals_per_nuke; /* Minerals per nuke */
 
-extern float hundred_percent;
+extern float hundred_percent;     /* Hundred percent */
 
-extern double percent_fraction;
+extern double percent_fraction;   /* Percent fraction */
 
-extern char word_n[];
+extern char word_n[];             /* Word n */
 
-extern char turning_north[];
+extern char turning_north[];      /* Turning north */
 
-extern char word_s[];
+extern char word_s[];             /* Word s */
 
-extern char turning_south[];
+extern char turning_south[];      /* Turning south */
 
-extern char word_e[];
+extern char word_e[];             /* Word e */
 
-extern char turning_east[];
+extern char turning_east[];       /* Turning east */
 
-extern char word_w[];
+extern char word_w[];             /* Word w */
 
-extern char turning_west[];
+extern char turning_west[];       /* Turning west */
 
-extern char word_ne[];
+extern char word_ne[];            /* Word ne */
 
-extern char turning_northeast[];
+extern char turning_northeast[];  /* Turning northeast */
 
-extern char word_nw[];
+extern char word_nw[];            /* Word nw */
 
-extern char turning_northwest[];
+extern char turning_northwest[];  /* Turning northwest */
 
-extern char word_se[];
+extern char word_se[];            /* Word se */
 
-extern char turning_southeast[];
+extern char turning_southeast[];  /* Turning southeast */
 
-extern char word_sw[];
+extern char word_sw[];            /* Word sw */
 
-extern char turning_southwest[];
+extern char turning_southwest[];  /* Turning southwest */
 
-extern char rating_poor[];
+extern char rating_poor[];        /* Display label for poor rating */
 
-extern char rating_adequate[];
+extern char rating_adequate[];    /* Display label for adequate rating */
 
-extern char rating_good[];
+extern char rating_good[];        /* Display label for good rating */
 
-extern char rating_superior[];
+extern char rating_superior[];    /* Display label for superior rating */
 
-extern char rating_unknown[];
+extern char rating_unknown[];     /* Display label for unknown rating */
 
-extern char quantity_barren[];
+extern char quantity_barren[];    /* Quantity barren */
 
-extern char quantity_insignificant[];
+extern char quantity_insignificant[]; /* Quantity insignificant */
 
-extern char quantity_sparse[];
+extern char quantity_sparse[];    /* Quantity sparse */
 
-extern char quantity_light[];
+extern char quantity_light[];     /* Quantity light */
 
-extern char quantity_moderate[];
+extern char quantity_moderate[];  /* Quantity moderate */
 
-extern char quantity_heavy[];
+extern char quantity_heavy[];     /* Quantity heavy */
 
-extern char quantity_vast[];
+extern char quantity_vast[];      /* Quantity vast */
 
-extern char quantity_immense[];
+extern char quantity_immense[];   /* Quantity immense */
 
-extern char quantity_apocalyptic[];
+extern char quantity_apocalyptic[]; /* Quantity apocalyptic */
 
-extern char topic_troops[];
+extern char topic_troops[];       /* Help topic for troops */
 
-extern char map_left_border[];
+extern char map_left_border[];    /* Map left border */
 
-extern char map_water[];
+extern char map_water[];          /* Map water */
 
-extern char char_format[];
+extern char char_format[];        /* Character format */
 
-extern char white_char_format[];
+extern char white_char_format[];  /* White character format */
 
-extern char map_right_border[];
+extern char map_right_border[];   /* Map right border */
 
-extern char word_resources[];
+extern char word_resources[];     /* Word resources */
 
-extern char word_zone[];
+extern char word_zone[];          /* Word zone */
 
-extern char target_zone_format[];
+extern char target_zone_format[]; /* Target zone format */
 
-extern char zone_format[];
+extern char zone_format[];        /* Zone format */
 
-extern char bearing_format[];
+extern char bearing_format[];     /* Bearing format */
 
-extern char unknown_model_text[];
+extern char unknown_model_text[]; /* Shared by cmd_scan and cmd_display */
 
-extern char scan_right_border[];
+extern char scan_right_border[];  /* Scan right border */
 
-extern char no_target_text[];
+extern char no_target_text[];     /* Used by cmd_fire_control_report */
 
-extern char no_cover_text[];
+extern char no_cover_text[];      /* Used by cmd_fire_control_report */
 
-extern char antimissile_format[];
+extern char antimissile_format[]; /* Antimissile format */
 
-extern char troops_format[];
+extern char troops_format[];      /* Troops format */
 
-extern char no_owner_text[];
+extern char no_owner_text[];      /* Used by cmd_survey */
 
-extern char fortified_text[];
+extern char fortified_text[];     /* Used by cmd_survey */
 
-extern char open_field_text[];
+extern char open_field_text[];    /* Used by cmd_survey */
 
-extern char strategic_text[];
+extern char strategic_text[];     /* Used by cmd_survey */
 
-extern char normal_attack_text[];
+extern char normal_attack_text[]; /* Used by cmd_survey */
 
 /* String declarations above refer to original DGROUP storage (NE segment 14).
  * Define CT06_ONLY to the function ID in build/part06/function_ids.json for
@@ -208,9 +210,10 @@ extern char normal_attack_text[];
 
 /* 0007:1459: set speed after validating the numeric command argument. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 1
+/* Handle the VELOCITY command. */
 void far _loadds cmd_velocity(void)
 {
-    int speed;
+    int speed;                    /* Shared by create_mechanoid and damage_component */
     if (margc != 2 || isalpha((unsigned char)*margv[1]) || (speed = atol(margv[1])) < 0)
         prfmsg(HELPVELO);
     else if (current_session->tank->chassis_damage > 0)
@@ -229,6 +232,7 @@ void far _loadds cmd_velocity(void)
 
 /* 0007:15ce: named compass headings. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 2
+/* Handle the HEADING command. */
 void far _loadds cmd_heading(void)
 {
     if (current_session->tank->chassis_damage > 0)
@@ -264,6 +268,7 @@ void far _loadds cmd_heading(void)
 
 /* 0007:1809: set the destination coordinates. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 3
+/* Handle the JUMP command. */
 void far _loadds cmd_jump(void)
 {
     if (margc != 3 || isalpha((unsigned char)*margv[1]) || isalpha((unsigned char)*margv[2]))
@@ -279,9 +284,10 @@ void far _loadds cmd_jump(void)
 
 /* 0007:2340: four-level equipment rating (followed by its switch table). */
 #if !defined(CT06_ONLY) || CT06_ONLY == 4
+/* Choose the description for a rating. */
 char far * far _loadds rating_text(int value)
 {
-    char far *description;
+    char far *description;        /* Description */
     switch (value) {
     case 0: description = rating_poor; break;
     case 1: description = rating_adequate; break;
@@ -295,9 +301,10 @@ char far * far _loadds rating_text(int value)
 
 /* 0007:239a: percentage condition. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 5
+/* Choose the description for a percentage. */
 char far * far _loadds percent_text(int value)
 {
-    char far *description;
+    char far *description;        /* Description */
     if (value < 26) description = rating_poor;
     else if (value < 51) description = rating_adequate;
     else if (value < 76) description = rating_good;
@@ -308,9 +315,10 @@ char far * far _loadds percent_text(int value)
 
 /* 0007:23e5: experience description, using signed long thresholds. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 6
+/* Choose the description for a quantity. */
 char far * far _loadds quantity_text(long value)
 {
-    char far *description;
+    char far *description;        /* Description */
     if (value == 0L) description = quantity_barren;
     else if (value < 1000L) description = quantity_insignificant;
     else if (value < 10000L) description = quantity_sparse;
@@ -326,9 +334,10 @@ char far * far _loadds quantity_text(long value)
 
 /* 0007:278e: queue a relative turn. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 7
+/* Aim the weapons along a bearing. */
 void far _loadds target_bearing(void)
 {
-    int turn;
+    int turn;                     /* Result from atol */
     if ((turn = atol(margv[1])) < -180 || turn > 180)
         prfmsg(TARGIDIR);
     else {
@@ -344,6 +353,7 @@ void far _loadds target_bearing(void)
 #if !defined(CT06_ONLY) || CT06_ONLY == 8
 /* Keep expression reuse enabled for this routine. */
 #pragma option -O2 -Os -Z-
+/* Handle the TARGET command. */
 void far _loadds cmd_target(void)
 {
     if (margc == 1) {
@@ -375,9 +385,10 @@ void far _loadds cmd_target(void)
 
 /* 0007:261d: select another player as a weapon target. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 9
+/* Select another tank as the weapon target. */
 void far _loadds target_tank(void)
 {
-    int distance;
+    int distance;                 /* Result from tank_distance */
     find_session_by_letter(margv[1]);
     if (othusn == -1)
         prfmsg(NOTHERE);
@@ -404,11 +415,12 @@ void far _loadds target_tank(void)
 /* 0007:18cc: construct and print the local tactical map. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 10
 #pragma option -Og
+/* Handle the MAP command. */
 void far _loadds cmd_map(void)
 {
-    int column, row, i;
-    int previous, old, terrain;
-    Session far *player;
+    int column, row, i;           /* Column, Vertical map coordinate */
+    int previous, old, terrain;   /* Previous, Old, Terrain */
+    Session far *player;          /* Player */
     setbtv(province_db);
     province_key[0] = current_session->tank->prov_row;
     province_key[1] = current_session->tank->prov_col;
@@ -487,9 +499,10 @@ void far _loadds cmd_map(void)
 
 /* 0007:3033: describe population detected at the current map location. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 11
+/* Describe defenders. */
 void far _loadds describe_defenders(void)
 {
-    long population;
+    long population;              /* Population */
     if (current_session->province->buildings[current_session->tank->zone_row * 30 + current_session->tank->zone_col] & 1)
         population = current_session->province->troops;
     else
@@ -518,11 +531,12 @@ void far _loadds describe_defenders(void)
 
 /* 0007:3784: list bearings and distances of active players. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 12
+/* Handle the LONG RANGE SCAN command. */
 void far _loadds cmd_long_range_scan(void)
 {
     int i;
-    Session far *player;
-    int distance, bearing;
+    Session far *player;          /* Player */
+    int distance, bearing;        /* Result from tank_distance, Result from tank_bearing */
     if (current_session->tank->fire_control_damage > 0)
         prfmsg(FIREDAMG, fire_control_types[current_session->tank->fire_control].name);
     else {
@@ -540,9 +554,10 @@ void far _loadds cmd_long_range_scan(void)
 
 /* 0007:38ae: validate the requested number of scans. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 13
+/* Handle the SHORT RANGE SCAN command. */
 void far _loadds cmd_short_range_scan(void)
 {
-    int count;
+    int count;                    /* Result from atol */
     if (margc > 1) {
         if (margc != 2 || !isdigit((unsigned char)*margv[1])) {
             prfmsg(HELPSRS);
@@ -567,9 +582,10 @@ void far _loadds cmd_short_range_scan(void)
 
 /* 0007:31fb: report another player's aiming direction. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 14
+/* Handle the SIGHT command. */
 void far _loadds cmd_sight(void)
 {
-    int bearing, distance;
+    int bearing, distance;        /* Result from tank_bearing, Result from tank_distance */
     if (margc != 2 || !isalpha((unsigned char)*margv[1])) {
         prfmsg(HELPSIGH);
         send_to_channel(usrnum);
@@ -601,6 +617,7 @@ void far _loadds cmd_sight(void)
 /* 0007:27ff: set an explicitly addressed destination for a weapon. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 15
 #pragma option -Og
+/* Aim the weapons at a zone. */
 void far _loadds target_zone(void)
 {
     if (margc != 6) {
@@ -639,6 +656,7 @@ void far _loadds target_zone(void)
 
 /* 0007:2a83: change the population policy at a controlled location. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 16
+/* Select the province troops as the weapon target. */
 void far _loadds target_troops(void)
 {
     if (!strncmp(current_session->province->owner, usaptr->userid, 30)) {
@@ -673,6 +691,7 @@ void far _loadds target_troops(void)
 
 /* 0007:2d69: change the population policy at a controlled location. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 17
+/* Select province resources as the weapon target. */
 void far _loadds target_resources(void)
 {
     if (!strncmp(current_session->province->owner, usaptr->userid, 30)) {
@@ -706,13 +725,14 @@ void far _loadds target_resources(void)
 
 /* 0007:399c: produce a scaled radar display. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 18
+/* Draw short range scan. */
 void far _loadds draw_short_range_scan(int scale)
 {
-    int row, column, i;
-    Session far *player;
-    int width, delta_x, x_step, origin_x;
-    int height, delta_y, y_step, origin_y;
-    unsigned char cells[450];
+    int row, column, i;           /* Vertical map coordinate, Column */
+    Session far *player;          /* Player */
+    int width, delta_x, x_step, origin_x; /* Horizontal extent, Delta x, X step, Origin x */
+    int height, delta_y, y_step, origin_y; /* Vertical extent, Delta y, Y step, Origin y */
+    unsigned char cells[450];     /* Cells */
     row = 0;
     do {
         column = 0;
@@ -758,6 +778,7 @@ void far _loadds draw_short_range_scan(int scale)
 #if !defined(CT06_ONLY) || CT06_ONLY == 19
 /* Keep expression reuse enabled for this routine. */
 #pragma option -O2 -Os -Z-
+/* Handle the DISPLAY command. */
 void far _loadds cmd_display(void)
 {
     int i;
@@ -789,9 +810,10 @@ void far _loadds cmd_display(void)
 #if !defined(CT06_ONLY) || CT06_ONLY == 20
 /* Keep expression reuse enabled for this routine. */
 #pragma option -O2 -Os -Z-
+/* Handle the FIRE CONTROL REPORT command. */
 void far _loadds cmd_fire_control_report(void)
 {
-    int i, terrain;
+    int i, terrain;               /* Terrain */
     setmem(scratch_text, 80, 0);
     if (current_session->target_type == 1) {
         sprintf(scratch_text, no_target_text);
@@ -834,9 +856,10 @@ void far _loadds cmd_fire_control_report(void)
 #if !defined(CT06_ONLY) || CT06_ONLY == 21
 /* Keep expression reuse enabled for this routine. */
 #pragma option -O2 -Os -Z-
+/* Handle the DAMAGE REPORT command. */
 void far _loadds cmd_damage_report(void)
 {
-    int i, damage;
+    int i, damage;                /* Base damage per hit */
     prfmsg(DCRHEAD);
     prfmsg(DCRHEAD2);
     i = 0;
@@ -880,9 +903,10 @@ void far _loadds cmd_damage_report(void)
 
 /* 0007:33bb: inspect a visible player's vehicle. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 22
+/* Handle the SCAN command. */
 void far _loadds cmd_scan(void)
 {
-    int distance, bearing, damage;
+    int distance, bearing, damage; /* Distance, Bearing, Base damage per hit */
     if (margc != 2 || !isalpha((unsigned char)*margv[1])) {
         prfmsg(HELPSCAN); send_to_channel(usrnum); return;
     }
@@ -924,10 +948,11 @@ void far _loadds cmd_scan(void)
 #endif
 /* 0007:1c74: show detailed or public information for a map location. */
 #if !defined(CT06_ONLY) || CT06_ONLY == 23
+/* Handle the SURVEY command. */
 void far _loadds cmd_survey(void)
 {
-    int relation, percentage;
-    long friendly, other;
+    int relation, percentage;     /* Result from strncmp, Percentage */
+    long friendly, other;         /* Friendly, Other */
     setbtv(province_db);
     province_key[0] = current_session->tank->prov_row;
     province_key[1] = current_session->tank->prov_col;

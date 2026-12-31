@@ -8,15 +8,15 @@
 #include "cybtank.h"
 
 
-/* 0000 */ int mechanoid_headings[8] = {0, 45, 90, 135, 180, 225, 270, 315};
-/* 0010 */ int ground_fire_count = 0;
-/* 0012 */ char incoming_error[] = 
+/* 0000 */ int mechanoid_headings[8] = {0, 45, 90, 135, 180, 225, 270, 315}; /* Mechanoid headings */
+/* 0010 */ int ground_fire_count = 0; /* Ground fire count */
+/* 0012 */ char incoming_error[] =  /* Incoming error */
     "\r\r\r\r\rYOU FOUND THE OTHER BUG!\rCAPTURE THIS SCREEN AND SEND IT TO S"
     "YSOP!\r\r";
-/* 005c */ char missile_error_format[] = "wpnidx=%d usrnum=%d\r\r";
-/* 0072 */ char outgoing_error[] = 
+/* 005c */ char missile_error_format[] = "wpnidx=%d usrnum=%d\r\r"; /* Missile error format */
+/* 0072 */ char outgoing_error[] =  /* Outgoing error */
     "\r\r\r\r\rYOU FOUND THE BUG!\rCAPTURE THIS SCREEN AND SEND IT TO SYSOP!\r"
     "\r";
-/* 00b6 */ char hull_text[] = "hull";
-/* 00bb */ char no_session_error[] = "player null";
-/* 00c7 */ char saved_target_error[] = "hold targ = %d";
+/* 00b6 */ char hull_text[] = "hull"; /* Used by repair_tank */
+/* 00bb */ char no_session_error[] = "player null"; /* No session error */
+/* 00c7 */ char saved_target_error[] = "hold targ = %d"; /* Saved target error */

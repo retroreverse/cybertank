@@ -7,55 +7,55 @@
 #include "majorbbs.h"
 #include "cybtank.h"
 
-extern char hull_light[6];
-extern char hull_light_medium[13];
-extern char hull_heavy_medium[13];
-extern char hull_heavy[6];
-extern char hull_very_heavy[11];
-extern char hull_super_heavy[12];
-extern char chassis_wheels[7];
-extern char chassis_tracks[7];
-extern char chassis_legs[5];
-extern char chassis_air_cushion[12];
-extern char chassis_anti_gravity[13];
-extern char armor_standard[9];
-extern char armor_biphase_carbide[16];
-extern char armor_advanced_armor_sloping[23];
-extern char armor_reactive[9];
-extern char armor_reflec[7];
-extern char armor_ferro_fibrous[14];
-extern char armor_endo_steel[11];
-extern char fire_control_mark_i[7];
-extern char fire_control_mark_ii[8];
-extern char fire_control_mark_iii[9];
-extern char fire_control_artemis_v[10];
-extern char fire_control_hal_2000[9];
-extern char system_code_shi[4];
-extern char system_shield[7];
-extern char system_code_scr[4];
-extern char system_screen[7];
-extern char system_code_ams[4];
-extern char system_anti_missile_system[20];
-extern char system_code_ecm[4];
-extern char system_electronic_counter_meas[28];
-extern char system_code_holo[5];
-extern char system_hologram_generator[19];
-extern char model_explorer[9];
-extern char model_stealth_cruiser[16];
-extern char model_transport[10];
-extern char model_heavy_transport[16];
-extern char model_dueler[7];
-extern char model_omni_mech[10];
-extern char model_cybertank[10];
-extern char model_ogre[5];
-extern char model_seeker[7];
-extern char model_hunter_killer[14];
-extern char model_terminator[11];
-extern char model_brain[6];
-extern char model_destroyer[10];
-extern char model_overlord[9];
+extern char hull_light[6];        /* Hull light */
+extern char hull_light_medium[13]; /* Hull light medium */
+extern char hull_heavy_medium[13]; /* Hull heavy medium */
+extern char hull_heavy[6];        /* Hull heavy */
+extern char hull_very_heavy[11];  /* Hull very heavy */
+extern char hull_super_heavy[12]; /* Hull super heavy */
+extern char chassis_wheels[7];    /* Chassis wheels */
+extern char chassis_tracks[7];    /* Chassis tracks */
+extern char chassis_legs[5];      /* Chassis legs */
+extern char chassis_air_cushion[12]; /* Chassis air cushion */
+extern char chassis_anti_gravity[13]; /* Chassis anti gravity */
+extern char armor_standard[9];    /* Armor standard */
+extern char armor_biphase_carbide[16]; /* Armor biphase carbide */
+extern char armor_advanced_armor_sloping[23]; /* Armor advanced armor sloping */
+extern char armor_reactive[9];    /* Armor reactive */
+extern char armor_reflec[7];      /* Armor reflec */
+extern char armor_ferro_fibrous[14]; /* Armor ferro fibrous */
+extern char armor_endo_steel[11]; /* Armor endo steel */
+extern char fire_control_mark_i[7]; /* Fire control mark i */
+extern char fire_control_mark_ii[8]; /* Fire control mark ii */
+extern char fire_control_mark_iii[9]; /* Fire control mark iii */
+extern char fire_control_artemis_v[10]; /* Fire control artemis v */
+extern char fire_control_hal_2000[9]; /* Fire control hal 2000 */
+extern char system_code_shi[4];   /* System code shi */
+extern char system_shield[7];     /* System shield */
+extern char system_code_scr[4];   /* System code screen */
+extern char system_screen[7];     /* System screen */
+extern char system_code_ams[4];   /* System code ams */
+extern char system_anti_missile_system[20]; /* System anti missile system */
+extern char system_code_ecm[4];   /* System code ecm */
+extern char system_electronic_counter_meas[28]; /* System electronic counter meas */
+extern char system_code_holo[5];  /* System code holo */
+extern char system_hologram_generator[19]; /* System hologram generator */
+extern char model_explorer[9];    /* Model explorer */
+extern char model_stealth_cruiser[16]; /* Model stealth cruiser */
+extern char model_transport[10];  /* Model transport */
+extern char model_heavy_transport[16]; /* Model heavy transport */
+extern char model_dueler[7];      /* Model dueler */
+extern char model_omni_mech[10];  /* Model omni mech */
+extern char model_cybertank[10];  /* Model cybertank */
+extern char model_ogre[5];        /* Model ogre */
+extern char model_seeker[7];      /* Model seeker */
+extern char model_hunter_killer[14]; /* Model hunter killer */
+extern char model_terminator[11]; /* Model terminator */
+extern char model_brain[6];       /* Model brain */
+extern char model_destroyer[10];  /* Model destroyer */
+extern char model_overlord[9];    /* Model overlord */
 
-/* 0000 */ HullType hull_types[6] = {
+/* 0000 */ HullType hull_types[6] = { /* Hull types */
     {hull_light, 2, 4, 0, 0, 60, 1, 10000},
     {hull_light_medium, 2, 5, 0, 0, 75, 1, 15000},
     {hull_heavy_medium, 3, 10, 1, 0, 80, 1, 25000},
@@ -63,14 +63,14 @@ extern char model_overlord[9];
     {hull_very_heavy, 5, 10, 3, 0, 150, 1, 100000L},
     {hull_super_heavy, 5, 10, 3, 0, 250, 2, 150000L}
 };
-/* 0078 */ ChassisType chassis_types[5] = {
+/* 0078 */ ChassisType chassis_types[5] = { /* Chassis types */
     {chassis_wheels, 2, 2, 5000},
     {chassis_tracks, 3, 2, 10000},
     {chassis_legs, 4, 1, 25000},
     {chassis_air_cushion, 5, 4, 75000L},
     {chassis_anti_gravity, 6, 5, 1000000L}
 };
-/* 00b4 */ ArmorType armor_types[7] = {
+/* 00b4 */ ArmorType armor_types[7] = { /* Armor types */
     {armor_standard, 2, 0, 0},
     {armor_biphase_carbide, 2, 0, 10000},
     {armor_advanced_armor_sloping, 2, 0, 15000},
@@ -79,21 +79,21 @@ extern char model_overlord[9];
     {armor_ferro_fibrous, 2, 8, 55000L},
     {armor_endo_steel, 7, 4, 95000L}
 };
-/* 0108 */ FireControlType fire_control_types[5] = {
+/* 0108 */ FireControlType fire_control_types[5] = { /* Fire control types */
     {fire_control_mark_i, 50, 15, 30, 75, 0},
     {fire_control_mark_ii, 70, 30, 60, 80, 15000},
     {fire_control_mark_iii, 90, 60, 120, 90, 30000},
     {fire_control_artemis_v, 95, 100, 300, 90, 100000L},
     {fire_control_hal_2000, 100, 1000, 1000, 100, 1000000L}
 };
-/* 0158 */ SystemType system_types[5] = {
+/* 0158 */ SystemType system_types[5] = { /* System types */
     {system_code_shi, system_shield, 0, 0, 0, 10000},
     {system_code_scr, system_screen, 0, 0, 0, 50000L},
     {system_code_ams, system_anti_missile_system, 0, 500, 0, 75000L},
     {system_code_ecm, system_electronic_counter_meas, 0, 0, 0, 45000L},
     {system_code_holo, system_hologram_generator, 25, 10, 0, 95000L}
 };
-/* 01b2 */ TankModel tank_models[14] = {
+/* 01b2 */ TankModel tank_models[14] = { /* Tank models */
     {model_explorer, 1, 2, 0, 1, {3, -1, -1, -1, -1, -1, -1, -1, -1, -1}, {0, 3, -1, -1, -1, -1, -1, -1, -1, -1}, 0, 0, 75},
     {model_stealth_cruiser, 0, 3, 0, 0, {0, 1, -1, -1, -1, -1, -1, -1, -1, -1}, {0, 3, -1, -1, -1, -1, -1, -1, -1, -1}, 150000L, 0, 50},
     {model_transport, 4, 0, 0, 2, {0, -1, -1, -1, -1, -1, -1, -1, -1, -1}, {0, 3, -1, -1, -1, -1, -1, -1, -1, -1}, 185000L, 0, 10},
@@ -109,68 +109,68 @@ extern char model_overlord[9];
     {model_destroyer, 4, 3, 4, 4, {7, 7, 7, 7, 7, 7, 7, 7, 7, 7}, {1, 2, 3, -1, -1, -1, -1, -1, -1, -1}, 150000L, 84, 500},
     {model_overlord, 5, 4, 4, 6, {2, 10, 7, 6, 14, 5, 5, 12, 12, 14}, {1, 2, 3, -1, -1, -1, -1, -1, -1, -1}, 1000000L, 101, 1000}
 };
-/* 04fa */ char hull_light[] = "light";
-/* 0500 */ char hull_light_medium[] = "light medium";
-/* 050d */ char hull_heavy_medium[] = "heavy medium";
-/* 051a */ char hull_heavy[] = "heavy";
-/* 0520 */ char hull_very_heavy[] = "very heavy";
-/* 052b */ char hull_super_heavy[] = "super heavy";
-/* 0537 */ char chassis_wheels[] = "wheels";
-/* 053e */ char chassis_tracks[] = "tracks";
-/* 0545 */ char chassis_legs[] = "legs";
-/* 054a */ char chassis_air_cushion[] = "air cushion";
-/* 0556 */ char chassis_anti_gravity[] = "anti-gravity";
-/* 0563 */ char armor_standard[] = "standard";
-/* 056c */ char armor_biphase_carbide[] = "biphase carbide";
-/* 057c */ char armor_advanced_armor_sloping[] = "advanced armor sloping";
-/* 0593 */ char armor_reactive[] = "reactive";
-/* 059c */ char armor_reflec[] = "reflec";
-/* 05a3 */ char armor_ferro_fibrous[] = "ferro-fibrous";
-/* 05b1 */ char armor_endo_steel[] = "endo-steel";
-/* 05bc */ char fire_control_mark_i[] = "Mark I";
-/* 05c3 */ char fire_control_mark_ii[] = "Mark II";
-/* 05cb */ char fire_control_mark_iii[] = "Mark III";
-/* 05d4 */ char fire_control_artemis_v[] = "Artemis V";
-/* 05de */ char fire_control_hal_2000[] = "HAL 2000";
-/* 05e7 */ char system_code_shi[] = "SHI";
-/* 05eb */ char system_shield[] = "Shield";
-/* 05f2 */ char system_code_scr[] = "SCR";
-/* 05f6 */ char system_screen[] = "Screen";
-/* 05fd */ char system_code_ams[] = "AMS";
-/* 0601 */ char system_anti_missile_system[] = "Anti-missile system";
-/* 0615 */ char system_code_ecm[] = "ECM";
-/* 0619 */ char system_electronic_counter_meas[] = "Electronic Counter Measures";
-/* 0635 */ char system_code_holo[] = "HOLO";
-/* 063a */ char system_hologram_generator[] = "Hologram Generator";
-/* 064d */ char model_explorer[] = "Explorer";
-/* 0656 */ char model_stealth_cruiser[] = "Stealth Cruiser";
-/* 0666 */ char model_transport[] = "Transport";
-/* 0670 */ char model_heavy_transport[] = "Heavy Transport";
-/* 0680 */ char model_dueler[] = "Dueler";
-/* 0687 */ char model_omni_mech[] = "Omni-Mech";
-/* 0691 */ char model_cybertank[] = "Cybertank";
-/* 069b */ char model_ogre[] = "Ogre";
-/* 06a0 */ char model_seeker[] = "SEEKER";
-/* 06a7 */ char model_hunter_killer[] = "HUNTER KILLER";
-/* 06b5 */ char model_terminator[] = "TERMINATOR";
-/* 06c0 */ char model_brain[] = "BRAIN";
-/* 06c6 */ char model_destroyer[] = "DESTROYER";
-/* 06d0 */ char model_overlord[] = "OVERLORD";
-/* 06d9 */ char shop_state_error[] = "INFCT substate error\n";
-/* 06ef */ char question_mark[] = "?";
-/* 06f1 */ char help_word[] = "HELP";
-/* 06f6 */ char hidden_model_text[33] = "eeeewwwwwwwwww! Aren't we sneaky!";
-/* 0717 */ char banks_line_end[] = "\r";
-/* 0719 */ char hull_error[] = "CYBERTANK. Install hull index %d too big";
-/* 0742 */ char armor_error[] = "CYBERTANK. Install armor index %d too big";
-/* 076c */ char chassis_error[] = "CYBERTANK. Install chassis index %d too big";
-/* 0798 */ char weapon_error[] = "MEGAWAR. Install weapon index %d too big";
-/* 07c1 */ char bank_format[] = "(%2d) ";
-/* 07c8 */ char empty_bank_text[] = "(empty) ";
-/* 07d1 */ char system_format[] = "  %4s : %s\r";
-/* 07dd */ char system_error[] = "CYBERTANK. Install defsys index %d too big";
-/* 0808 */ char system_installed_format[] = "\r%s installed.\r\r";
-/* 0819 */ char fire_control_error[] = "CYBERTANK. Install firecontrol index %d too big";
-/* 0849 */ char mechanoid_userid[] = "MECHANOID";
-/* 0853 */ char letter_open[] = " (";
-/* 0856 */ char letter_close[] = ")";
+/* 04fa */ char hull_light[] = "light"; /* Hull light */
+/* 0500 */ char hull_light_medium[] = "light medium"; /* Hull light medium */
+/* 050d */ char hull_heavy_medium[] = "heavy medium"; /* Hull heavy medium */
+/* 051a */ char hull_heavy[] = "heavy"; /* Hull heavy */
+/* 0520 */ char hull_very_heavy[] = "very heavy"; /* Hull very heavy */
+/* 052b */ char hull_super_heavy[] = "super heavy"; /* Hull super heavy */
+/* 0537 */ char chassis_wheels[] = "wheels"; /* Chassis wheels */
+/* 053e */ char chassis_tracks[] = "tracks"; /* Chassis tracks */
+/* 0545 */ char chassis_legs[] = "legs"; /* Chassis legs */
+/* 054a */ char chassis_air_cushion[] = "air cushion"; /* Chassis air cushion */
+/* 0556 */ char chassis_anti_gravity[] = "anti-gravity"; /* Chassis anti gravity */
+/* 0563 */ char armor_standard[] = "standard"; /* Armor standard */
+/* 056c */ char armor_biphase_carbide[] = "biphase carbide"; /* Armor biphase carbide */
+/* 057c */ char armor_advanced_armor_sloping[] = "advanced armor sloping"; /* Armor advanced armor sloping */
+/* 0593 */ char armor_reactive[] = "reactive"; /* Armor reactive */
+/* 059c */ char armor_reflec[] = "reflec"; /* Armor reflec */
+/* 05a3 */ char armor_ferro_fibrous[] = "ferro-fibrous"; /* Armor ferro fibrous */
+/* 05b1 */ char armor_endo_steel[] = "endo-steel"; /* Armor endo steel */
+/* 05bc */ char fire_control_mark_i[] = "Mark I"; /* Fire control mark i */
+/* 05c3 */ char fire_control_mark_ii[] = "Mark II"; /* Fire control mark ii */
+/* 05cb */ char fire_control_mark_iii[] = "Mark III"; /* Fire control mark iii */
+/* 05d4 */ char fire_control_artemis_v[] = "Artemis V"; /* Fire control artemis v */
+/* 05de */ char fire_control_hal_2000[] = "HAL 2000"; /* Fire control hal 2000 */
+/* 05e7 */ char system_code_shi[] = "SHI"; /* System code shi */
+/* 05eb */ char system_shield[] = "Shield"; /* System shield */
+/* 05f2 */ char system_code_scr[] = "SCR"; /* System code screen */
+/* 05f6 */ char system_screen[] = "Screen"; /* System screen */
+/* 05fd */ char system_code_ams[] = "AMS"; /* System code ams */
+/* 0601 */ char system_anti_missile_system[] = "Anti-missile system"; /* System anti missile system */
+/* 0615 */ char system_code_ecm[] = "ECM"; /* System code ecm */
+/* 0619 */ char system_electronic_counter_meas[] = "Electronic Counter Measures"; /* System electronic counter meas */
+/* 0635 */ char system_code_holo[] = "HOLO"; /* System code holo */
+/* 063a */ char system_hologram_generator[] = "Hologram Generator"; /* System hologram generator */
+/* 064d */ char model_explorer[] = "Explorer"; /* Model explorer */
+/* 0656 */ char model_stealth_cruiser[] = "Stealth Cruiser"; /* Model stealth cruiser */
+/* 0666 */ char model_transport[] = "Transport"; /* Model transport */
+/* 0670 */ char model_heavy_transport[] = "Heavy Transport"; /* Model heavy transport */
+/* 0680 */ char model_dueler[] = "Dueler"; /* Model dueler */
+/* 0687 */ char model_omni_mech[] = "Omni-Mech"; /* Model omni mech */
+/* 0691 */ char model_cybertank[] = "Cybertank"; /* Model cybertank */
+/* 069b */ char model_ogre[] = "Ogre"; /* Model ogre */
+/* 06a0 */ char model_seeker[] = "SEEKER"; /* Model seeker */
+/* 06a7 */ char model_hunter_killer[] = "HUNTER KILLER"; /* Model hunter killer */
+/* 06b5 */ char model_terminator[] = "TERMINATOR"; /* Model terminator */
+/* 06c0 */ char model_brain[] = "BRAIN"; /* Model brain */
+/* 06c6 */ char model_destroyer[] = "DESTROYER"; /* Model destroyer */
+/* 06d0 */ char model_overlord[] = "OVERLORD"; /* Model overlord */
+/* 06d9 */ char shop_state_error[] = "INFCT substate error\n"; /* Shop state error */
+/* 06ef */ char question_mark[] = "?"; /* Question mark */
+/* 06f1 */ char help_word[] = "HELP"; /* Shared by shop_model and shop_hull */
+/* 06f6 */ char hidden_model_text[33] = "eeeewwwwwwwwww! Aren't we sneaky!"; /* Used by shop_model */
+/* 0717 */ char banks_line_end[] = "\r"; /* Banks line end */
+/* 0719 */ char hull_error[] = "CYBERTANK. Install hull index %d too big"; /* Hull error */
+/* 0742 */ char armor_error[] = "CYBERTANK. Install armor index %d too big"; /* Armor error */
+/* 076c */ char chassis_error[] = "CYBERTANK. Install chassis index %d too big"; /* Chassis error */
+/* 0798 */ char weapon_error[] = "MEGAWAR. Install weapon index %d too big"; /* Weapon error */
+/* 07c1 */ char bank_format[] = "(%2d) "; /* Bank format */
+/* 07c8 */ char empty_bank_text[] = "(empty) "; /* Used by show_weapon_banks */
+/* 07d1 */ char system_format[] = "  %4s : %s\r"; /* System format */
+/* 07dd */ char system_error[] = "CYBERTANK. Install defsys index %d too big"; /* System error */
+/* 0808 */ char system_installed_format[] = "\r%s installed.\r\r"; /* System installed format */
+/* 0819 */ char fire_control_error[] = "CYBERTANK. Install firecontrol index %d too big"; /* Fire control error */
+/* 0849 */ char mechanoid_userid[] = "MECHANOID"; /* Mechanoid userid */
+/* 0853 */ char letter_open[] = " ("; /* Letter open */
+/* 0856 */ char letter_close[] = ")"; /* Letter close */

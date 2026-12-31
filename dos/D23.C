@@ -7,32 +7,32 @@
 #include "majorbbs.h"
 #include "cybtank.h"
 
-extern char activation_name_0[6];
-extern char activation_text_0[12];
-extern char activation_name_1[6];
-extern char activation_text_1[10];
-extern char activation_name_2[7];
-extern char activation_text_2[11];
-extern char activation_name_3[6];
-extern char activation_text_3[12];
-extern char activation_name_4[6];
-extern char activation_text_4[9];
-extern char activation_name_5[6];
-extern char activation_text_5[12];
-extern char activation_name_6[6];
-extern char activation_text_6[17];
-extern char activation_name_7[6];
-extern char activation_text_7[10];
-extern char activation_name_8[6];
-extern char activation_text_8[11];
-extern char activation_name_9[6];
-extern char activation_text_9[12];
-extern char activation_name_10[6];
-extern char activation_text_10[22];
-extern char activation_name_11[6];
-extern char activation_text_11[16];
+extern char activation_name_0[6]; /* Activation name 0 */
+extern char activation_text_0[12]; /* Activation text 0 */
+extern char activation_name_1[6]; /* Activation name 1 */
+extern char activation_text_1[10]; /* Activation text 1 */
+extern char activation_name_2[7]; /* Activation name 2 */
+extern char activation_text_2[11]; /* Activation text 2 */
+extern char activation_name_3[6]; /* Activation name 3 */
+extern char activation_text_3[12]; /* Activation text 3 */
+extern char activation_name_4[6]; /* Activation name 4 */
+extern char activation_text_4[9]; /* Activation text 4 */
+extern char activation_name_5[6]; /* Activation name 5 */
+extern char activation_text_5[12]; /* Activation text 5 */
+extern char activation_name_6[6]; /* Activation name 6 */
+extern char activation_text_6[17]; /* Activation text 6 */
+extern char activation_name_7[6]; /* Activation name 7 */
+extern char activation_text_7[10]; /* Activation text 7 */
+extern char activation_name_8[6]; /* Activation name 8 */
+extern char activation_text_8[11]; /* Activation text 8 */
+extern char activation_name_9[6]; /* Activation name 9 */
+extern char activation_text_9[12]; /* Activation text 9 */
+extern char activation_name_10[6]; /* Activation name 10 */
+extern char activation_text_10[22]; /* Activation text 10 */
+extern char activation_name_11[6]; /* Activation name 11 */
+extern char activation_text_11[16]; /* Activation text 11 */
 
-/* 0000 */ ActivationRecord activation_records[12] = {
+/* 0000 */ ActivationRecord activation_records[12] = { /* Activation records */
     {activation_name_0, activation_text_0, {"E36984K9AI", "S9R4G1UA85", "475F7UA68P", "1A3D4G6H7J", "735H8D31S9", "7EI2C8B5TK", "8T6N3LJH42", "86TE35HU53", "8L9J8F4D1A", "AEI7O3U135"}},
     {activation_name_1, activation_text_1, {"A3GF5T7UJ2", "K7E53LG0X9", "H8L3K49YE7", "Z75P4I5Q2J", "9A0EN5P4I3", "3FB7J9U018", "19X0D738KA", "T592JU3H71", "84W3K69PA4", "I93R7J1AIU"}},
     {activation_name_2, activation_text_2, {"B4HG6R5VH1", "L8F64M3P21", "L7S294E587", "S63D682NGJ", "8A2LEG7DF3", "5HA62734E8", "2897G73MDA", "256PN73L81", "85TR729PA2", "KD357T2AC9"}},
@@ -46,30 +46,30 @@ extern char activation_text_11[16];
     {activation_name_10, activation_text_10, {"J73FTSN25G", "G525SRHF3K", "75A2RST247", "5KJ83R2685", "STN6932BC3", "MKL39DJ63S", "K8SK374532", "5R6924D32R", "8345ES5726", "4324G56YND"}},
     {activation_name_11, activation_text_11, {"G632T5N15G", "T542SR8F3K", "95R2KST347", "3KJ82R4685", "S4N56324C3", "T5L39DJ63S", "E87K424S31", "GR5964D23R", "7325EJ5426", "632YG36RND"}}
 };
-/* 0510 */ char decoded_activation[9] = {0};
-/* 0519 */ ActivationRecord *found_record = 0;
-/* 051d */ unsigned char blank_activation_record[108] = {0};
-/* 0589 */ char activation_name_0[] = "INFBB";
-/* 058f */ char activation_text_0[] = "Big Brother";
-/* 059b */ char activation_name_1[] = "INFCT";
-/* 05a1 */ char activation_text_1[] = "Cybertank";
-/* 05ab */ char activation_name_2[] = "INFDOC";
-/* 05b2 */ char activation_text_2[] = "The Doctor";
-/* 05bd */ char activation_name_3[] = "INFFS";
-/* 05c3 */ char activation_text_3[] = "Flower Shop";
-/* 05cf */ char activation_name_4[] = "INFIB";
-/* 05d5 */ char activation_text_4[] = "Infibase";
-/* 05de */ char activation_name_5[] = "INFRM";
-/* 05e4 */ char activation_text_5[] = "Ringmasters";
-/* 05f0 */ char activation_name_6[] = "INFUC";
-/* 05f6 */ char activation_text_6[] = "User Commissions";
-/* 0607 */ char activation_name_7[] = "INFWW";
-/* 060d */ char activation_text_7[] = "Who's Who";
-/* 0617 */ char activation_name_8[] = "JABFF";
-/* 061d */ char activation_text_8[] = "Food Fight";
-/* 0628 */ char activation_name_9[] = "JABGF";
-/* 062e */ char activation_text_9[] = "Gun Fighter";
-/* 063a */ char activation_name_10[] = "JABTT";
-/* 0640 */ char activation_text_10[] = "Teleconference Trivia";
-/* 0656 */ char activation_name_11[] = "UTSNM";
-/* 065c */ char activation_text_11[] = "Gas Nominations";
+/* 0510 */ char decoded_activation[9] = {0}; /* Decoded activation */
+/* 0519 */ ActivationRecord *found_record = 0; /* Found record */
+/* 051d */ unsigned char blank_activation_record[108] = {0}; /* Blank activation record */
+/* 0589 */ char activation_name_0[] = "INFBB"; /* Activation name 0 */
+/* 058f */ char activation_text_0[] = "Big Brother"; /* Activation text 0 */
+/* 059b */ char activation_name_1[] = "INFCT"; /* Activation name 1 */
+/* 05a1 */ char activation_text_1[] = "Cybertank"; /* Activation text 1 */
+/* 05ab */ char activation_name_2[] = "INFDOC"; /* Activation name 2 */
+/* 05b2 */ char activation_text_2[] = "The Doctor"; /* Activation text 2 */
+/* 05bd */ char activation_name_3[] = "INFFS"; /* Activation name 3 */
+/* 05c3 */ char activation_text_3[] = "Flower Shop"; /* Activation text 3 */
+/* 05cf */ char activation_name_4[] = "INFIB"; /* Activation name 4 */
+/* 05d5 */ char activation_text_4[] = "Infibase"; /* Activation text 4 */
+/* 05de */ char activation_name_5[] = "INFRM"; /* Activation name 5 */
+/* 05e4 */ char activation_text_5[] = "Ringmasters"; /* Activation text 5 */
+/* 05f0 */ char activation_name_6[] = "INFUC"; /* Activation name 6 */
+/* 05f6 */ char activation_text_6[] = "User Commissions"; /* Activation text 6 */
+/* 0607 */ char activation_name_7[] = "INFWW"; /* Activation name 7 */
+/* 060d */ char activation_text_7[] = "Who's Who"; /* Activation text 7 */
+/* 0617 */ char activation_name_8[] = "JABFF"; /* Activation name 8 */
+/* 061d */ char activation_text_8[] = "Food Fight"; /* Activation text 8 */
+/* 0628 */ char activation_name_9[] = "JABGF"; /* Activation name 9 */
+/* 062e */ char activation_text_9[] = "Gun Fighter"; /* Activation text 9 */
+/* 063a */ char activation_name_10[] = "JABTT"; /* Activation name 10 */
+/* 0640 */ char activation_text_10[] = "Teleconference Trivia"; /* Activation text 10 */
+/* 0656 */ char activation_name_11[] = "UTSNM"; /* Activation name 11 */
+/* 065c */ char activation_text_11[] = "Gas Nominations"; /* Activation text 11 */

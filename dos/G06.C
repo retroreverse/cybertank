@@ -31,47 +31,47 @@
 #undef usrptr
 
 /* variables of the BBS (MAJORBBS) */
-extern unsigned char far _ctype[];
-extern char far *far margv[];
-extern int far mmucrr;
-extern int far nterms;
-extern int far othusn;
-extern struct usracc far *far usaptr;
-extern struct sdk_user far *far user;
-extern int far usrnum;
-extern struct sdk_user far *far usrptr;
+extern unsigned char far _ctype[]; /* Ctype */
+extern char far *far margv[]; /* Command arguments supplied by the host */
+extern int far mmucrr;            /* Host menu context */
+extern int far nterms;            /* Number of terminal slots */
+extern int far othusn;            /* Other user's channel number */
+extern struct usracc far *far usaptr; /* Current caller's account record */
+extern struct sdk_user far *far user; /* Host user record */
+extern int far usrnum;            /* Current BBS channel number */
+extern struct sdk_user far *far usrptr; /* Current channel's session record */
 
 /* data segment 9 */
-extern Terrain far terrain_types[7];
-extern FILE *far infct_messages;
-extern int far antimissile_percent;
-extern int far allow_gang_up;
-extern int far min_kills_hunted;
-extern int far hunting_range;
-extern int far mechanoid_count;
-extern Session far *far other_session;
-extern Session far *far current_session;
-extern Session far *far sessions;
-extern int far map_size;
+extern Terrain far terrain_types[7]; /* Terrain symbols and combat modifiers */
+extern FILE *far infct_messages; /* Game message catalog */
+extern int far antimissile_percent; /* Antimissile percent */
+extern int far allow_gang_up;     /* Allow gang up */
+extern int far min_kills_hunted;  /* Minimum kills hunted */
+extern int far hunting_range;     /* Hunting range */
+extern int far mechanoid_count;   /* Mechanoid count */
+extern Session far *far other_session; /* Target channel state */
+extern Session far *far current_session; /* Active channel state */
+extern Session far *far sessions; /* Session table indexed by channel */
+extern int far map_size;          /* Map size */
 
 /* data segment 10 */
-extern WeaponType far weapon_types[16];
-extern int far weapon_type_count;
+extern WeaponType far weapon_types[16]; /* Weapon types */
+extern int far weapon_type_count; /* Weapon type count */
 
 /* data segment 11 */
-extern ChassisType far chassis_types[5];
-extern FireControlType far fire_control_types[5];
-extern SystemType far system_types[5];
+extern ChassisType far chassis_types[5]; /* Chassis types */
+extern FireControlType far fire_control_types[5]; /* Fire control types */
+extern SystemType far system_types[5]; /* System types */
 
 /* data segment 13 */
-extern int mechanoid_headings[8];
-extern int ground_fire_count;
-extern char incoming_error[];
-extern char missile_error_format[];
-extern char outgoing_error[];
-extern char hull_text[];
-extern char no_session_error[];
-extern char saved_target_error[];
+extern int mechanoid_headings[8]; /* Mechanoid headings */
+extern int ground_fire_count;     /* Ground fire count */
+extern char incoming_error[];     /* Incoming error */
+extern char missile_error_format[]; /* Missile error format */
+extern char outgoing_error[];     /* Outgoing error */
+extern char hull_text[];          /* Used by repair_tank */
+extern char no_session_error[];   /* No session error */
+extern char saved_target_error[]; /* Saved target error */
 
 /* 6:0000  (part04) */
 #pragma option -Od -O1 -Z-
@@ -124,7 +124,7 @@ void far _loadds change_speed(void)
  */
 void far _loadds move_tank(void)
 {
-    int row,column,x,y,changed,terrain;
+    int row,column,x,y,changed,terrain; /* Vertical map coordinate, Column, Changed, Terrain */
     row=current_session->tank->zone_row;
     column=current_session->tank->zone_col;
     x=current_session->tank->prov_row;
@@ -219,7 +219,7 @@ void far _loadds reload_weapons(void)
  */
 void far _loadds advance_incoming(void)
 {
-    int type,slot,total;
+    int type,slot,total;          /* Type, Slot, Total */
     for(slot=0;slot<10;slot++) {
         type=current_session->incoming[slot].weapon;
         if(type>0) {
@@ -260,7 +260,7 @@ void far _loadds advance_incoming(void)
  */
 void far _loadds advance_outgoing(void)
 {
-    int slot,type;
+    int slot,type;                /* Slot, Type */
     for(slot=0;slot<10;slot++) {
         type=current_session->outgoing[slot].weapon;
         if(type>0) {
@@ -314,8 +314,8 @@ void far _loadds repair_tick(void)
  */
 void far _loadds repair_tank(void)
 {
-    int rate,i;
-    int equipment_type;
+    int rate,i;                   /* Rate */
+    int equipment_type;           /* Equipment type */
     if(current_session->tank->flags&1) rate=10;
     else rate=2;
     for(i=0;i<10;i++) {
@@ -484,14 +484,14 @@ void far _loadds mechanoid_tick(void)
  */
 void far _loadds run_mechanoid(void)
 {
-    Session far *scan;
-    int bearing;
-    int distance;
-    int saved_target;
+    Session far *scan;            /* Scan */
+    int bearing;                  /* Bearing */
+    int distance;                 /* Distance */
+    int saved_target;             /* Saved target */
     register int i;
     register int j;
 
-    int kind;
+    int kind;                     /* Kind */
     if (find_target() == -1)
         current_session->target_type = 1;
     if (current_session->target_type == 1) {
@@ -583,7 +583,7 @@ void far _loadds run_mechanoid(void)
  */
 void far _loadds ground_forces_tick(void)
 {
-    int divisor = 2;
+    int divisor = 2;              /* Divisor */
     setmbk(infct_messages);
     current_session = sessions;
     for (usrnum = 0; usrnum < nterms; ++current_session, ++usrnum) {
@@ -603,8 +603,8 @@ void far _loadds ground_forces_tick(void)
  */
 void far _loadds ground_forces_fire(void)
 {
-    int damage;
-    int chance;
+    int damage;                   /* Base damage per hit */
+    int chance;                   /* Chance */
     damage = 4 * ((current_session->province->orders & 1) ? 2 : 1) *
         (current_session->province->loyalty == 0 ? 1 : current_session->province->loyalty) +
         current_session->province->aggression;

@@ -1,41 +1,41 @@
 /* SEG7.C with literal storage named. */
-extern unsigned char nt_text_411351[];
-extern unsigned char nt_text_411512[];
-extern unsigned char nt_text_411518[];
-extern unsigned char nt_text_411521[];
-extern unsigned char nt_text_411527[];
-extern unsigned char nt_text_411537[];
-extern unsigned char nt_text_41153c[];
-extern unsigned char nt_text_411543[];
-extern unsigned char nt_text_411548[];
-extern unsigned char nt_text_41154c[];
-extern unsigned char armors[];
-extern unsigned char ct_accounts[];
-extern unsigned char ct_armors[];
-extern unsigned char ct_cloak[];
-extern unsigned char ct_credit_limit[];
-extern unsigned char ct_extra_sessions[];
-extern unsigned char ct_interest[];
-extern unsigned char ct_maps[];
-extern unsigned char ct_use_color[];
-extern unsigned char ct_capital_cost[];
-extern unsigned char ct_factory_cost[];
-extern unsigned char ct_max_factories[];
-extern unsigned char ct_top_player_count[];
-extern unsigned char ct_bank_total_limit[];
-extern unsigned char ct_bank_loan_limit[];
-extern unsigned char ct_give_minimum_balance[];
-extern unsigned char ct_other[];
-extern unsigned char ct_production_cost[];
-extern unsigned char ct_rank_threshold[];
-extern unsigned char ct_sessions[];
-extern unsigned char ct_skills[];
-extern unsigned char ct_tank_types[];
-extern unsigned char ct_tanks[];
-extern unsigned char ct_weapons[];
-extern unsigned char ct_world_size[];
-extern unsigned char event_text[];
-extern unsigned char hulls[];
+extern unsigned char nt_text_411351[]; /* Used by cmd_who */
+extern unsigned char nt_text_411512[]; /* Used by damage_text */
+extern unsigned char nt_text_411518[]; /* Used by damage_text */
+extern unsigned char nt_text_411521[]; /* Used by damage_text */
+extern unsigned char nt_text_411527[]; /* Used by damage_text */
+extern unsigned char nt_text_411537[]; /* Used by heat_text */
+extern unsigned char nt_text_41153c[]; /* Used by heat_text */
+extern unsigned char nt_text_411543[]; /* Used by heat_text */
+extern unsigned char nt_text_411548[]; /* Used by heat_text */
+extern unsigned char nt_text_41154c[]; /* Used by heat_text */
+extern unsigned char armors[];    /* Armors */
+extern unsigned char ct_accounts[]; /* Account database handle */
+extern unsigned char ct_armors[]; /* Armors */
+extern unsigned char ct_cloak[];  /* Cloak */
+extern unsigned char ct_credit_limit[]; /* Credit limit */
+extern unsigned char ct_extra_sessions[]; /* Extra sessions */
+extern unsigned char ct_interest[]; /* Interest */
+extern unsigned char ct_maps[];   /* Province database handle */
+extern unsigned char ct_use_color[]; /* Use color */
+extern unsigned char ct_capital_cost[]; /* Capital cost */
+extern unsigned char ct_factory_cost[]; /* Factory cost */
+extern unsigned char ct_max_factories[]; /* Maximum factories */
+extern unsigned char ct_top_player_count[]; /* Top player count */
+extern unsigned char ct_bank_total_limit[]; /* Bank total limit */
+extern unsigned char ct_bank_loan_limit[]; /* Bank loan limit */
+extern unsigned char ct_give_minimum_balance[]; /* Give minimum balance */
+extern unsigned char ct_other[];  /* Other */
+extern unsigned char ct_production_cost[]; /* Production cost */
+extern unsigned char ct_rank_threshold[]; /* Rank threshold */
+extern unsigned char ct_sessions[]; /* Session table indexed by channel */
+extern unsigned char ct_skills[]; /* Skills */
+extern unsigned char ct_tank_types[]; /* Tank types */
+extern unsigned char ct_tanks[];  /* Tank database handle */
+extern unsigned char ct_weapons[]; /* Weapons */
+extern unsigned char ct_world_size[]; /* World size */
+extern unsigned char event_text[]; /* Shared by attack_troops and destroy_tank */
+extern unsigned char hulls[];     /* Hulls */
 #include "CODE_ALIASES.H"
 #include "IMPORT_ALIASES.H"
 /* NT message index shift applied. */
@@ -47,191 +47,191 @@ extern unsigned char hulls[];
 #pragma pack(4)
 typedef struct { int /* +0x00 */ flags, /* +0x04 */ type, /* +0x08 */ damage, /* +0x0C */ reload_time, /* +0x10 */ load_timer, /* +0x14 */ ammo; } P05Equipment;
 typedef union {
-    P05Equipment /* +0x00 */ equipment[10];
+    P05Equipment /* +0x00 */ equipment[10]; /* Equipment */
     struct {
-        P05Equipment /* +0x00 */ shield, /* +0x18 */ screen;
-        int /* +0x30 */ ams_flags, /* +0x34 */ ams_kind, /* +0x38 */ ams_damage, /* +0x3C */ ams_timer;
+        P05Equipment /* +0x00 */ shield, /* +0x18 */ screen; /* Shield, Video memory and cursor settings */
+        int /* +0x30 */ ams_flags, /* +0x34 */ ams_kind, /* +0x38 */ ams_damage, /* +0x3C */ ams_timer; /* Ams flags, Ams kind, Ams damage, Ams timer */
         int /* +0x40 */ charge;                     /* anti-missile rounds */
-        int /* +0x44 */ ams_heat;
-        P05Equipment /* +0x48 */ ecm;
+        int /* +0x44 */ ams_heat; /* Ams heat */
+        P05Equipment /* +0x48 */ ecm; /* Ecm */
         unsigned /* +0x60 */ flags;                 /* flags of the hologram slot */
-        int /* +0x64 */ hologram_kind, /* +0x68 */ hologram_damage;
-        int /* +0x6C */ phase_ticks;
-        int /* +0x70 */ recovery_ticks;
+        int /* +0x64 */ hologram_kind, /* +0x68 */ hologram_damage; /* Hologram kind, Hologram damage */
+        int /* +0x6C */ phase_ticks; /* Phase ticks */
+        int /* +0x70 */ recovery_ticks; /* Recovery ticks */
     } /* +0x00 */ phase;
 } P05Systems;
 typedef struct {
-    char /* +0x00 */ userid[30];
-    short /* +0x1E */ id;
-    char /* +0x20 */ name[30];
-    short /* +0x3E */ model, /* +0x40 */ hull, /* +0x42 */ chassis, /* +0x44 */ chassis_damage;
-    short /* +0x46 */ fire_control, /* +0x48 */ fire_control_damage, /* +0x4A */ armor;
-    short /* +0x4C */ heading, /* +0x4E */ new_heading, /* +0x50 */ top_speed, /* +0x52 */ terrain_limit, /* +0x54 */ speed, /* +0x56 */ new_speed;
-    short /* +0x58 */ prov_row, /* +0x5A */ prov_col, /* +0x5C */ zone_row, /* +0x5E */ zone_col;
-    short /* +0x60 */ max_damage, /* +0x62 */ damage, /* +0x64 */ kills;
-    unsigned short /* +0x66 */ flags;
-    P05Equipment /* +0x68 */ weapons[10];
-    P05Systems /* +0x158 */ systems;
+    char /* +0x00 */ userid[30];  /* BBS account identifier */
+    short /* +0x1E */ id;         /* Id */
+    char /* +0x20 */ name[30];    /* Display name */
+    short /* +0x3E */ model, /* +0x40 */ hull, /* +0x42 */ chassis, /* +0x44 */ chassis_damage; /* Model, Hull, Chassis, Chassis damage */
+    short /* +0x46 */ fire_control, /* +0x48 */ fire_control_damage, /* +0x4A */ armor; /* Fire control, Fire control damage, Equipped armor */
+    short /* +0x4C */ heading, /* +0x4E */ new_heading, /* +0x50 */ top_speed, /* +0x52 */ terrain_limit, /* +0x54 */ speed, /* +0x56 */ new_speed; /* Heading, New heading, Maximum movement speed, Terrain limit, Speed, New speed */
+    short /* +0x58 */ prov_row, /* +0x5A */ prov_col, /* +0x5C */ zone_row, /* +0x5E */ zone_col; /* Prov row, Prov col, Zone row, Zone col */
+    short /* +0x60 */ max_damage, /* +0x62 */ damage, /* +0x64 */ kills; /* Damage the hull can withstand, Base damage per hit, Kills */
+    unsigned short /* +0x66 */ flags; /* Flags */
+    P05Equipment /* +0x68 */ weapons[10]; /* Weapons */
+    P05Systems /* +0x158 */ systems; /* Systems */
 } P05Tank;
 typedef struct {
-    char /* +0x00 */ userid[30];
-    long /* +0x20 */ score, /* +0x24 */ ruler_score, /* +0x28 */ combat_score;
-    long /* +0x2C */ cash;
-    short /* +0x30 */ kills;
-    long /* +0x34 */ population;
-    short /* +0x38 */ flags, /* +0x3A */ last_tank_id;
-    char /* +0x3C */ nation[30];
-    long /* +0x5C */ debt, /* +0x60 */ total_borrowed;
-    char /* +0x64 */ unk_0x64[32];
+    char /* +0x00 */ userid[30];  /* BBS account identifier */
+    long /* +0x20 */ score, /* +0x24 */ ruler_score, /* +0x28 */ combat_score; /* Accumulated points, Ruler score, Combat score */
+    long /* +0x2C */ cash;        /* Money carried */
+    short /* +0x30 */ kills;      /* Kills */
+    long /* +0x34 */ population;  /* Population */
+    short /* +0x38 */ flags, /* +0x3A */ last_tank_id; /* Flags, Last tank id */
+    char /* +0x3C */ nation[30];  /* Nation */
+    long /* +0x5C */ debt, /* +0x60 */ total_borrowed; /* Debt, Total borrowed */
+    char /* +0x64 */ unk_0x64[32]; /* Unk 0x64 */
 } P05Account;
 typedef struct {
-    short /* +0x00 */ row, /* +0x02 */ col;
-    char /* +0x04 */ owner[30], /* +0x22 */ name[30];
-    unsigned char /* +0x40 */ terrain[450], /* +0x202 */ buildings[450];
-    short /* +0x3C4 */ loyalty, /* +0x3C6 */ education, /* +0x3C8 */ aggression;
-    short /* +0x3CA */ farming_labor, /* +0x3CC */ refining_labor, /* +0x3CE */ mining_labor;
-    short /* +0x3D0 */ grain_quality, /* +0x3D2 */ oil_quality, /* +0x3D4 */ mineral_quality;
-    short /* +0x3D6 */ grain, /* +0x3D8 */ oil, /* +0x3DA */ minerals;
-    long /* +0x3DC */ population, /* +0x3E0 */ troops, /* +0x3E4 */ max_troops;
-    short /* +0x3E8 */ growth_rate, /* +0x3EA */ levy_rate, /* +0x3EC */ tax_rate;
-    short /* +0x3EE */ orders;
+    short /* +0x00 */ row, /* +0x02 */ col; /* Vertical map coordinate, Horizontal map coordinate */
+    char /* +0x04 */ owner[30], /* +0x22 */ name[30]; /* Owner, Display name */
+    unsigned char /* +0x40 */ terrain[450], /* +0x202 */ buildings[450]; /* Terrain, Buildings */
+    short /* +0x3C4 */ loyalty, /* +0x3C6 */ education, /* +0x3C8 */ aggression; /* Loyalty, Education, Aggression */
+    short /* +0x3CA */ farming_labor, /* +0x3CC */ refining_labor, /* +0x3CE */ mining_labor; /* Farming labor, Refining labor, Mining labor */
+    short /* +0x3D0 */ grain_quality, /* +0x3D2 */ oil_quality, /* +0x3D4 */ mineral_quality; /* Grain quality, Oil quality, Mineral quality */
+    short /* +0x3D6 */ grain, /* +0x3D8 */ oil, /* +0x3DA */ minerals; /* Grain, Oil, Minerals */
+    long /* +0x3DC */ population, /* +0x3E0 */ troops, /* +0x3E4 */ max_troops; /* Population, Troops, Maximum troops */
+    short /* +0x3E8 */ growth_rate, /* +0x3EA */ levy_rate, /* +0x3EC */ tax_rate; /* Growth rate, Levy rate, Tax rate */
+    short /* +0x3EE */ orders;    /* Orders */
 } P05Map;
 typedef struct {
-    short /* +0x00 */ channel;
-    char /* +0x02 */ letter;
-    unsigned /* +0x04 */ flags;
-    int /* +0x08 */ encrypt_key, /* +0x0C */ target, /* +0x10 */ target_type;
-    int /* +0x14 */ aim_prov_row, /* +0x18 */ aim_prov_col, /* +0x1C */ aim_zone_row, /* +0x20 */ aim_zone_col;
-    int /* +0x24 */ last_attacker, /* +0x28 */ self_destruct, /* +0x2C */ combat_timer;
+    short /* +0x00 */ channel;    /* Channel */
+    char /* +0x02 */ letter;      /* Letter */
+    unsigned /* +0x04 */ flags;   /* Flags */
+    int /* +0x08 */ encrypt_key, /* +0x0C */ target, /* +0x10 */ target_type; /* Encrypt key, Target, Target type */
+    int /* +0x14 */ aim_prov_row, /* +0x18 */ aim_prov_col, /* +0x1C */ aim_zone_row, /* +0x20 */ aim_zone_col; /* Aim prov row, Aim prov col, Aim zone row, Aim zone col */
+    int /* +0x24 */ last_attacker, /* +0x28 */ self_destruct, /* +0x2C */ combat_timer; /* Last attacker, Self destruct, Combat timer */
     int /* +0x30 */ incoming[10][3], /* +0xA8 */ outgoing[10][6];
-    P05Account * /* +0x198 */ account;
-    P05Map * /* +0x19C */ province;
-    P05Tank * /* +0x1A0 */ tank;
+    P05Account * /* +0x198 */ account; /* Current player account */
+    P05Map * /* +0x19C */ province; /* Current map province */
+    P05Tank * /* +0x1A0 */ tank;  /* Active tank record */
 } P05User;
 typedef struct {
     char /* +0x00 */ other_systems[4][24];          /* the four rows before the hologram */
-    char * /* +0x60 */ code, * /* +0x64 */ description;
-    int /* +0x68 */ phase_ticks;
-    int /* +0x6C */ recovery_ticks;
+    char * /* +0x60 */ code, * /* +0x64 */ description; /* Code, */
+    int /* +0x68 */ phase_ticks;  /* Phase ticks */
+    int /* +0x6C */ recovery_ticks; /* Recovery ticks */
 } P05Timing;
 #pragma pack()
-extern P05User  *  p05_current;
-extern P05User  *  p05_users;
-extern P05Timing  p05_timing;
-extern long  p05_deposit_limit;
-extern long  p05_bank_limit;
+extern P05User  *  p05_current;   /* P05 current */
+extern P05User  *  p05_users;     /* P05 users */
+extern P05Timing  p05_timing;     /* P05 timing */
+extern long  p05_deposit_limit;   /* P05 deposit limit */
+extern long  p05_bank_limit;      /* P05 bank limit */
 char  *  format_number(long value);
 void  send_to_channel(int channel);
 void  damage_component(P05User  *user, int damage);
-extern __declspec(dllimport) char  _ctype[];
-extern __declspec(dllimport) char  *  p05_argv[];
+extern __declspec(dllimport) char  _ctype[]; /* Ctype */
+extern __declspec(dllimport) char  *  p05_argv[]; /* P05 argv */
 void  destroy_tank(P05User  *user);
 
-extern void  *  p05_messages;
-extern int p05_hazard_tick;
+extern void  *  p05_messages;     /* P05 messages */
+extern int p05_hazard_tick;       /* P05 hazard tick */
 
 #pragma pack(4)
 typedef struct {
-    char  * /* +0x00 */ name;
-    void ( * /* +0x04 */ handler)(void);
-    int /* +0x08 */ key_required;
-    int /* +0x0C */ privilege_required;
-    int /* +0x10 */ allowed_status;
+    char  * /* +0x00 */ name;     /* Display name */
+    void ( * /* +0x04 */ handler)(void); /* Handler */
+    int /* +0x08 */ key_required; /* Key required */
+    int /* +0x0C */ privilege_required; /* Privilege required */
+    int /* +0x10 */ allowed_status; /* Allowed status */
 } P05Command;
 typedef struct {
-    char  * /* +0x00 */ name;
-    int /* +0x04 */ message;
+    char  * /* +0x00 */ name;     /* Display name */
+    int /* +0x04 */ message;      /* Message */
 } P05Help;
 typedef struct {
-    long /* +0x00 */ flags;
-    unsigned long /* +0x04 */ tckrst, /* +0x08 */ tckonl;
-    long /* +0x0C */ baud;
-    int /* +0x10 */ usrcls;
-    int * /* +0x14 */ keys;
-    int /* +0x18 */ state, /* +0x1C */ substt, /* +0x20 */ lofstt, /* +0x24 */ usetmr, /* +0x28 */ minut4, /* +0x2C */ countr, /* +0x30 */ pfnacc, /* +0x34 */ nazapc, /* +0x38 */ linlim, /* +0x3C */ lingo, /* +0x40 */ entstt;
-    void * /* +0x44 */ cltptr;
-    void (* /* +0x48 */ polrou)(void);
-    short /* +0x4C */ crdrat;
+    long /* +0x00 */ flags;       /* Flags */
+    unsigned long /* +0x04 */ tckrst, /* +0x08 */ tckonl; /* Tckrst, Tckonl */
+    long /* +0x0C */ baud;        /* Baud */
+    int /* +0x10 */ usrcls;       /* Usrcls */
+    int * /* +0x14 */ keys;       /* Keys */
+    int /* +0x18 */ state, /* +0x1C */ substt, /* +0x20 */ lofstt, /* +0x24 */ usetmr, /* +0x28 */ minut4, /* +0x2C */ countr, /* +0x30 */ pfnacc, /* +0x34 */ nazapc, /* +0x38 */ linlim, /* +0x3C */ lingo, /* +0x40 */ entstt; /* State, Substt, Lofstt, Usetmr, Minut4, Countr, Pfnacc, Nazapc, Linlim, Lingo, Entstt */
+    void * /* +0x44 */ cltptr;    /* Cltptr */
+    void (* /* +0x48 */ polrou)(void); /* Polrou */
+    short /* +0x4C */ crdrat;     /* Crdrat */
 } P05Session;
 #pragma pack()
-extern P05Command p05_commands[];
-extern P05Command  *p05_command;
-extern P05Help p05_help[];
-extern long  p05_help_value;
-extern __declspec(dllimport) P05Session  *  p05_session;
-extern __declspec(dllimport) short p05_module;
-extern void  *  p05_tank_db;
-extern void  *  p05_account_db;
-extern int  p05_list_limit;
+extern P05Command p05_commands[]; /* P05 commands */
+extern P05Command  *p05_command;  /* P05 command */
+extern P05Help p05_help[];        /* P05 help */
+extern long  p05_help_value;      /* P05 help value */
+extern __declspec(dllimport) P05Session  *  p05_session; /* P05 session */
+extern __declspec(dllimport) short p05_module; /* P05 module */
+extern void  *  p05_tank_db;      /* P05 tank database */
+extern void  *  p05_account_db;   /* P05 account database */
+extern int  p05_list_limit;       /* P05 list limit */
 int  has_prefix(char  *text, char  *prefix);
 
-extern char p05_word_tank[];
-extern char p05_word_map[];
-extern char p05_word_account[];
-extern char p05_word_balance[];
-extern char p05_word_deposit[];
-extern char p05_word_withdraw[];
-extern char p05_word_list[];
-extern char p05_word_active[];
-extern char p05_word_inactive[];
-extern char p05_word_enable[];
-extern char p05_word_disable[];
-extern void  *  p05_map_db;
-extern long  p05_transfer_minimum;
-extern long  p05_deposit_rate;
-extern int  p05_rate;
-extern __declspec(dllimport) int  p05_other;
-extern __declspec(dllimport) char  *  p05_owner;
+extern char p05_word_tank[];      /* Used by cmd_name */
+extern char p05_word_map[];       /* Used by cmd_name */
+extern char p05_word_account[];   /* Shared by cmd_name and cmd_report */
+extern char p05_word_balance[];   /* Used by cmd_bank */
+extern char p05_word_deposit[];   /* Used by cmd_bank */
+extern char p05_word_withdraw[];  /* Used by cmd_bank */
+extern char p05_word_list[];      /* Used by cmd_report */
+extern char p05_word_active[];    /* Used by cmd_report */
+extern char p05_word_inactive[];  /* Used by cmd_report */
+extern char p05_word_enable[];    /* Used by cmd_self_destruct */
+extern char p05_word_disable[];   /* Used by cmd_self_destruct */
+extern void  *  p05_map_db;       /* P05 map database */
+extern long  p05_transfer_minimum; /* P05 transfer minimum */
+extern long  p05_deposit_rate;    /* P05 deposit rate */
+extern int  p05_rate;             /* P05 rate */
+extern __declspec(dllimport) int  p05_other; /* P05 other */
+extern __declspec(dllimport) char  *  p05_owner; /* P05 owner */
 #define p05_channel usrnum
-extern short p05_key[2];
+extern short p05_key[2];          /* P05 key */
 int  find_online_user(char  *name);
 int  tank_distance(P05Tank  *a, P05Tank  *b);
 
 #pragma pack(4)
 typedef struct {
-    short /* +0x00 */ row, /* +0x02 */ col;
-    char /* +0x04 */ owner[30];
-    char /* +0x22 */ name[30];
-    unsigned char /* +0x40 */ terrain[450], /* +0x202 */ buildings[450];
-    short /* +0x3C4 */ loyalty, /* +0x3C6 */ education, /* +0x3C8 */ aggression;
-    short /* +0x3CA */ farming_labor, /* +0x3CC */ refining_labor, /* +0x3CE */ mining_labor;
-    short /* +0x3D0 */ grain_quality, /* +0x3D2 */ oil_quality, /* +0x3D4 */ mineral_quality;
-    short /* +0x3D6 */ grain, /* +0x3D8 */ oil, /* +0x3DA */ minerals;
-    long /* +0x3DC */ population;
-    long /* +0x3E0 */ troops;
-    long /* +0x3E4 */ max_troops;
-    short /* +0x3E8 */ growth_rate, /* +0x3EA */ levy_rate, /* +0x3EC */ tax_rate, /* +0x3EE */ orders;
-    short /* +0x3F0 */ nukes;
-    short /* +0x3F2 */ guard_percent;
-    long /* +0x3F4 */ guard_troops, /* +0x3F8 */ army_troops;
-    char /* +0x3FC */ unk_0x3FC[8];
+    short /* +0x00 */ row, /* +0x02 */ col; /* Vertical map coordinate, Horizontal map coordinate */
+    char /* +0x04 */ owner[30];   /* Owner */
+    char /* +0x22 */ name[30];    /* Display name */
+    unsigned char /* +0x40 */ terrain[450], /* +0x202 */ buildings[450]; /* Terrain, Buildings */
+    short /* +0x3C4 */ loyalty, /* +0x3C6 */ education, /* +0x3C8 */ aggression; /* Loyalty, Education, Aggression */
+    short /* +0x3CA */ farming_labor, /* +0x3CC */ refining_labor, /* +0x3CE */ mining_labor; /* Farming labor, Refining labor, Mining labor */
+    short /* +0x3D0 */ grain_quality, /* +0x3D2 */ oil_quality, /* +0x3D4 */ mineral_quality; /* Grain quality, Oil quality, Mineral quality */
+    short /* +0x3D6 */ grain, /* +0x3D8 */ oil, /* +0x3DA */ minerals; /* Grain, Oil, Minerals */
+    long /* +0x3DC */ population; /* Population */
+    long /* +0x3E0 */ troops;     /* Troops */
+    long /* +0x3E4 */ max_troops; /* Maximum troops */
+    short /* +0x3E8 */ growth_rate, /* +0x3EA */ levy_rate, /* +0x3EC */ tax_rate, /* +0x3EE */ orders; /* Growth rate, Levy rate, Tax rate, Orders */
+    short /* +0x3F0 */ nukes;     /* Nukes */
+    short /* +0x3F2 */ guard_percent; /* Guard percent */
+    long /* +0x3F4 */ guard_troops, /* +0x3F8 */ army_troops; /* Guard troops, Army troops */
+    char /* +0x3FC */ unk_0x3FC[8]; /* Unk 0x3fc */
 } P05Record;
 #pragma pack()
 
-extern int  p05_bot_count;
-extern int  p05_friendly_fire;
-extern int  p05_minimum_level;
-extern int  p05_detection_range;
-extern P05User  *  p05_target;
-extern int p05_directions[8];
-extern char p05_error_current[];
-extern char p05_error_target[];
+extern int  p05_bot_count;        /* P05 bot count */
+extern int  p05_friendly_fire;    /* P05 friendly fire */
+extern int  p05_minimum_level;    /* P05 minimum level */
+extern int  p05_detection_range;  /* P05 detection range */
+extern P05User  *  p05_target;    /* P05 target */
+extern int p05_directions[8];     /* P05 directions */
+extern char p05_error_current[];  /* P05 error current */
+extern char p05_error_target[];   /* P05 error target */
 #pragma pack(4)
 typedef struct {
-    char * /* +0x00 */ name;
-    void (* /* +0x04 */ fire)(void);
-    void (* /* +0x08 */ impact)(int, int, int, int, int, int);
+    char * /* +0x00 */ name;      /* Display name */
+    void (* /* +0x04 */ fire)(void); /* Weapon firing callback */
+    void (* /* +0x08 */ impact)(int, int, int, int, int, int); /* Handler invoked when the shot lands */
     int /* +0x0C */ max_ammo, /* +0x10 */ range, /* +0x14 */ reload_time, /* +0x18 */ speed, /* +0x1C */ blast_radius, /* +0x20 */ flags, /* +0x24 */ damage;
-    long /* +0x28 */ price;
+    long /* +0x28 */ price;       /* Purchase price */
 } P05WeaponType;
 typedef struct {
-    char * /* +0x00 */ name;
-    int /* +0x04 */ accuracy, /* +0x08 */ target_range, /* +0x0C */ sight_range, /* +0x10 */ reliability;
-    long /* +0x14 */ price;
+    char * /* +0x00 */ name;      /* Display name */
+    int /* +0x04 */ accuracy, /* +0x08 */ target_range, /* +0x0C */ sight_range, /* +0x10 */ reliability; /* Accuracy, Target range, Sight range, Reliability */
+    long /* +0x14 */ price;       /* Purchase price */
 } P05TankClass;
 #pragma pack()
-extern P05WeaponType  p05_weapon_types[];
-extern P05TankClass  p05_tank_classes[];
+extern P05WeaponType  p05_weapon_types[]; /* P05 weapon types */
+extern P05TankClass  p05_tank_classes[]; /* P05 tank classes */
 int  find_target(void);
 int  count_hunters(int channel);
 int  tank_bearing(P05Tank  *a, P05Tank  *b);
@@ -321,14 +321,14 @@ void   mechanoid_tick(void);
  */
 void   run_mechanoid(void)
 {
-    P05User  *scan;
+    P05User  *scan;               /* Scan */
     register int j;
-    int bearing;
-    int distance;
-    int saved_target;
+    int bearing;                  /* Bearing */
+    int distance;                 /* Distance */
+    int saved_target;             /* Saved target */
     register int i;
 
-    int kind;
+    int kind;                     /* Kind */
     if (find_target() == -1)
         p05_current->target_type = 1;
     if (p05_current->target_type == 1) {
@@ -421,7 +421,7 @@ void   run_mechanoid(void);
  */
 void   ground_forces_tick(void)
 {
-    int divisor = 2;
+    int divisor = 2;              /* Divisor */
     setmbk(p05_messages);
     p05_current = p05_users;
     for (usrnum = 0; usrnum < nterms; ++p05_current, ++usrnum) {
@@ -445,8 +445,8 @@ void   ground_forces_tick(void);
  */
 void   ground_forces_fire(void)
 {
-    int damage;
-    int chance;
+    int damage;                   /* Base damage per hit */
+    int chance;                   /* Chance */
     damage = 4 * ((p05_current->province->orders & 1) ? 2 : 1) *
         (p05_current->province->loyalty == 0 ? 1 : p05_current->province->loyalty) +
         p05_current->province->aggression;
@@ -559,9 +559,9 @@ void   cmd_who(void);
 /* Cybertank part06: recovered structured C, original NE addresses below. */
 #include "common.h"
 
-extern __declspec(dllimport) int  ct06_argc;
-extern __declspec(dllimport) char  *  ct06_argv[];
-extern __declspec(dllimport) char  ct06_ctype[];
+extern __declspec(dllimport) int  ct06_argc; /* Ct06 argc */
+extern __declspec(dllimport) char  *  ct06_argv[]; /* Ct06 argv */
+extern __declspec(dllimport) char  ct06_ctype[]; /* Ct06 ctype */
 #define margc ct06_argc
 #define margv ct06_argv
 #undef isalpha
@@ -570,111 +570,111 @@ extern __declspec(dllimport) char  ct06_ctype[];
 #pragma pack(4)
 typedef struct { unsigned /* +0x00 */ flags; int /* +0x04 */ type, /* +0x08 */ damage, /* +0x0C */ reload_time, /* +0x10 */ load_timer, /* +0x14 */ ammo; } Ct06Slot;
 typedef struct {
-    char /* +0x00 */ userid[30];
-    short /* +0x1E */ id;
-    char /* +0x20 */ name[30];
-    short /* +0x3E */ model, /* +0x40 */ hull, /* +0x42 */ chassis, /* +0x44 */ chassis_damage, /* +0x46 */ fire_control, /* +0x48 */ fire_control_damage, /* +0x4A */ armor, /* +0x4C */ heading;
-    short /* +0x4E */ new_heading, /* +0x50 */ top_speed, /* +0x52 */ terrain_limit, /* +0x54 */ speed, /* +0x56 */ new_speed, /* +0x58 */ prov_row, /* +0x5A */ prov_col;
-    short /* +0x5C */ zone_row, /* +0x5E */ zone_col, /* +0x60 */ max_damage, /* +0x62 */ damage, /* +0x64 */ kills;
-    short /* +0x66 */ flags;
-    Ct06Slot /* +0x68 */ weapons[10];
+    char /* +0x00 */ userid[30];  /* BBS account identifier */
+    short /* +0x1E */ id;         /* Id */
+    char /* +0x20 */ name[30];    /* Display name */
+    short /* +0x3E */ model, /* +0x40 */ hull, /* +0x42 */ chassis, /* +0x44 */ chassis_damage, /* +0x46 */ fire_control, /* +0x48 */ fire_control_damage, /* +0x4A */ armor, /* +0x4C */ heading; /* Model, Hull, Chassis, Chassis damage, Fire control, Fire control damage, Equipped armor, Heading */
+    short /* +0x4E */ new_heading, /* +0x50 */ top_speed, /* +0x52 */ terrain_limit, /* +0x54 */ speed, /* +0x56 */ new_speed, /* +0x58 */ prov_row, /* +0x5A */ prov_col; /* New heading, Maximum movement speed, Terrain limit, Speed, New speed, Prov row, Prov col */
+    short /* +0x5C */ zone_row, /* +0x5E */ zone_col, /* +0x60 */ max_damage, /* +0x62 */ damage, /* +0x64 */ kills; /* Zone row, Zone col, Damage the hull can withstand, Base damage per hit, Kills */
+    short /* +0x66 */ flags;      /* Flags */
+    Ct06Slot /* +0x68 */ weapons[10]; /* Weapons */
     union {
-        Ct06Slot /* +0x00 */ systems[10];
+        Ct06Slot /* +0x00 */ systems[10]; /* Systems */
         struct {
-            Ct06Slot /* +0x00 */ shield, /* +0x18 */ screen, /* +0x30 */ anti_missile;
+            Ct06Slot /* +0x00 */ shield, /* +0x18 */ screen, /* +0x30 */ anti_missile; /* Shield, Video memory and cursor settings, Anti missile */
             unsigned /* +0x48 */ status;            /* flags of the ECM slot */
-            int /* +0x4C */ ecm_type, /* +0x50 */ ecm_busy, /* +0x54 */ ecm_reload_time, /* +0x58 */ ecm_loading, /* +0x5C */ ecm_rounds;
+            int /* +0x4C */ ecm_type, /* +0x50 */ ecm_busy, /* +0x54 */ ecm_reload_time, /* +0x58 */ ecm_loading, /* +0x5C */ ecm_rounds; /* Ecm type, Ecm busy, Ecm reload time, Ecm loading, Ecm rounds */
             unsigned /* +0x60 */ targeting_flags;   /* flags of the hologram slot */
-            int /* +0x64 */ hologram_type, /* +0x68 */ hologram_busy, /* +0x6C */ hologram_timer, /* +0x70 */ hologram_recovery;
-            int /* +0x74 */ alternate_facing;
+            int /* +0x64 */ hologram_type, /* +0x68 */ hologram_busy, /* +0x6C */ hologram_timer, /* +0x70 */ hologram_recovery; /* Hologram type, Hologram busy, Hologram timer, Hologram recovery */
+            int /* +0x74 */ alternate_facing; /* Alternate facing */
         } /* +0x00 */ state;
     } /* +0x158 */ equipment;
 } Ct06Vehicle;
 typedef struct {
-    short /* +0x00 */ channel;
-    char /* +0x02 */ letter;
-    unsigned /* +0x04 */ flags;
-    int /* +0x08 */ encrypt_key, /* +0x0C */ target, /* +0x10 */ target_type;
-    int /* +0x14 */ aim_prov_row, /* +0x18 */ aim_prov_col, /* +0x1C */ aim_zone_row, /* +0x20 */ aim_zone_col;
-    int /* +0x24 */ last_attacker, /* +0x28 */ self_destruct, /* +0x2C */ combat_timer;
+    short /* +0x00 */ channel;    /* Channel */
+    char /* +0x02 */ letter;      /* Letter */
+    unsigned /* +0x04 */ flags;   /* Flags */
+    int /* +0x08 */ encrypt_key, /* +0x0C */ target, /* +0x10 */ target_type; /* Encrypt key, Target, Target type */
+    int /* +0x14 */ aim_prov_row, /* +0x18 */ aim_prov_col, /* +0x1C */ aim_zone_row, /* +0x20 */ aim_zone_col; /* Aim prov row, Aim prov col, Aim zone row, Aim zone col */
+    int /* +0x24 */ last_attacker, /* +0x28 */ self_destruct, /* +0x2C */ combat_timer; /* Last attacker, Self destruct, Combat timer */
     int /* +0x30 */ incoming[10][3], /* +0xA8 */ outgoing[10][6];
-    long /* +0x198 */ account;
-    struct Ct06Map * /* +0x19C */ province;
-    Ct06Vehicle * /* +0x1A0 */ tank;
+    long /* +0x198 */ account;    /* Current player account */
+    struct Ct06Map * /* +0x19C */ province; /* Current map province */
+    Ct06Vehicle * /* +0x1A0 */ tank; /* Active tank record */
 } Ct06Player;
 typedef struct { char * /* +0x00 */ name; int /* +0x04 */ terrain_limit, /* +0x08 */ top_speed; long /* +0x0C */ price; } Ct06VehicleType;
 typedef struct Ct06Map {
-    short /* +0x00 */ x, /* +0x02 */ y;
-    char /* +0x04 */ owner[30], /* +0x22 */ name[30];
-    unsigned char /* +0x40 */ cells[450];
-    unsigned char /* +0x202 */ overlays[450];
-    short /* +0x3C4 */ ratings[12];
-    long /* +0x3DC */ resources, /* +0x3E0 */ first_population, /* +0x3E4 */ treasury;
-    short /* +0x3E8 */ production, /* +0x3EA */ consumption, /* +0x3EC */ rate;
-    short /* +0x3EE */ flags;
-    short /* +0x3F0 */ policy, /* +0x3F2 */ tax;
-    long /* +0x3F4 */ friendly_population, /* +0x3F8 */ second_population;
+    short /* +0x00 */ x, /* +0x02 */ y; /* Horizontal coordinate, Vertical coordinate */
+    char /* +0x04 */ owner[30], /* +0x22 */ name[30]; /* Owner, Display name */
+    unsigned char /* +0x40 */ cells[450]; /* Cells */
+    unsigned char /* +0x202 */ overlays[450]; /* Overlays */
+    short /* +0x3C4 */ ratings[12]; /* Ratings */
+    long /* +0x3DC */ resources, /* +0x3E0 */ first_population, /* +0x3E4 */ treasury; /* Resources, First population, Treasury */
+    short /* +0x3E8 */ production, /* +0x3EA */ consumption, /* +0x3EC */ rate; /* Production, Consumption, Rate */
+    short /* +0x3EE */ flags;     /* Flags */
+    short /* +0x3F0 */ policy, /* +0x3F2 */ tax; /* Policy, Tax */
+    long /* +0x3F4 */ friendly_population, /* +0x3F8 */ second_population; /* Friendly population, Second population */
 } Ct06Map;
 typedef struct { unsigned char /* +0x00 */ character; char * /* +0x04 */ name; int /* +0x08 */ property; char * /* +0x0C */ color; } Ct06Terrain;
 typedef struct {
-    char * /* +0x00 */ name;
-    int /* +0x04 */ accuracy, /* +0x08 */ target_range, /* +0x0C */ sight_range, /* +0x10 */ reliability;
-    long /* +0x14 */ price;
+    char * /* +0x00 */ name;      /* Display name */
+    int /* +0x04 */ accuracy, /* +0x08 */ target_range, /* +0x0C */ sight_range, /* +0x10 */ reliability; /* Accuracy, Target range, Sight range, Reliability */
+    long /* +0x14 */ price;       /* Purchase price */
 } Ct06Weapon;
 typedef struct { char * /* +0x00 */ name; int /* +0x04 */ damage_bonus, /* +0x08 */ immunity; long /* +0x0C */ price; } Ct06Armor;
 typedef struct {
-    char * /* +0x00 */ name;
+    char * /* +0x00 */ name;      /* Display name */
     int /* +0x04 */ weapon_banks, /* +0x08 */ weight_limit, /* +0x0C */ min_chassis, /* +0x10 */ cargo_capacity, /* +0x14 */ max_damage;
-    int /* +0x18 */ unk_0x18;
-    long /* +0x1C */ price;
+    int /* +0x18 */ unk_0x18;     /* Unk 0x18 */
+    long /* +0x1C */ price;       /* Purchase price */
 } Ct06Chassis;
 typedef struct {
-    char * /* +0x00 */ name;
-    int /* +0x04 */ hull, /* +0x08 */ chassis, /* +0x0C */ fire_control, /* +0x10 */ armor;
-    int /* +0x14 */ weapons[10], /* +0x3C */ systems[10];
-    long /* +0x64 */ price;
-    int /* +0x68 */ spawn_chance, /* +0x6C */ kill_score;
+    char * /* +0x00 */ name;      /* Display name */
+    int /* +0x04 */ hull, /* +0x08 */ chassis, /* +0x0C */ fire_control, /* +0x10 */ armor; /* Hull, Chassis, Fire control, Equipped armor */
+    int /* +0x14 */ weapons[10], /* +0x3C */ systems[10]; /* Weapons, Systems */
+    long /* +0x64 */ price;       /* Purchase price */
+    int /* +0x68 */ spawn_chance, /* +0x6C */ kill_score; /* Spawn chance, Kill score */
 } Ct06Shield;
 typedef struct {
-    char * /* +0x00 */ name;
-    void (* /* +0x04 */ fire)(void);
-    void (* /* +0x08 */ impact)(int, int, int, int, int, int);
+    char * /* +0x00 */ name;      /* Display name */
+    void (* /* +0x04 */ fire)(void); /* Weapon firing callback */
+    void (* /* +0x08 */ impact)(int, int, int, int, int, int); /* Handler invoked when the shot lands */
     int /* +0x0C */ max_ammo, /* +0x10 */ range, /* +0x14 */ reload_time, /* +0x18 */ speed, /* +0x1C */ blast_radius, /* +0x20 */ flags, /* +0x24 */ damage;
-    long /* +0x28 */ price;
+    long /* +0x28 */ price;       /* Purchase price */
 } Ct06Gun;
 typedef struct {
-    char * /* +0x00 */ code, * /* +0x04 */ name;
-    int /* +0x08 */ timer, /* +0x0C */ counter, /* +0x10 */ unk_0x10;
-    long /* +0x14 */ price;
+    char * /* +0x00 */ code, * /* +0x04 */ name; /* Code, */
+    int /* +0x08 */ timer, /* +0x0C */ counter, /* +0x10 */ unk_0x10; /* Timer, Counter, Unk 0x10 */
+    long /* +0x14 */ price;       /* Purchase price */
 } Ct06SystemType;
 #pragma pack()
-extern Ct06Player  *  ct06_current;
-extern Ct06VehicleType  ct06_types[];
-extern Ct06Player  *  ct06_other;
-extern Ct06Player  *  ct06_players;
-extern Ct06Weapon  ct06_weapons[];
-extern Ct06Terrain  ct06_terrain[];
-extern int  ct06_extra_players;
-extern int  ct06_color;
-extern void  *  ct06_map_file;
-extern short  ct06_map_x, ct06_map_y;
-extern unsigned char  ct06_cells[450];
-extern Ct06Armor  ct06_armors[];
-extern Ct06Chassis  ct06_chassis[];
-extern Ct06Shield  ct06_shields[];
-extern Ct06Gun  ct06_guns[];
-extern Ct06SystemType  ct06_systems[];
+extern Ct06Player  *  ct06_current; /* Ct06 current */
+extern Ct06VehicleType  ct06_types[]; /* Ct06 types */
+extern Ct06Player  *  ct06_other; /* Ct06 other */
+extern Ct06Player  *  ct06_players; /* Ct06 players */
+extern Ct06Weapon  ct06_weapons[]; /* Ct06 weapons */
+extern Ct06Terrain  ct06_terrain[]; /* Ct06 terrain */
+extern int  ct06_extra_players;   /* Ct06 extra players */
+extern int  ct06_color;           /* Ct06 color */
+extern void  *  ct06_map_file;    /* Ct06 map file */
+extern short  ct06_map_x, ct06_map_y; /* Ct06 map x, Ct06 map y */
+extern unsigned char  ct06_cells[450]; /* Ct06 cells */
+extern Ct06Armor  ct06_armors[];  /* Ct06 armors */
+extern Ct06Chassis  ct06_chassis[]; /* Ct06 chassis */
+extern Ct06Shield  ct06_shields[]; /* Ct06 shields */
+extern Ct06Gun  ct06_guns[];      /* Ct06 guns */
+extern Ct06SystemType  ct06_systems[]; /* Ct06 systems */
 char  *  damage_text(int value);
 char  *  heat_text(int value);
-extern __declspec(dllimport) int  ct06_other_number;
-extern __declspec(dllimport) char  *  ct06_account;
-extern char  ct06_buffer[80];
-extern char  ct06_buffer2[80];
-extern int  ct06_world_size;
-extern int  ct06_population_limit;
-extern float  ct06_percent;
+extern __declspec(dllimport) int  ct06_other_number; /* Ct06 other number */
+extern __declspec(dllimport) char  *  ct06_account; /* Ct06 account */
+extern char  ct06_buffer[80];     /* Ct06 buffer */
+extern char  ct06_buffer2[80];    /* Ct06 buffer2 */
+extern int  ct06_world_size;      /* Ct06 world size */
+extern int  ct06_population_limit; /* Ct06 population limit */
+extern float  ct06_percent;       /* Ct06 percent */
 #define ct06_percent 100.0F
-extern double  ct06_fraction;
+extern double  ct06_fraction;     /* Ct06 fraction */
 #define ct06_fraction 0.01
 char  *  format_number(long value);
 long  tax_revenue(long value, int rate);
@@ -692,61 +692,61 @@ void  send_to_channel(int channel);
 int  nearest_heading(int bearing);
 char  *  heading_name(int direction);
 void   draw_short_range_scan(int count);
-extern char  ct06_text_09a6[];
-extern char  ct06_text_0a5c[];
-extern char  ct06_text_08de[];
-extern char  ct06_text_0a6b[];
-extern char  ct06_text_091c[];
-extern char  ct06_text_0a7a[];
-extern char  ct06_text_0968[];
-extern char  ct06_text_0a88[];
-extern char  ct06_text_0a96[];
-extern char  ct06_text_0a99[];
-extern char  ct06_text_0aac[];
-extern char  ct06_text_0aaf[];
-extern char  ct06_text_0ac2[];
-extern char  ct06_text_0ac5[];
-extern char  ct06_text_0ad8[];
-extern char  ct06_text_0adb[];
-extern char  ct06_text_0b3f[];
-extern char  ct06_text_0b44[];
-extern char  ct06_text_0b4d[];
-extern char  ct06_text_0b52[];
-extern char  ct06_text_0b5b[];
-extern char  ct06_text_0b63[];
-extern char  ct06_text_0b6a[];
-extern char  ct06_text_0b78[];
-extern char  ct06_text_0b7f[];
-extern char  ct06_text_0b85[];
-extern char  ct06_text_0b8e[];
-extern char  ct06_text_0b94[];
-extern char  ct06_text_0b99[];
-extern char  ct06_text_0ba1[];
+extern char  ct06_text_09a6[];    /* Text pool offset 0x09A6 */
+extern char  ct06_text_0a5c[];    /* Text pool offset 0x0A5C */
+extern char  ct06_text_08de[];    /* Text pool offset 0x08DE */
+extern char  ct06_text_0a6b[];    /* Text pool offset 0x0A6B */
+extern char  ct06_text_091c[];    /* Text pool offset 0x091C */
+extern char  ct06_text_0a7a[];    /* Text pool offset 0x0A7A */
+extern char  ct06_text_0968[];    /* Text pool offset 0x0968 */
+extern char  ct06_text_0a88[];    /* Text pool offset 0x0A88 */
+extern char  ct06_text_0a96[];    /* Text pool offset 0x0A96 */
+extern char  ct06_text_0a99[];    /* Text pool offset 0x0A99 */
+extern char  ct06_text_0aac[];    /* Text pool offset 0x0AAC */
+extern char  ct06_text_0aaf[];    /* Text pool offset 0x0AAF */
+extern char  ct06_text_0ac2[];    /* Text pool offset 0x0AC2 */
+extern char  ct06_text_0ac5[];    /* Text pool offset 0x0AC5 */
+extern char  ct06_text_0ad8[];    /* Text pool offset 0x0AD8 */
+extern char  ct06_text_0adb[];    /* Text pool offset 0x0ADB */
+extern char  ct06_text_0b3f[];    /* Text pool offset 0x0B3F */
+extern char  ct06_text_0b44[];    /* Text pool offset 0x0B44 */
+extern char  ct06_text_0b4d[];    /* Text pool offset 0x0B4D */
+extern char  ct06_text_0b52[];    /* Text pool offset 0x0B52 */
+extern char  ct06_text_0b5b[];    /* Text pool offset 0x0B5B */
+extern char  ct06_text_0b63[];    /* Text pool offset 0x0B63 */
+extern char  ct06_text_0b6a[];    /* Text pool offset 0x0B6A */
+extern char  ct06_text_0b78[];    /* Text pool offset 0x0B78 */
+extern char  ct06_text_0b7f[];    /* Text pool offset 0x0B7F */
+extern char  ct06_text_0b85[];    /* Text pool offset 0x0B85 */
+extern char  ct06_text_0b8e[];    /* Text pool offset 0x0B8E */
+extern char  ct06_text_0b94[];    /* Text pool offset 0x0B94 */
+extern char  ct06_text_0b99[];    /* Text pool offset 0x0B99 */
+extern char  ct06_text_0ba1[];    /* Text pool offset 0x0BA1 */
 
-extern char  ct06_text_09dd[];
-extern char  ct06_text_0aee[];
-extern char  ct06_text_0af0[];
-extern char  ct06_text_0af3[];
-extern char  ct06_text_0af6[];
-extern char  ct06_text_0afe[];
-extern char  ct06_text_0bad[];
-extern char  ct06_text_0bb7[];
-extern char  ct06_text_0bbc[];
-extern char  ct06_text_0aee[];
-extern char  ct06_text_0af3[];
-extern char  ct06_text_0bca[];
-extern char  ct06_text_0bd3[];
-extern char  ct06_text_0bd6[];
-extern char  ct06_text_0be0[];
-extern char  ct06_text_0be3[];
-extern char  ct06_text_0be8[];
-extern char  ct06_text_0bec[];
-extern char  ct06_text_0b0d[];
-extern char  ct06_text_0b10[];
-extern char  ct06_text_0b19[];
-extern char  ct06_text_0b23[];
-extern char  ct06_text_0b2e[];
-extern char  ct06_text_0b38[];
+extern char  ct06_text_09dd[];    /* Text pool offset 0x09DD */
+extern char  ct06_text_0aee[];    /* Text pool offset 0x0AEE */
+extern char  ct06_text_0af0[];    /* Text pool offset 0x0AF0 */
+extern char  ct06_text_0af3[];    /* Text pool offset 0x0AF3 */
+extern char  ct06_text_0af6[];    /* Text pool offset 0x0AF6 */
+extern char  ct06_text_0afe[];    /* Text pool offset 0x0AFE */
+extern char  ct06_text_0bad[];    /* Text pool offset 0x0BAD */
+extern char  ct06_text_0bb7[];    /* Text pool offset 0x0BB7 */
+extern char  ct06_text_0bbc[];    /* Text pool offset 0x0BBC */
+extern char  ct06_text_0aee[];    /* Text pool offset 0x0AEE */
+extern char  ct06_text_0af3[];    /* Text pool offset 0x0AF3 */
+extern char  ct06_text_0bca[];    /* Text pool offset 0x0BCA */
+extern char  ct06_text_0bd3[];    /* Text pool offset 0x0BD3 */
+extern char  ct06_text_0bd6[];    /* Text pool offset 0x0BD6 */
+extern char  ct06_text_0be0[];    /* Text pool offset 0x0BE0 */
+extern char  ct06_text_0be3[];    /* Text pool offset 0x0BE3 */
+extern char  ct06_text_0be8[];    /* Text pool offset 0x0BE8 */
+extern char  ct06_text_0bec[];    /* Text pool offset 0x0BEC */
+extern char  ct06_text_0b0d[];    /* Text pool offset 0x0B0D */
+extern char  ct06_text_0b10[];    /* Text pool offset 0x0B10 */
+extern char  ct06_text_0b19[];    /* Text pool offset 0x0B19 */
+extern char  ct06_text_0b23[];    /* Text pool offset 0x0B23 */
+extern char  ct06_text_0b2e[];    /* Text pool offset 0x0B2E */
+extern char  ct06_text_0b38[];    /* Text pool offset 0x0B38 */
 /* String declarations above refer to original DGROUP storage (NE segment 14).
  * Define CT06_ONLY to the function ID in build/part06/function_ids.json for
  * isolated compilation. This preserves the original five-byte  call sites;
@@ -922,96 +922,96 @@ void   cmd_survey(void);
 #include "common.h"
 #ifndef PART07_SEGMENT8
 char  *   damage_text(int value);
-extern char  ct_critical[];
+extern char  ct_critical[];       /* Critical */
 char  *   heat_text(int value);
 /* Packed fields are named only where this shard establishes their use. */
 #pragma pack(4)
 typedef struct { int /* +0x00 */ weapon, /* +0x04 */ capacity, /* +0x08 */ quantity; } CtStock;
 typedef struct { int /* +0x00 */ flags, /* +0x04 */ type, /* +0x08 */ damage, /* +0x0C */ reload_time, /* +0x10 */ load_timer, /* +0x14 */ value; } CtEquipment;
 typedef struct {
-    char /* +0x00 */ userid[30];
-    short /* +0x1E */ id;
-    char /* +0x20 */ name[30];
-    short /* +0x3E */ model, /* +0x40 */ hull, /* +0x42 */ chassis, /* +0x44 */ chassis_damage, /* +0x46 */ fire_control, /* +0x48 */ fire_control_damage, /* +0x4A */ armor;
-    short /* +0x4C */ heading, /* +0x4E */ new_heading, /* +0x50 */ top_speed, /* +0x52 */ terrain_limit, /* +0x54 */ speed, /* +0x56 */ new_speed;
-    short /* +0x58 */ prov_row, /* +0x5A */ prov_col, /* +0x5C */ zone_row, /* +0x5E */ zone_col;
-    short /* +0x60 */ max_damage, /* +0x62 */ damage, /* +0x64 */ kills;
-    short /* +0x66 */ flags;
-    CtEquipment /* +0x68 */ weapons[10], /* +0x158 */ systems[10];
+    char /* +0x00 */ userid[30];  /* BBS account identifier */
+    short /* +0x1E */ id;         /* Id */
+    char /* +0x20 */ name[30];    /* Display name */
+    short /* +0x3E */ model, /* +0x40 */ hull, /* +0x42 */ chassis, /* +0x44 */ chassis_damage, /* +0x46 */ fire_control, /* +0x48 */ fire_control_damage, /* +0x4A */ armor; /* Model, Hull, Chassis, Chassis damage, Fire control, Fire control damage, Equipped armor */
+    short /* +0x4C */ heading, /* +0x4E */ new_heading, /* +0x50 */ top_speed, /* +0x52 */ terrain_limit, /* +0x54 */ speed, /* +0x56 */ new_speed; /* Heading, New heading, Maximum movement speed, Terrain limit, Speed, New speed */
+    short /* +0x58 */ prov_row, /* +0x5A */ prov_col, /* +0x5C */ zone_row, /* +0x5E */ zone_col; /* Prov row, Prov col, Zone row, Zone col */
+    short /* +0x60 */ max_damage, /* +0x62 */ damage, /* +0x64 */ kills; /* Damage the hull can withstand, Base damage per hit, Kills */
+    short /* +0x66 */ flags;      /* Flags */
+    CtEquipment /* +0x68 */ weapons[10], /* +0x158 */ systems[10]; /* Weapons, Systems */
 } CtVehicle07;
 typedef struct {
-    short /* +0x00 */ channel;
-    char /* +0x02 */ letter;
-    unsigned /* +0x04 */ flags;
-    int /* +0x08 */ encrypt_key, /* +0x0C */ target, /* +0x10 */ target_type;
-    int /* +0x14 */ aim_prov_row, /* +0x18 */ aim_prov_col, /* +0x1C */ aim_zone_row, /* +0x20 */ aim_zone_col;
-    int /* +0x24 */ last_attacker, /* +0x28 */ self_destruct, /* +0x2C */ combat_timer;
-    CtStock /* +0x30 */ incoming[10];
-    CtEquipment /* +0xA8 */ outgoing[10];
-    struct CtProfile07 * /* +0x198 */ account;
-    struct CtMap07 * /* +0x19C */ province;
-    CtVehicle07 * /* +0x1A0 */ tank;
+    short /* +0x00 */ channel;    /* Channel */
+    char /* +0x02 */ letter;      /* Letter */
+    unsigned /* +0x04 */ flags;   /* Flags */
+    int /* +0x08 */ encrypt_key, /* +0x0C */ target, /* +0x10 */ target_type; /* Encrypt key, Target, Target type */
+    int /* +0x14 */ aim_prov_row, /* +0x18 */ aim_prov_col, /* +0x1C */ aim_zone_row, /* +0x20 */ aim_zone_col; /* Aim prov row, Aim prov col, Aim zone row, Aim zone col */
+    int /* +0x24 */ last_attacker, /* +0x28 */ self_destruct, /* +0x2C */ combat_timer; /* Last attacker, Self destruct, Combat timer */
+    CtStock /* +0x30 */ incoming[10]; /* Incoming */
+    CtEquipment /* +0xA8 */ outgoing[10]; /* Outgoing */
+    struct CtProfile07 * /* +0x198 */ account; /* Current player account */
+    struct CtMap07 * /* +0x19C */ province; /* Current map province */
+    CtVehicle07 * /* +0x1A0 */ tank; /* Active tank record */
 } CtActor07;
 typedef struct {
-    char * /* +0x00 */ name;
-    void (* /* +0x04 */ fire)(void);
-    void (* /* +0x08 */ impact)(int, int, int, int, int, int);
+    char * /* +0x00 */ name;      /* Display name */
+    void (* /* +0x04 */ fire)(void); /* Weapon firing callback */
+    void (* /* +0x08 */ impact)(int, int, int, int, int, int); /* Handler invoked when the shot lands */
     int /* +0x0C */ max_ammo, /* +0x10 */ range, /* +0x14 */ reload_time, /* +0x18 */ speed, /* +0x1C */ blast_radius, /* +0x20 */ flags, /* +0x24 */ damage;
-    long /* +0x28 */ price;
+    long /* +0x28 */ price;       /* Purchase price */
 } CtStockType;
 #pragma pack()
 #pragma pack(4)
 typedef struct CtMap07 {
-    short /* +0x00 */ row, /* +0x02 */ col;
+    short /* +0x00 */ row, /* +0x02 */ col; /* Vertical map coordinate, Horizontal map coordinate */
     char /* +0x04 */ owner[30];                      /* the owner's User-ID */
-    char /* +0x22 */ name[30];
-    unsigned char /* +0x40 */ terrain[450];
-    unsigned char /* +0x202 */ buildings[450];
-    short /* +0x3C4 */ loyalty, /* +0x3C6 */ education, /* +0x3C8 */ aggression;
-    short /* +0x3CA */ farming_labor, /* +0x3CC */ refining_labor, /* +0x3CE */ mining_labor;
-    short /* +0x3D0 */ grain_quality, /* +0x3D2 */ oil_quality, /* +0x3D4 */ mineral_quality;
-    short /* +0x3D6 */ grain, /* +0x3D8 */ oil, /* +0x3DA */ minerals;
-    long /* +0x3DC */ population;
-    long /* +0x3E0 */ troops, /* +0x3E4 */ max_troops;
-    short /* +0x3E8 */ growth_rate, /* +0x3EA */ levy_rate, /* +0x3EC */ tax_rate, /* +0x3EE */ orders;
-    short /* +0x3F0 */ nukes;
-    short /* +0x3F2 */ guard_percent;
+    char /* +0x22 */ name[30];    /* Display name */
+    unsigned char /* +0x40 */ terrain[450]; /* Terrain */
+    unsigned char /* +0x202 */ buildings[450]; /* Buildings */
+    short /* +0x3C4 */ loyalty, /* +0x3C6 */ education, /* +0x3C8 */ aggression; /* Loyalty, Education, Aggression */
+    short /* +0x3CA */ farming_labor, /* +0x3CC */ refining_labor, /* +0x3CE */ mining_labor; /* Farming labor, Refining labor, Mining labor */
+    short /* +0x3D0 */ grain_quality, /* +0x3D2 */ oil_quality, /* +0x3D4 */ mineral_quality; /* Grain quality, Oil quality, Mineral quality */
+    short /* +0x3D6 */ grain, /* +0x3D8 */ oil, /* +0x3DA */ minerals; /* Grain, Oil, Minerals */
+    long /* +0x3DC */ population; /* Population */
+    long /* +0x3E0 */ troops, /* +0x3E4 */ max_troops; /* Troops, Maximum troops */
+    short /* +0x3E8 */ growth_rate, /* +0x3EA */ levy_rate, /* +0x3EC */ tax_rate, /* +0x3EE */ orders; /* Growth rate, Levy rate, Tax rate, Orders */
+    short /* +0x3F0 */ nukes;     /* Nukes */
+    short /* +0x3F2 */ guard_percent; /* Guard percent */
 } CtMap07;
 typedef struct CtProfile07 {
-    char /* +0x00 */ userid[30];
-    long /* +0x20 */ score, /* +0x24 */ ruler_score, /* +0x28 */ combat_score, /* +0x2C */ cash;
-    short /* +0x30 */ kills;
-    long /* +0x34 */ population;
-    short /* +0x38 */ flags, /* +0x3A */ last_tank_id;
-    char /* +0x3C */ nation[30];
-    long /* +0x5C */ debt;
+    char /* +0x00 */ userid[30];  /* BBS account identifier */
+    long /* +0x20 */ score, /* +0x24 */ ruler_score, /* +0x28 */ combat_score, /* +0x2C */ cash; /* Accumulated points, Ruler score, Combat score, Money carried */
+    short /* +0x30 */ kills;      /* Kills */
+    long /* +0x34 */ population;  /* Population */
+    short /* +0x38 */ flags, /* +0x3A */ last_tank_id; /* Flags, Last tank id */
+    char /* +0x3C */ nation[30];  /* Nation */
+    long /* +0x5C */ debt;        /* Debt */
 } CtProfile07;
 typedef struct {
-    unsigned char /* +0x00 */ symbol;
-    char * /* +0x04 */ name;
-    int /* +0x08 */ cover;
-    char * /* +0x0C */ color;
+    unsigned char /* +0x00 */ symbol; /* Symbol */
+    char * /* +0x04 */ name;      /* Display name */
+    int /* +0x08 */ cover;        /* Cover */
+    char * /* +0x0C */ color;     /* Color */
 } CtTerrain07;
 #pragma pack()
-extern CtTerrain07  terrain_types[];
-extern char  heading_note[80];
-extern char  speed_note[80];
-extern short  map_key[2];
-extern char  fmt_heading[], fmt_slower[], fmt_faster[], fmt_stopped[];
-extern char  missing_map[];
-extern void  *  ct_btv;
+extern CtTerrain07  terrain_types[]; /* Terrain symbols and combat modifiers */
+extern char  heading_note[80];    /* Heading note */
+extern char  speed_note[80];      /* Speed note */
+extern short  map_key[2];         /* Map key */
+extern char  fmt_heading[], fmt_slower[], fmt_faster[], fmt_stopped[]; /* Fmt heading, Fmt slower, Fmt faster, Fmt stopped */
+extern char  missing_map[];       /* Missing map */
+extern void  *  ct_btv;           /* Btv */
 extern char  *   heading_name(int heading);
-extern __declspec(dllimport) char  *  ct_user_name;
-extern CtActor07 *ct_current;
+extern __declspec(dllimport) char  *  ct_user_name; /* User name */
+extern CtActor07 *ct_current;     /* Current */
 typedef CtActor07  * AliasType_current_actor;
-extern __declspec(dllimport) char  *  ct_margv[];
-extern CtStockType  stock_types[];
+extern __declspec(dllimport) char  *  ct_margv[]; /* Command arguments supplied by the host */
+extern CtStockType  stock_types[]; /* Stock types */
 typedef struct {
-    char * /* +0x00 */ code, * /* +0x04 */ name;
-    int /* +0x08 */ timer, /* +0x0C */ counter, /* +0x10 */ unk_0x10;
-    long /* +0x14 */ price;
+    char * /* +0x00 */ code, * /* +0x04 */ name; /* Code, */
+    int /* +0x08 */ timer, /* +0x0C */ counter, /* +0x10 */ unk_0x10; /* Timer, Counter, Unk 0x10 */
+    long /* +0x14 */ price;       /* Purchase price */
 } CtEquipmentType;
-extern CtEquipmentType  equipment_types[];
+extern CtEquipmentType  equipment_types[]; /* Equipment types */
 
 extern void   send_to_channel(int channel);
 
@@ -1026,23 +1026,23 @@ void   cmd_list(void);
 
 #pragma pack(4)
 typedef struct {
-    char * /* +0x00 */ name;
+    char * /* +0x00 */ name;      /* Display name */
     int /* +0x04 */ weapon_banks, /* +0x08 */ weight_limit, /* +0x0C */ min_chassis, /* +0x10 */ cargo_capacity, /* +0x14 */ max_damage;
-    int /* +0x18 */ unk_0x18;
-    long /* +0x1C */ price;
+    int /* +0x18 */ unk_0x18;     /* Unk 0x18 */
+    long /* +0x1C */ price;       /* Purchase price */
 } CtDriveType;
 typedef struct { char * /* +0x00 */ name; int /* +0x04 */ ratings[2]; long /* +0x0C */ price; } CtArmorType;
 typedef struct {
-    char * /* +0x00 */ name;
-    int /* +0x04 */ accuracy, /* +0x08 */ target_range, /* +0x0C */ sight_range, /* +0x10 */ reliability;
-    long /* +0x14 */ price;
+    char * /* +0x00 */ name;      /* Display name */
+    int /* +0x04 */ accuracy, /* +0x08 */ target_range, /* +0x0C */ sight_range, /* +0x10 */ reliability; /* Accuracy, Target range, Sight range, Reliability */
+    long /* +0x14 */ price;       /* Purchase price */
 } CtFuelType;
 #pragma pack()
-extern CtDriveType  drive_types[];
-extern CtArmorType  armor_types[];
-extern CtArmorType  engine_types[];
-extern CtFuelType  fuel_types[];
-extern long  purchase_limit;
+extern CtDriveType  drive_types[]; /* Drive types */
+extern CtArmorType  armor_types[]; /* Armor types */
+extern CtArmorType  engine_types[]; /* Engine types */
+extern CtFuelType  fuel_types[];  /* Fuel types */
+extern long  purchase_limit;      /* Purchase limit */
 extern char  *   format_number(long value);
 extern int   can_buy_weapon(int type);
 extern int   can_buy_system(int type);
@@ -1071,92 +1071,92 @@ void   cmd_screen(void);
 
 #define CURRENT_CELL (ct_current->province->buildings[ct_current->tank->zone_row * 30 + ct_current->tank->zone_col])
 extern int   count_buildings(int flags);
-extern long  first_site_fee;
-extern long  second_site_fee;
-extern int  site_limit;
-extern char  token_first_site[], token_second_site[], free_site_text[];
+extern long  first_site_fee;      /* First site fee */
+extern long  second_site_fee;     /* Second site fee */
+extern int  site_limit;           /* Site limit */
+extern char  token_first_site[], token_second_site[], free_site_text[]; /* Token first site, Token second site, Used by cmd_build */
 void   cmd_build(void);
 
 void   cmd_remove(void);
-extern char  token_amount[], token_farming[], token_refining[], token_mining[];
-extern char  token_growth[], token_levy[], token_tax[], token_guard[];
-extern char  token_formation[], token_attack_mode[];
+extern char  token_amount[], token_farming[], token_refining[], token_mining[]; /* Token amount, Token farming, Token refining, Token mining */
+extern char  token_growth[], token_levy[], token_tax[], token_guard[]; /* Token growth, Token levy, Token tax, Token guard */
+extern char  token_formation[], token_attack_mode[]; /* Token formation, Token attack mode */
 void   cmd_set(void);
 
-extern char  token_limit[], token_capacity[], token_balance[], token_flag[];
+extern char  token_limit[], token_capacity[], token_balance[], token_flag[]; /* Token limit, Token capacity, Token balance, Token flag */
 void   cmd_sysop_set(void);
 
 #pragma pack(4)
 typedef struct { unsigned long /* +0x00 */ flags; } CtSession07;
 #pragma pack()
-extern __declspec(dllimport) CtSession07  *  ct_session;
-extern CtActor07  *  all_actors;
-extern int  robot_count;
-extern int  map_height;
-extern char  text_a69[];
-extern char  text_d1f[];
-extern char  text_d28[];
-extern char  text_d50[];
-extern char  text_d84[];
-extern char  text_d94[];
-extern char  text_da2[];
-extern char  text_db0[];
-extern char  text_dbe[];
-extern char  text_dcc[];
-extern char  text_dda[];
-extern char  text_de8[];
-extern char  text_df6[];
-extern char  text_e04[];
-extern char  text_e12[];
-extern char  text_e24[];
-extern char  text_e30[];
-extern char  text_e40[];
-extern char  text_e50[];
-extern char  text_e60[];
-extern char  text_e70[];
-extern char  text_e83[];
-extern char  text_e96[];
-extern char  text_ea7[];
-extern char  text_ecc[];
-extern char  text_ef1[];
-extern char  text_f02[];
-extern char  text_f14[];
-extern char  text_f26[];
-extern char  text_f41[];
-extern char  text_f5c[];
-extern char  text_f9d[];
-extern char  text_fe4[];
-extern char  text_fec[];
-extern char  text_1001[];
-extern char  text_1021[];
-extern char  text_1031[];
-extern char  text_103b[];
-extern char  text_1068[];
-extern char  text_1072[];
+extern __declspec(dllimport) CtSession07  *  ct_session; /* Session */
+extern CtActor07  *  all_actors;  /* All actors */
+extern int  robot_count;          /* Robot count */
+extern int  map_height;           /* Map height */
+extern char  text_a69[];          /* Used by debug_tank */
+extern char  text_d1f[];          /* Used by cmd_debug */
+extern char  text_d28[];          /* Used by cmd_debug */
+extern char  text_d50[];          /* Used by cmd_debug */
+extern char  text_d84[];          /* Used by cmd_debug */
+extern char  text_d94[];          /* Used by cmd_debug */
+extern char  text_da2[];          /* Used by cmd_debug */
+extern char  text_db0[];          /* Used by cmd_debug */
+extern char  text_dbe[];          /* Used by cmd_debug */
+extern char  text_dcc[];          /* Used by cmd_debug */
+extern char  text_dda[];          /* Used by cmd_debug */
+extern char  text_de8[];          /* Used by cmd_debug */
+extern char  text_df6[];          /* Used by cmd_debug */
+extern char  text_e04[];          /* Used by cmd_debug */
+extern char  text_e12[];          /* Used by cmd_debug */
+extern char  text_e24[];          /* Used by debug_tank */
+extern char  text_e30[];          /* Used by debug_tank */
+extern char  text_e40[];          /* Used by debug_tank */
+extern char  text_e50[];          /* Used by debug_tank */
+extern char  text_e60[];          /* Used by debug_tank */
+extern char  text_e70[];          /* Used by debug_tank */
+extern char  text_e83[];          /* Used by debug_tank */
+extern char  text_e96[];          /* Used by debug_tank */
+extern char  text_ea7[];          /* Used by debug_tank */
+extern char  text_ecc[];          /* Used by debug_tank */
+extern char  text_ef1[];          /* Used by debug_tank */
+extern char  text_f02[];          /* Used by debug_tank */
+extern char  text_f14[];          /* Used by debug_tank */
+extern char  text_f26[];          /* Used by debug_tank */
+extern char  text_f41[];          /* Used by debug_tank */
+extern char  text_f5c[];          /* Used by debug_tank */
+extern char  text_f9d[];          /* Used by debug_tank */
+extern char  text_fe4[];          /* Used by debug_tank */
+extern char  text_fec[];          /* Used by debug_tank */
+extern char  text_1001[];         /* Used by debug_tank */
+extern char  text_1021[];         /* Used by debug_tank */
+extern char  text_1031[];         /* Used by debug_tank */
+extern char  text_103b[];         /* Used by debug_tank */
+extern char  text_1068[];         /* Used by debug_tank */
+extern char  text_1072[];         /* Used by debug_tank */
 void   debug_tank(void);
 void   cmd_debug(void);
 
 void   debug_tank(void);
-extern void  *  ct_btv;
+extern void  *  ct_btv;           /* Btv */
 void   select_province_db(void);
 #else
 #pragma pack(4)
 typedef struct {
-    char * /* +0x00 */ name;
-    char * /* +0x04 */ description;
-    unsigned char /* +0x08 */ digits[100];
+    char * /* +0x00 */ name;      /* Display name */
+    char * /* +0x04 */ description; /* Description */
+    unsigned char /* +0x08 */ digits[100]; /* Digits */
 } CtPasswordRecord;
 #pragma pack()
-static CtPasswordRecord  *found;
-static char decoded[9];
-extern CtPasswordRecord  password_records[13];
+static CtPasswordRecord  *found;  /* Found */
+static char decoded[9];           /* Decoded */
+extern CtPasswordRecord  password_records[13]; /* Password records */
 char  *   decode_activation(CtPasswordRecord  *record,
-                                  unsigned char  *key);
+                                  unsigned char  *key); /* Keyboard code including extended keys */
 CtPasswordRecord  *   find_activation(char  *name,
                                     CtPasswordRecord  *records, int count);
 int   check_activation(char  *name, char  *password);
 char  *   decode_activation(CtPasswordRecord  *record,
-                                  unsigned char  *key);
+                                  unsigned char  *key); /* Keyboard code including extended keys */
 CtPasswordRecord  *   find_activation(char  *name,
                                     CtPasswordRecord  *records, int count);
 #endif
@@ -1186,13 +1186,14 @@ CtPasswordRecord  *   find_activation(char  *name,
 #undef margv
 #undef p05_channel
 #define p05_channel usrnum
+/* Locate the command table entry for the player's input. */
 P05Command  *   find_command(char  *text, P05Command  *table, int count)
 {
-    int result;
-    P05Command  *low;
-    P05Command  *middle;
-    P05Command  *high;
-    int length;
+    int result;                   /* Result from strncmp */
+    P05Command  *low;             /* Low */
+    P05Command  *middle;          /* Middle */
+    P05Command  *high;            /* High */
+    int length;                   /* Result from strlen */
     low = table;
     high = table + count - 1;
     if ((length = strlen(text)) < 3)
@@ -1231,7 +1232,7 @@ void   game_input(void)
 {
     typedef P05User  * AliasType_p05_users;
 
-    char  *text;
+    char  *text;                  /* Display text */
     if (margc == 0) { prfmsg(HELPCMDS); outprf(usrnum); return; }
     {
         text = p05_argv[0];
@@ -1347,8 +1348,8 @@ void   cmd_top(void)
     typedef void  * AliasType_p05_account_db;
     typedef int AliasType_p05_list_limit;
 
-    P05Account account;
-    int count = 0;
+    P05Account account;           /* Current player account */
+    int count = 0;                /* Count */
     setbtv((*(AliasType_p05_account_db *)&ct_accounts));
     prfmsg(TOP1);
     if (qrybtv(0, 1, 63)) {
@@ -1385,7 +1386,7 @@ void   cmd_name(void)
     typedef P05User  * AliasType_p05_current;
     typedef void  * AliasType_p05_map_db;
 
-    register P05User **current = &(*(AliasType_p05_current *)&ct_current);
+    register P05User **current = &(*(AliasType_p05_current *)&ct_current); /* Current */
     if (margc < 3) { prfmsg(HELPSELF); }
     else {
         if (sameto(p05_argv[1], p05_word_tank)) {
@@ -1439,9 +1440,9 @@ void   cmd_give(void)
     typedef long AliasType_p05_transfer_minimum;
     typedef P05User  * AliasType_p05_users;
 
-    int found;
-    P05User  *recipient;
-    long amount;
+    int found;                    /* Found */
+    P05User  *recipient;          /* Recipient */
+    long amount;                  /* Result from atol */
     if (margc != 3) {
         prfmsg(HELPBANK); outprf(usrnum); return;
     } else if (!strncmp(p05_argv[2], p05_owner, 30)) {
@@ -1498,7 +1499,7 @@ void   cmd_bank(void)
     typedef long AliasType_p05_deposit_rate;
     typedef int AliasType_p05_rate;
 
-    long amount;
+    long amount;                  /* Result from atol */
     if (margc == 1) { prfmsg(HELPVELO); }
     else {
         if (sameto(p05_argv[1], p05_word_balance)) {
@@ -1636,9 +1637,9 @@ void   list_provinces(char  *owner)
 {
     typedef void  * AliasType_p05_map_db;
 
-    long total_score = 0L;
-    long total_cash = 0L;
-    P05Record record;
+    long total_score = 0L;        /* Total score */
+    long total_cash = 0L;         /* Total cash */
+    P05Record record;             /* Record */
     setbtv((*(AliasType_p05_map_db *)&ct_maps));
     stzcpy(record.owner, owner, 30);
     prfmsg(PVLDTL, owner);
@@ -1676,8 +1677,8 @@ void   cmd_self_destruct(void)
     typedef P05User  * AliasType_p05_current;
     typedef P05User  * AliasType_p05_users;
 
-    int distance;
-    P05User  *user;
+    int distance;                 /* Result from tank_distance */
+    P05User  *user;               /* Host user record */
     int i;
     if (margc != 2) { prfmsg(HELPWHO); send_to_channel(usrnum); return; }
     {
@@ -1867,7 +1868,7 @@ void   cmd_velocity(void)
     typedef Ct06Player  * AliasType_ct06_current;
     typedef Ct06VehicleType AliasType_ct06_types;
 
-    int speed;
+    int speed;                    /* Shared by create_mechanoid and damage_component */
     if (margc != 2 || isalpha(*margv[1]) || (speed = atol(margv[1])) < 0)
         { prfmsg(HELPJUMP); send_to_channel(usrnum); return; }
     else if ((*(AliasType_ct06_current *)&ct_current)->tank->chassis_damage > 0)
@@ -1901,7 +1902,7 @@ void   cmd_velocity(void)
 #define isalpha(c) (ct06_ctype[(unsigned char)(c) + 1] & 12)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
-extern char nt_pool_411050[];
+extern char nt_pool_411050[];     /* Pooled literal at 411050 */
 #define ct06_text_0adb (nt_pool_411050 + 915)
 #define ct06_text_0ad8 (nt_pool_411050 + 912)
 #define ct06_text_0ac5 (nt_pool_411050 + 893)
@@ -2033,12 +2034,12 @@ void   cmd_map(void)
     typedef Ct06Player  * AliasType_ct06_players;
     typedef Ct06Terrain AliasType_ct06_terrain;
 
-    int column, row, i;
-    volatile int previous;
-    int old;
-    int terrain;
-    Ct06Player **current = &(*(AliasType_ct06_current *)&ct_current);
-    Ct06Player *player;
+    int column, row, i;           /* Column, Vertical map coordinate */
+    volatile int previous;        /* Previous */
+    int old;                      /* Old */
+    int terrain;                  /* Terrain */
+    Ct06Player **current = &(*(AliasType_ct06_current *)&ct_current); /* Current */
+    Ct06Player *player;           /* Player */
     setbtv((*(AliasType_ct06_map_file *)&ct_maps));
     (*(AliasType_ct06_map_x *)&p05_key) = (*current)->tank->prov_row;
     ct06_map_y = (*current)->tank->prov_col;
@@ -2135,8 +2136,8 @@ void   cmd_survey(void)
     typedef short AliasType_ct06_map_x;
     typedef int AliasType_ct06_population_limit;
 
-    int relation, percentage;
-    long friendly, other;
+    int relation, percentage;     /* Result from strncmp, Percentage */
+    long friendly, other;         /* Friendly, Other */
     setbtv((*(AliasType_ct06_map_file *)&ct_maps));
     (*(AliasType_ct06_map_x *)&p05_key) = (*(AliasType_ct06_current *)&ct_current)->tank->prov_row;
     ct06_map_y = (*(AliasType_ct06_current *)&ct_current)->tank->prov_col;
@@ -2201,7 +2202,7 @@ void   cmd_survey(void)
  */
 char  *   rating_text(int value)
 {
-    char  *description;
+    char  *description;           /* Description */
     switch (value) {
     case 0: description = ct06_text_0b3f; break;
     case 1: description = ct06_text_0b44; break;
@@ -2231,7 +2232,7 @@ char  *   rating_text(int value)
  */
 char  *   percent_text(int value)
 {
-    char  *description;
+    char  *description;           /* Description */
     if (value < 26) description = ct06_text_0b3f;
     else if (value < 51) description = ct06_text_0b44;
     else if (value < 76) description = ct06_text_0b4d;
@@ -2258,7 +2259,7 @@ char  *   percent_text(int value)
  */
 char  *   quantity_text(long value)
 {
-    char  *description;
+    char  *description;           /* Description */
     if (value == 0L) description = ct06_text_0b63;
     else if (value < 1000L) description = ct06_text_0b6a;
     else if (value < 10000L) description = ct06_text_0b78;
@@ -2342,7 +2343,7 @@ void   target_tank(void)
     typedef Ct06Player  * AliasType_ct06_other;
     typedef Ct06Weapon AliasType_ct06_weapons;
 
-    int distance;
+    int distance;                 /* Result from tank_distance */
     find_session_by_letter(margv[1]);
     if (ct06_other_number == -1)
         { prfmsg(TARGECMU); send_to_channel(usrnum); return; }
@@ -2391,7 +2392,7 @@ void   target_bearing(void)
 {
     typedef Ct06Player  * AliasType_ct06_current;
 
-    int turn;
+    int turn;                     /* Result from atol */
     if ((turn = atol(margv[1])) < -180 || turn > 180)
         prfmsg(TARGSETD);
     else {
@@ -2585,7 +2586,7 @@ void   describe_defenders(void)
 {
     typedef Ct06Player  * AliasType_ct06_current;
 
-    long population;
+    long population;              /* Population */
     if ((*(AliasType_ct06_current *)&ct_current)->province->overlays[(*(AliasType_ct06_current *)&ct_current)->tank->zone_row * 30 + (*(AliasType_ct06_current *)&ct_current)->tank->zone_col] & 1)
         population = (*(AliasType_ct06_current *)&ct_current)->province->first_population;
     else
@@ -2636,7 +2637,7 @@ void   cmd_sight(void)
     typedef Ct06Player  * AliasType_ct06_other;
     typedef Ct06Weapon AliasType_ct06_weapons;
 
-    int bearing, distance;
+    int bearing, distance;        /* Result from tank_bearing, Result from tank_distance */
     if (margc != 2 || !isalpha(*margv[1])) {
         prfmsg(HELPSCAN);
         send_to_channel(usrnum);
@@ -2689,7 +2690,7 @@ void   cmd_scan(void)
     typedef Ct06VehicleType AliasType_ct06_types;
     typedef Ct06Weapon AliasType_ct06_weapons;
 
-    int distance, bearing, damage;
+    int distance, bearing, damage; /* Distance, Bearing, Base damage per hit */
     if (margc != 2 || !isalpha(*margv[1])) {
         prfmsg(HELPSHI); send_to_channel(usrnum); return;
     }
@@ -2756,8 +2757,8 @@ void   cmd_long_range_scan(void)
     typedef Ct06Weapon AliasType_ct06_weapons;
 
     int i;
-    Ct06Player  *player;
-    int distance, bearing;
+    Ct06Player  *player;          /* Player */
+    int distance, bearing;        /* Result from tank_distance, Result from tank_bearing */
     if ((*(AliasType_ct06_current *)&ct_current)->tank->fire_control_damage > 0)
         { prfmsg(ECMON, ((AliasType_ct06_weapons *)&ct_skills)[(*(AliasType_ct06_current *)&ct_current)->tank->fire_control].name); send_to_channel(usrnum); return; }
     else {
@@ -2794,7 +2795,7 @@ void   cmd_short_range_scan(void)
     typedef Ct06Player  * AliasType_ct06_current;
     typedef Ct06Weapon AliasType_ct06_weapons;
 
-    int count;
+    int count;                    /* Result from atol */
     if (margc > 1) {
         if (margc != 2 || !(ct06_ctype[(unsigned char)*margv[1] + 1] & 2)) {
             prfmsg(HELPLRS);
@@ -2834,7 +2835,7 @@ void   cmd_short_range_scan(void)
 #define isalpha(c) (ct06_ctype[(unsigned char)(c) + 1] & 12)
 #define ct06_percent 100.0F
 #define ct06_fraction 0.01
-extern char nt_pool_411050[];
+extern char nt_pool_411050[];     /* Pooled literal at 411050 */
 #define ct06_text_0aee (pool + 0x3a6)
 #define ct06_text_0af3 (pool + 0x3ab)
 #define ct06_text_0be0 (pool + 0x48c)
@@ -2846,17 +2847,17 @@ void   draw_short_range_scan(int scale)
     typedef int AliasType_ct06_extra_players;
     typedef Ct06Player  * AliasType_ct06_players;
 
-    int column;
-    int row;
-    register char *pool = nt_pool_411050;
-    Ct06Player *player;
-    int width, height, delta_x;
-    int x_step, origin_x;
-    volatile int delta_y;
-    int y_step;
-    volatile int map_row;
-    int origin_y;
-    unsigned char cells[450];
+    int column;                   /* Column */
+    int row;                      /* Vertical map coordinate */
+    register char *pool = nt_pool_411050; /* Pool */
+    Ct06Player *player;           /* Player */
+    int width, height, delta_x;   /* Horizontal extent, Vertical extent, Delta x */
+    int x_step, origin_x;         /* X step, Origin x */
+    volatile int delta_y;         /* Delta y */
+    int y_step;                   /* Y step */
+    volatile int map_row;         /* Map row */
+    int origin_y;                 /* Origin y */
+    unsigned char cells[450];     /* Cells */
     row = 0;
     do {
         column = 0;
@@ -2975,8 +2976,8 @@ void   cmd_fire_control_report(void)
     typedef Ct06Player  * AliasType_ct06_players;
     typedef Ct06Terrain AliasType_ct06_terrain;
 
-    int i, terrain;
-    Ct06Gun *guns = ((AliasType_ct06_guns *)&ct_weapons);
+    int i, terrain;               /* Terrain */
+    Ct06Gun *guns = ((AliasType_ct06_guns *)&ct_weapons); /* Guns */
     setmem(((AliasType_ct06_buffer *)&event_text), 80, 0);
     if ((*(AliasType_ct06_current *)&ct_current)->target_type == 1) {
         sprintf(((AliasType_ct06_buffer *)&event_text), ct06_text_0be3);
@@ -3039,8 +3040,8 @@ void   cmd_damage_report(void)
     typedef Ct06VehicleType AliasType_ct06_types;
     typedef Ct06Weapon AliasType_ct06_weapons;
 
-    int i, damage;
-    char *buffer = ((AliasType_ct06_buffer *)&event_text);
+    int i, damage;                /* Base damage per hit */
+    char *buffer = ((AliasType_ct06_buffer *)&event_text); /* Working data buffer */
     prfmsg(DCRHULL);
     prfmsg(DCROK);
     i = 0;
@@ -3095,7 +3096,7 @@ void   cmd_damage_report(void)
  */
 char  *   damage_text(int value)
 {
-    char  *description;
+    char  *description;           /* Description */
     if (value < 5) description = (char *)nt_text_411512;
     else if (value < 10) description = (char *)nt_text_411518;
     else if (value < 15) description = (char *)nt_text_411521;
@@ -3118,7 +3119,7 @@ char  *   damage_text(int value)
  */
 char  *   heat_text(int value)
 {
-    char  *description;
+    char  *description;           /* Description */
     if (value < 5) description = (char *)nt_text_411537;
     else if (value < 10) description = (char *)nt_text_41153c;
     else if (value < 15) description = (char *)nt_text_411543;
@@ -3145,9 +3146,9 @@ void   cmd_incoming_report(void)
     typedef CtActor07  * AliasType_current_actor;
     typedef CtStockType AliasType_stock_types;
 
-    int type;
+    int type;                     /* Type */
     int i;
-    int any;
+    int any;                      /* Any */
     prfmsg(ICR2);
     i = 0;
     any = 0;
@@ -3182,7 +3183,7 @@ void   cmd_helm(void)
     typedef char AliasType_speed_note;
     typedef CtTerrain07 AliasType_terrain_types;
 
-    unsigned char terrain;
+    unsigned char terrain;        /* Terrain */
     setmem(((AliasType_heading_note *)&event_text), 80, 0);
     setmem(((AliasType_speed_note *)&ct06_buffer2), 80, 0);
     if (ct_current->tank->heading != ct_current->tank->new_heading)
@@ -3255,8 +3256,8 @@ void   cmd_load(void)
     typedef short AliasType_map_key;
     typedef CtStockType AliasType_stock_types;
 
-    int type;
-    int slot;
+    int type;                     /* Type */
+    int slot;                     /* Result from atoi */
     if (margc != 3 || (_ctype[(unsigned char)ct_margv[2][0] + 1] & 12)) { prfmsg(HELPFCR); send_to_channel(usrnum); return; }
     else if (!(ct_current->tank->flags & 1)) { prfmsg(DROPPED); send_to_channel(usrnum); return; }
     else {
@@ -3343,8 +3344,8 @@ void   cmd_add(void)
     typedef long AliasType_purchase_limit;
     typedef CtStockType AliasType_stock_types;
 
-    int type;
-    int slot;
+    int type;                     /* Result from atoi */
+    int slot;                     /* Slot */
     if (margc != 3 || (_ctype[(unsigned char)ct_margv[2][0] + 1] & 12)) { prfmsg(HELPDROP); send_to_channel(usrnum); return; }
     else if (!(ct_current->tank->flags & 1)) { prfmsg(DROPPED); send_to_channel(usrnum); return; }
     else if (ct_current->account->debt >= (*(AliasType_purchase_limit *)&ct_credit_limit))
@@ -3418,7 +3419,7 @@ void   cmd_drop(void)
 {
     typedef CtActor07  * AliasType_current_actor;
 
-    int slot;
+    int slot;                     /* Result from atoi */
     if (margc != 2 || (_ctype[(unsigned char)ct_margv[1][0] + 1] & 12))
         { prfmsg(HELPRPT); send_to_channel(usrnum); return; }
     else if (!(ct_current->tank->flags & 1)) {
@@ -3560,8 +3561,8 @@ void   cmd_set(void)
     typedef CtActor07  * AliasType_current_actor;
     typedef short AliasType_map_key;
 
-    long amount;
-    int value;
+    long amount;                  /* Result from atol */
+    int value;                    /* Result from atoi */
     setbtv((*(AliasType_ct_btv *)&ct_maps));
     ((AliasType_map_key *)&p05_key)[0] = ct_current->tank->prov_row;
     ((AliasType_map_key *)&p05_key)[1] = ct_current->tank->prov_col;
@@ -3820,7 +3821,7 @@ void   cmd_screen(void)
 #undef margv
 #undef p05_channel
 #define CURRENT_CELL (ct_current->province->buildings[ct_current->tank->zone_row * 30 + ct_current->tank->zone_col])
-extern char nt_pool_411050[];
+extern char nt_pool_411050[];     /* Pooled literal at 411050 */
 #define text_d1f (nt_pool_411050 + 1483)
 #define text_d28 (nt_pool_411050 + 1492)
 #define text_d50 (nt_pool_411050 + 1532)
@@ -3897,7 +3898,7 @@ void   cmd_debug(void)
 #undef margv
 #undef p05_channel
 #define CURRENT_CELL (ct_current->province->buildings[ct_current->tank->zone_row * 30 + ct_current->tank->zone_col])
-extern char nt_text14[];
+extern char nt_text14[];          /* Nt text14 */
 typedef char AliasType_nt_text14;
 #define text_e24 (((AliasType_nt_text14 *)&nt_pool_411050) + 0x6d0)
 #define text_e30 (((AliasType_nt_text14 *)&nt_pool_411050) + 0x6dc)
@@ -4008,6 +4009,7 @@ void   debug_tank(void)
 #undef margv
 #undef p05_channel
 #define CURRENT_CELL (ct_current->province->buildings[ct_current->tank->zone_row * 30 + ct_current->tank->zone_col])
+/* Make the province file the active Btrieve database. */
 void select_province_db(void) {
     typedef void  * AliasType_ct_btv;
  setbtv((*(AliasType_ct_btv *)&ct_maps)); }
@@ -4031,8 +4033,8 @@ void   cmd_sysop_set(void)
     typedef CtActor07  * AliasType_current_actor;
     typedef short AliasType_map_key;
 
-    int value;
-    long amount;
+    int value;                    /* Value */
+    long amount;                  /* Result from atol */
     setbtv((*(AliasType_ct_btv *)&ct_maps));
     ((AliasType_map_key *)&p05_key)[0] = ct_current->tank->prov_row;
     ((AliasType_map_key *)&p05_key)[1] = ct_current->tank->prov_col;

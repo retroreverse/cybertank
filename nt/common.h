@@ -1,3 +1,5 @@
+/* common.h - Shared Cybertank types and host interfaces for the NT port. */
+
 #ifndef CYBERTANK_NT_COMMON_H
 #define CYBERTANK_NT_COMMON_H
 #include <stddef.h>
@@ -18,13 +20,13 @@ typedef struct { char /* +0x00 */ tank_header[0x58]; short /* +0x58 */ prov_row,
 typedef struct { char /* +0x00 */ session_state[0x19c]; CtMap * /* +0x19C */ province; CtPosition * /* +0x1A0 */ tank; } CtActor;
 typedef struct { unsigned char /* +0x00 */ symbol; char * /* +0x04 */ name; int /* +0x08 */ cover; char /* +0x0C */ color_pointer_bytes[4]; } CtTerrain;
 #pragma pack(pop)
-extern CtUser *ct_users;
-extern __declspec(dllimport) int nterms, usrnum;
-extern __declspec(dllimport) int margc;
-extern __declspec(dllimport) char *margv[];
-extern __declspec(dllimport) struct user *usrptr;
-extern __declspec(dllimport) struct usracc *usaptr;
-extern __declspec(dllimport) char _ctype[];
+extern CtUser *ct_users;          /* Per-channel session table */
+extern __declspec(dllimport) int nterms, usrnum; /* Number of terminal slots, Current BBS channel number */
+extern __declspec(dllimport) int margc; /* Number of parsed command arguments */
+extern __declspec(dllimport) char *margv[]; /* Command arguments supplied by the host */
+extern __declspec(dllimport) struct user *usrptr; /* Current channel's session record */
+extern __declspec(dllimport) struct usracc *usaptr; /* Current caller's account record */
+extern __declspec(dllimport) char _ctype[]; /* Ctype */
 void prfmsg(int,...);
 void prf(const char *,...);
 void outprf(int);
@@ -83,8 +85,8 @@ long absbtv(void);
 short qnpbtv(int);
 void invbtv(void *,int);
 void upvbtv(void *,int);
-extern CtTerrain ct_terrain[];
-extern int ct_target_enabled,ct_target_x,ct_target_y;
+extern CtTerrain ct_terrain[];    /* Terrain */
+extern int ct_target_enabled,ct_target_x,ct_target_y; /* Target enabled, Target x, Target y */
 int terrain_cover(CtActor *);
 int in_neutral_zone(CtActor *);
 void send_to_all(void);
